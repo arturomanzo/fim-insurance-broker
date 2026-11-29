@@ -2,14 +2,15 @@ import { ImageResponse } from 'next/og'
 import { NextRequest } from 'next/server'
 import FimLogo from '@/components/ui/FimLogo'
 import OgBadge, { OG_BADGES } from '@/components/seo/OgBadge'
+import { MAX_SOTTOTITOLO_OG, MAX_TITOLO_OG, corpoTitoloOg, tagliaTesto } from '@/lib/ogTesto'
 
 export const runtime = 'edge'
 
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl
-  const title = (searchParams.get('title') ?? 'FIM Insurance Broker').slice(0, 70)
+  const title = tagliaTesto(searchParams.get('title') ?? 'FIM Insurance Broker', MAX_TITOLO_OG)
   const tag = (searchParams.get('tag') ?? '').slice(0, 30)
-  const sub = (searchParams.get('sub') ?? '').slice(0, 100)
+  const sub = tagliaTesto(searchParams.get('sub') ?? '', MAX_SOTTOTITOLO_OG)
 
   return new ImageResponse(
     (
@@ -52,7 +53,7 @@ export async function GET(req: NextRequest) {
         <div
           style={{
             color: 'white',
-            fontSize: title.length > 45 ? '44px' : '54px',
+            fontSize: `${corpoTitoloOg(title)}px`,
             fontWeight: '900',
             lineHeight: 1.1,
             maxWidth: '960px',
