@@ -15,6 +15,7 @@ import { OG_BASE } from '@/lib/seo'
 import { RICONTATTO } from '@/lib/tempi'
 import { Icona } from '@/components/icons/TettoIcons'
 import { ALLERTA, CROCE, TELEFONO } from '@/lib/icone'
+import { MAX_SOTTOTITOLO_OG, tagliaTesto } from '@/lib/ogTesto'
 
 const BASE_URL = 'https://www.fimbroker.it'
 
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug)
   if (!post) notFound()
   const author = getAuthor(post.author)
-  const ogImageUrl = `/api/og?title=${encodeURIComponent(post.title)}&tag=${encodeURIComponent(post.category)}&sub=${encodeURIComponent(post.excerpt.slice(0, 90))}`
+  const ogImageUrl = `/api/og?title=${encodeURIComponent(post.title)}&tag=${encodeURIComponent(post.category)}&sub=${encodeURIComponent(tagliaTesto(post.excerpt, MAX_SOTTOTITOLO_OG))}`
   const publishedTime = parseItalianDate(post.date)
   const modifiedTime = parseItalianDate(post.updatedDate ?? post.date)
   return {

@@ -12,6 +12,7 @@ import { OG_BASE } from '@/lib/seo'
 import { RICONTATTO } from '@/lib/tempi'
 import { Icona } from '@/components/icons/TettoIcons'
 import { BARRE, CHIAVE_INGLESE, DOMANDA, LIBRO, OMBRELLO, TELEFONO } from '@/lib/icone'
+import { MAX_SOTTOTITOLO_OG, tagliaTesto } from '@/lib/ogTesto'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const service = getServiceBySlug(slug)
   if (!service) notFound()
-  const ogUrl = `/api/og?title=${encodeURIComponent(service.title)}&tag=Servizi&sub=${encodeURIComponent(service.shortDescription.slice(0, 90))}`
+  const ogUrl = `/api/og?title=${encodeURIComponent(service.title)}&tag=Servizi&sub=${encodeURIComponent(tagliaTesto(service.shortDescription, MAX_SOTTOTITOLO_OG))}`
   return {
     title: service.seoTitle ? { absolute: `${service.seoTitle} | FIM Broker` } : service.title,
     description: service.seoDescription ?? service.shortDescription,

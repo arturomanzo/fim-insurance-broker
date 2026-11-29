@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { NextRequest } from 'next/server'
+import { tagliaTesto } from '@/lib/ogTesto'
 import FimLogo from '@/components/ui/FimLogo'
 
 export const runtime = 'edge'
@@ -23,7 +24,7 @@ export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl
   const dato = (searchParams.get('dato') ?? '').slice(0, 12)
   const label = (searchParams.get('label') ?? '').slice(0, 60)
-  const title = (searchParams.get('title') ?? 'FIM Insurance Broker').slice(0, 120)
+  const title = tagliaTesto(searchParams.get('title') ?? 'FIM Insurance Broker', 120)
   const rubrica = (searchParams.get('rubrica') ?? 'Il fatto').slice(0, 24)
   const fonte = (searchParams.get('fonte') ?? '').slice(0, 60)
 
