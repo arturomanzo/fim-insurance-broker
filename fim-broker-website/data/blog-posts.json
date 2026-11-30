@@ -1,6 +1,57 @@
 {
   "posts": [
     {
+      "slug": "rc-professionale-amministratore-condominio-2026",
+      "title": "RC professionale dell'amministratore di condominio: cosa copre davvero la polizza",
+      "excerpt": "La polizza dell'amministratore non è un dettaglio burocratico da esibire in assemblea: definisce chi paga quando un errore di gestione si trasforma in una richiesta di risarcimento. Vediamo come funziona e dove si inceppa.",
+      "category": "Professionisti",
+      "date": "30 Novembre 2026",
+      "readTime": "7 min",
+      "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "Da dove nasce la richiesta di polizza",
+          "body": "L'articolo 1129 del Codice Civile stabilisce che l'assemblea può subordinare la nomina dell'amministratore alla presentazione di una polizza individuale di responsabilità civile per gli atti compiuti nell'esercizio del mandato. La stessa norma aggiunge che, in caso di lavori straordinari deliberati dal condominio, il massimale va adeguato. Non è quindi un obbligo che scatta in automatico per tutti: diventa vincolante quando l'assemblea lo chiede, ed è una richiesta che oggi viene posta con crescente frequenza. In pratica, chi amministra senza copertura rischia di trovarsi escluso dal rinnovo e, soprattutto, di rispondere con il proprio patrimonio."
+        },
+        {
+          "heading": "Quali errori generano una richiesta di risarcimento",
+          "body": "La responsabilità dell'amministratore nasce quasi sempre da una condotta gestionale, non da un evento fisico. Un termine processuale lasciato scadere, una delibera attuata male, un'omessa manutenzione segnalata e mai girata all'assemblea, un pagamento effettuato senza copertura in cassa: sono tutte situazioni in cui il condominio o un singolo condomino può chiedere conto del danno. La polizza di RC professionale interviene su questo terreno, cioè sui danni patrimoniali cagionati a terzi per colpa nell'esecuzione dell'incarico.",
+          "list": [
+            "Errori nella gestione contabile e nella rendicontazione",
+            "Omessa o tardiva esecuzione di delibere assembleari",
+            "Mancata convocazione nei termini o vizi procedurali",
+            "Ritardi nella denuncia di un sinistro alla compagnia del condominio",
+            "Omessa vigilanza su adempimenti amministrativi e fiscali del condominio"
+          ]
+        },
+        {
+          "heading": "La polizza dell'amministratore non è quella del condominio",
+          "body": "Sono due contratti distinti e coprono rischi diversi. La polizza globale fabbricati risponde dei danni che il condominio, come custode e proprietario, causa a terzi: il cornicione che si stacca rientra nell'articolo 2051 del Codice Civile sul danno da cosa in custodia e, quando si tratta di rovina dell'edificio, nell'articolo 2053. La RC professionale dell'amministratore risponde invece dell'errore di chi gestisce, ed è lui il soggetto assicurato. Confondere le due coperture significa scoprire tardi che per una certa richiesta non c'è nessuna garanzia attivabile."
+        },
+        {
+          "heading": "Le clausole che decidono se sarai coperto",
+          "body": "Quasi tutte le polizze di responsabilità professionale operano in regime claims made: conta la richiesta di risarcimento ricevuta durante la vigenza del contratto, non solo la data dell'errore. Vanno quindi lette con attenzione la retroattività, cioè fino a quando indietro nel tempo risalgono i fatti coperti, e la postuma, che protegge le richieste che arrivano dopo la cessazione dell'incarico. Un amministratore che cambia compagnia senza verificare la retroattività può restare scoperto proprio sugli anni di gestione più esposti.",
+          "list": [
+            "Data di retroattività e continuità con la polizza precedente",
+            "Copertura postuma in caso di cessazione dell'attività",
+            "Massimale per sinistro e per anno assicurativo",
+            "Franchigie e scoperti sui danni patrimoniali",
+            "Estensione ai collaboratori e ai dipendenti dello studio",
+            "Inclusione o meno delle sanzioni e degli oneri di difesa"
+          ]
+        },
+        {
+          "heading": "Massimale e lavori straordinari",
+          "body": "Il massimale va rapportato al numero di condomini amministrati, al valore degli immobili e soprattutto agli importi dei cantieri in corso. Un intervento di rifacimento della facciata o di adeguamento dell'impianto termico sposta l'esposizione in modo sensibile, ed è per questo che la norma chiede l'adeguamento del massimale quando l'assemblea delibera lavori straordinari. L'adeguamento va documentato e portato in assemblea: serve all'amministratore quanto al condominio. Verificare il massimale solo alla scadenza annuale, quando il cantiere è già aperto, è un errore che costa caro."
+        },
+        {
+          "heading": "Prima di firmare, fatti leggere il contratto",
+          "body": "Il premio di una RC professionale dipende dal numero di condomini gestiti, dalla struttura dello studio, dal massimale scelto, dalla retroattività richiesta e dall'eventuale sinistrosità pregressa. Sono variabili che si valutano insieme, non su un preventivo scaricato online. FIM Insurance Broker, con sede a Cisterna di Latina e iscrizione al RUI sezione B n. B000405449, lavora come intermediario indipendente: analizziamo l'incarico, confrontiamo le condizioni disponibili sul mercato e ti spieghiamo cosa resta fuori prima della firma. Scrivici o fissa un appuntamento: portaci la polizza che hai oggi e il verbale dell'ultima assemblea, partiamo da lì."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
       "slug": "assicurazione-infortuni-artigiani-autonomi-2026",
       "title": "Infortuni dell'artigiano e dell'autonomo: dove arriva l'INAIL e dove serve una polizza",
       "excerpt": "L'artigiano titolare è assicurato all'INAIL, ma l'indennità parte dopo i primi giorni e copre solo una parte del reddito. Vediamo cosa resta scoperto e come si costruisce una polizza infortuni su misura per chi lavora in proprio.",
