@@ -3,7 +3,8 @@
  * Validatore blog-posts.json
  * Eseguire con: npm run validate-blog
  * Controlla: slug duplicati, immagini duplicate, campi obbligatori mancanti,
- * citazioni normative fuori registro e frasi che prendono un impegno.
+ * citazioni normative fuori registro, frasi che prendono un impegno e copertine
+ * verticali (scripts/lib/blog-immagini.mjs).
  *
  * Gira nella Action del lunedì fra la generazione e il commit: se esce in errore,
  * il job fallisce e l'articolo non viene pubblicato.
@@ -13,6 +14,7 @@ import { readFileSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { caricaRegistro, controllaPost } from './lib/blog-guardrails.mjs'
+import { controllaOrientamento, RAPPORTO_MINIMO } from './lib/blog-immagini.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const dataPath = resolve(__dirname, '../data/blog-posts.json')
@@ -104,6 +106,16 @@ if (avvisi.length) {
   if (process.env.BLOG_AVVISI_DETTAGLIO) avvisi.forEach(a => console.log(`     · ${a}`))
   else console.log('     (BLOG_AVVISI_DETTAGLIO=1 per l\'elenco completo)')
 }
+
+// 5. Copertine orizzontali: una foto verticale nel riquadro della copertina
+// perde la parte alta, cioè i volti. Se Unsplash non risponde è solo un avviso.
+console.log('\n── Copertine orizzontali:')
+const orientamenti = await Promise.all(posts.map(async p => ({ post: p, ...(await controllaOrientamento(p.image)) })))
+const verticali = orientamenti.filter(o => o.esito === 'verticale')
+const nonMisurate = orientamenti.filter(o => o.esito === 'non-misurata')
+verticali.forEach(o => fail(`"${o.post.slug}" — copertina verticale (larghezza/altezza ${o.rapporto.toFixed(2)}, minimo ${RAPPORTO_MINIMO}): ${o.post.image}`))
+if (nonMisurate.length) console.log(`  ⚠️  ${nonMisurate.length} copertine non misurate (Unsplash non ha risposto): non bloccano`)
+if (verticali.length === 0) console.log(`  ✅ Copertine orizzontali (${orientamenti.length - nonMisurate.length} misurate)`)
 
 // Risultato
 console.log(`\n${'─'.repeat(50)}`)
