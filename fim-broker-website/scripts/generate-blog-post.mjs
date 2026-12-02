@@ -13,12 +13,15 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { caricaRegistro, controllaPost, normeVerificate } from './lib/blog-guardrails.mjs'
+import { controllaOrientamento } from './lib/blog-immagini.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DATA_FILE = path.resolve(__dirname, '../data/blog-posts.json')
 
 // Immagini Unsplash per categoria.
-// Tutti gli ID sono stati verificati (HTTP 200). Ogni categoria ha un pool
+// Tutti gli ID sono stati verificati (HTTP 200) e sono foto orizzontali: le
+// verticali sono state tolte il 02/12/2026 perché il riquadro della copertina
+// ne tagliava i volti (vedi scripts/lib/blog-immagini.mjs). Ogni categoria ha un pool
 // ampio così pickImage() può sempre assegnare una foto NON ancora usata da
 // altri articoli (vedi logica di unicità più sotto).
 const IMG = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&fit=crop&auto=format`
@@ -34,11 +37,11 @@ const CATEGORY_IMAGES = {
   ].map(IMG),
   Casa: [
     'photo-1560518883-ce09059eeffa', 'photo-1570129477492-45c003edd2be', 'photo-1484154218962-a197022b5858',
-    'photo-1480074568708-e7b720bb3f09', 'photo-1518780664697-55e3ad937233', 'photo-1564013799919-ab600027ffc6',
+    'photo-1480074568708-e7b720bb3f09', 'photo-1564013799919-ab600027ffc6',
   ].map(IMG),
   Salute: [
-    'photo-1576091160399-112ba8d25d1d', 'photo-1505751172876-fa1923c5c528', 'photo-1631815588090-d4bfec5b1ccb',
-    'photo-1538108149393-fbbd81895907', 'photo-1551076805-e1869033e561', 'photo-1579684385127-1ef15d508118',
+    'photo-1576091160399-112ba8d25d1d', 'photo-1505751172876-fa1923c5c528',
+    'photo-1538108149393-fbbd81895907', 'photo-1551076805-e1869033e561',
   ].map(IMG),
   Aziendale: [
     'photo-1486406146926-c627a92ad1ab', 'photo-1454165804606-c3d57bc86b40', 'photo-1497366754035-f200968a6e72',
@@ -47,15 +50,15 @@ const CATEGORY_IMAGES = {
   ].map(IMG),
   Viaggio: [
     'photo-1436491865332-7a61a109cc05', 'photo-1476514525535-07fb3b4ae5f1', 'photo-1488646953014-85cb44e25828',
-    'photo-1469854523086-cc02fe5d8800', 'photo-1500835556837-99ac94a94552', 'photo-1503220317375-aaad61436b1b',
+    'photo-1469854523086-cc02fe5d8800', 'photo-1503220317375-aaad61436b1b',
   ].map(IMG),
   Guide: [
     'photo-1497366811353-6870744d04b2', 'photo-1450101499163-c8848c66ca85', 'photo-1434030216411-0b793f4b4173',
     'photo-1456513080510-7bf3a84b82f8',
   ].map(IMG),
   Professionisti: [
-    'photo-1521791136064-7986c2920216', 'photo-1556157382-97eda2d62296', 'photo-1573496359142-b8d87734a5a2',
-    'photo-1507003211169-0a1dd7228f2d', 'photo-1552664730-d307ca884978',
+    'photo-1521791136064-7986c2920216', 'photo-1556157382-97eda2d62296', 'photo-1552664730-d307ca884978',
+    'photo-1552581234-26160f608093', 'photo-1531482615713-2afd69097998',
   ].map(IMG),
 }
 
@@ -108,6 +111,30 @@ function pickImage(category, usedBases) {
     return `${base}&sig=${usedBases.size + 1}`
   }
   return candidates[Math.floor(Math.random() * candidates.length)]
+}
+
+/**
+ * Come pickImage(), ma misura la foto su Unsplash e scarta le verticali:
+ * nel riquadro orizzontale della copertina perderebbero la parte alta.
+ * Se Unsplash non risponde tiene la foto (il pool è già tutto orizzontale)
+ * e lascia l'ultima parola a validate-blog.mjs.
+ * @param {string} category
+ * @param {Set<string>} usedBases
+ */
+async function scegliImmagine(category, usedBases, { tentativi = 6 } = {}) {
+  const scartate = new Set()
+  for (let i = 0; i < tentativi; i++) {
+    const url = pickImage(category, new Set([...usedBases, ...scartate]))
+    const { esito, rapporto } = await controllaOrientamento(url)
+    if (esito === 'ok') return url
+    if (esito === 'non-misurata') {
+      console.warn(`⚠️  Unsplash non risponde, copertina non misurata: ${url}`)
+      return url
+    }
+    console.warn(`⚠️  Copertina scartata perché verticale (${rapporto.toFixed(2)}): ${url}`)
+    scartate.add(imageBase(url))
+  }
+  throw new Error('Nessuna copertina orizzontale libera: aggiungere foto a CATEGORY_IMAGES')
 }
 
 async function searchWebNews(braveApiKey, topic) {
@@ -332,7 +359,7 @@ async function main() {
     category: article.category,
     date: formatDate(new Date()),
     readTime: article.readTime || '5 min',
-    image: pickImage(article.category, usedImages),
+    image: await scegliImmagine(article.category, usedImages),
     sections: article.sections,
     // Trasparenza AI Act (art. 50.4): articolo redatto con supporto IA.
     // Attiva l'avviso di trasparenza sulla pagina articolo.
@@ -353,7 +380,7 @@ async function main() {
 
 // Esegui main() solo quando lo script è lanciato direttamente
 // (così le funzioni restano importabili dai test senza side effect).
-export { pickImage, imageBase, CATEGORY_IMAGES, slugify }
+export { pickImage, scegliImmagine, imageBase, CATEGORY_IMAGES, slugify }
 
 const isMain = import.meta.url === pathToFileURL(process.argv[1]).href
 if (isMain) main().catch((err) => {
