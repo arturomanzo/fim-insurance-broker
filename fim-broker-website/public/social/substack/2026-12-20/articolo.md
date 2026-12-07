@@ -1,0 +1,58 @@
+---
+titolo: "Assicurazioni, senza complicazioni: tre scadenze del 31 dicembre e una valigia che non è arrivata"
+sottotitolo: La dichiarazione sulle provvigioni, l'imposta di registro sugli affitti, i conti degli eredi. Poi dove stanno crescendo i premi in Italia, numeri IVASS alla mano.
+rubrica: domenica, la newsletter
+argomento: tre scadenze del 31 dicembre 2026 dallo scadenzario dell'Agenzia delle Entrate (dichiarazione per la ritenuta commisurata al 20% delle provvigioni, imposta di registro sui contratti di locazione stipulati o rinnovati tacitamente dal 1° dicembre, versamenti degli eredi per il deceduto); caso inventato di bagaglio smarrito e della polizza "inclusa nella carta di credito"; raccolta premi del primo semestre 2026 dalla Comunicazione statistica IVASS n. 9 del 30 novembre; protocollo d'intesa fra Guardia di Finanza e Autorità DORA del 27 novembre
+uscita-proposta: domenica 20/12/2026, 07:00
+fonti:
+  - Agenzia delle Entrate, Scadenzario fiscale, scadenze del 31 dicembre 2026, voce "Ritenuta d'acconto sulle provvigioni: commisurazione al 20% del loro ammontare": "Presentazione ai committenti, preponenti o mandanti, della dichiarazione contenente i dati identificativi del percipienti stessi nonché l'attestazione di avvalersi in via continuativa, nell'esercizio della loro attività, dell'opera di dipendenti o di terzi, ai fini dell'applicazione della ritenuta nella misura del 20% dell'ammontare delle provvigioni" — https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?op=2&entroil=31-12-2026&vista=0 — letto il 07/12/2026
+  - Agenzia delle Entrate, Scadenzario fiscale, scadenze del 31 dicembre 2026, voce "Contratti di locazione: registrazione e versamento imposta di registro": "Versamento dell'imposta di registro sui contratti di locazione e affitto stipulati in data 01/12/2026 o rinnovati tacitamente con decorrenza dal 01/12/2026" — https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?op=2&entroil=31-12-2026&vista=0 — letto il 07/12/2026
+  - Agenzia delle Entrate, Scadenzario fiscale, scadenze del 31 dicembre 2026, voci "Eredi delle persone decedute successivamente al 28 febbraio 2026": versamento, senza alcuna maggiorazione, delle imposte dovute dal deceduto a titolo di saldo per il 2025 (IRAP, addizionale regionale e comunale all'IRPEF, cedolare secca, imposte sostitutive del regime forfetario e del regime di vantaggio, imposta sostitutiva sulle plusvalenze, IVIE, IVAFE, saldo IVA maggiorato dello 0,4% per mese per il periodo 16/3/2026-30/6/2026) e presentazione in formato cartaceo della dichiarazione dei redditi del contribuente deceduto — https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?op=2&entroil=31-12-2026&vista=0 — letto il 07/12/2026
+  - IVASS, Comunicazione statistica Anno V n. 9 del 30 novembre 2026, "Raccolta per settore al primo semestre dal 2012 al 2026": nel primo semestre 2026 la raccolta delle imprese con stabile organizzazione in Italia è di 89,4 miliardi di euro (+0,5% sul 2025); Vita 62,3 miliardi (-1,0%), Danni 27,1 miliardi (+4,3%); comparto Auto 11,0 miliardi (+5,1%), di cui RC Auto 8,0 miliardi (+4,8%) e corpi di veicoli terrestri 3,0 miliardi (+6,2%); comparto Non-auto 16,1 miliardi (+3,7%), con ramo Malattia a 3,0 miliardi (+8,3%) e ramo Incendio ed elementi naturali a 2,3 miliardi (+7,6%); ramo IV, che comprende le coperture Long Term Care, 229 milioni (+32,4%) pari allo 0,4% del Vita; negli altri rami danni, esclusa la RC Auto, le agenzie con mandato intermediano il 60,0%, i broker il 17,9%, gli sportelli bancari e postali il 12,5% — https://www.ivass.it/pubblicazioni-e-statistiche/statistiche/comunicazioni-statistiche/2026/cs-n-9-2026/index.html (PDF: https://www.ivass.it/pubblicazioni-e-statistiche/statistiche/comunicazioni-statistiche/2026/cs-n-9-2026/CS_9_2026_RaccTrimestrale_26Q2.pdf) — letto il 07/12/2026
+  - IVASS, comunicato stampa del 27 novembre 2026, "Sottoscritto Protocollo d'Intesa tra la Guardia di Finanza e le Autorità DORA": Banca d'Italia, CONSOB, IVASS, COVIP e Guardia di Finanza hanno firmato un protocollo che rafforza il coordinamento e lo scambio di informazioni sui gravi incidenti informatici e sulle minacce cibernetiche significative segnalate alle Autorità di vigilanza; l'accordo è previsto dal decreto legislativo n. 23 del 2025; il Nucleo Speciale Repressione Frodi Tecnologiche della Guardia di Finanza sarà il referente operativo per la ricezione dei flussi — https://www.ivass.it/media/comunicati/documenti/2026/ivcs857.pdf — letto il 07/12/2026
+  - D.Lgs. 10 marzo 2025, n. 23, testo vigente: "Disposizioni per l'adeguamento della normativa nazionale alle disposizioni del regolamento (UE) 2022/2554, relativo alla resilienza operativa digitale per il settore finanziario [...] e per il recepimento della direttiva (UE) 2022/2556". Letto su normattiva il 07/12/2026 — https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-03-10;23
+immagine: copertina.png (generata con Higgsfield, banner 21:9). Didascalia o testo alternativo: "Immagine generata con intelligenza artificiale."
+stato: bozza da approvare
+da-confermare-arturo: (1) il caso del mese è inventato e il testo lo dichiara, come nelle uscite precedenti; (2) sulle coperture "incluse nella carta di credito" ho scritto che le condizioni tipiche chiedono il viaggio pagato con quella carta e che i limiti stanno nel fascicolo della carta: è una frase generale che rimanda al contratto, nessuna banca e nessun circuito sono nominati, controlla che ti stia bene detta così; (3) la voce sulle provvigioni interessa agenti, procacciatori e rappresentanti: se fra i lettori non ce ne sono abbastanza, al suo posto metto l'acconto IVA del 28 dicembre; (4) la voce sugli eredi è delicata di tono: l'ho tenuta asciutta e senza morale, rileggila; (5) nella prima notizia c'è il dato sulla quota dei broker negli altri rami danni (17,9%): è un numero su di noi preso dalla statistica IVASS, non una nostra stima, però dimmi se preferisci lasciarlo fuori; (6) la seconda notizia non chiede niente al lettore: serve a dire che il rischio informatico è passato dal reparto tecnico al tavolo delle autorità. Se la vuoi fuori, al suo posto c'è l'avviso IVASS del 26 novembre sui nuovi poteri di intervento; (7) l'apertura non dice quale numero è, perché non sappiamo se hai saltato una domenica.
+come-si-incolla: come le domeniche precedenti. Le righe in maiuscolo (SCADENZE DEL MESE, IL CASO DEL MESE, NOVITÀ E NORMATIVA IN 3 MINUTI) sono titoli di sezione. Ogni voce delle scadenze e delle novità inizia con la parte in grassetto fino al primo punto. Gli URL della sezione fonti vanno resi cliccabili.
+---
+
+Bentornati. Undici giorni alla fine dell'anno: tre scadenze che cadono tutte lo stesso giorno, una storia inventata su una valigia e due notizie, una delle quali è la fotografia di dove stanno andando i premi in Italia.
+
+SCADENZE DEL MESE
+
+31 dicembre: la dichiarazione sulle provvigioni. Riguarda chi lavora a provvigione — agenti, rappresentanti, procacciatori. Chi si avvale in via continuativa dell'opera di dipendenti o di terzi può far commisurare la ritenuta d'acconto al 20% dell'ammontare delle provvigioni, ma deve presentare ai committenti, preponenti o mandanti la dichiarazione con i propri dati e quell'attestazione. Il termine per la presentazione è il 31 dicembre: nessuno te la ricorda, e vale sulle provvigioni dell'anno che viene.
+
+31 dicembre: l'imposta di registro sugli affitti di dicembre. Chi ha firmato un contratto di locazione il 1° dicembre, o se l'è visto rinnovare tacitamente da quella data, versa l'imposta di registro entro fine mese. È la scadenza che salta più facilmente nei rinnovi taciti, perché non c'è nessuna firma nuova a far da sveglia.
+
+31 dicembre: i conti degli eredi. Per chi ha perso un familiare dopo il 28 febbraio di quest'anno, il 31 dicembre è il giorno in cui si chiudono i versamenti dovuti dalla persona scomparsa a saldo del 2025 — dall'IRAP alle addizionali, dalla cedolare secca al saldo IVA — senza maggiorazioni, e in cui si presenta in forma cartacea la sua dichiarazione dei redditi. Non è materia nostra, la segnaliamo perché arriva nel mezzo di un anno già difficile e nessuno ci pensa.
+
+IL CASO DEL MESE
+
+Come sempre, una storia inventata di sana pianta: nessun cliente, nessun dato vero, solo una situazione che può capitare a chiunque.
+
+La valigia che arriva tre giorni dopo. Partenza per le feste, aeroporto pieno, e all'arrivo il bagaglio non c'è. Torna il terzo giorno, con due regali rotti dentro. In famiglia nessuno si preoccupa: "siamo coperti, la polizza è inclusa nella carta di credito". Poi si va a leggere il fascicolo della carta e si scopre che la copertura si attiva se il viaggio è stato pagato con quella carta — e i biglietti li aveva presi la cognata, con la sua.
+
+La lezione: le garanzie legate a una carta esistono davvero, ma sono condizionate, e la condizione tipica è proprio quella, aver pagato il viaggio con la carta. Hanno massimali bassi e chiedono una denuncia immediata, al banco dell'aeroporto, con il modulo di smarrimento e le ricevute. Due minuti prima di partire: apri il fascicolo della carta, cerca "bagaglio" e guarda chi ha pagato i biglietti. È tutto lì.
+
+NOVITÀ E NORMATIVA IN 3 MINUTI
+
+Dove stanno crescendo i premi: salute e casa. Il 30 novembre l'IVASS ha pubblicato la sua comunicazione statistica sulla raccolta del primo semestre 2026. In totale 89,4 miliardi di euro, praticamente fermi sull'anno prima (+0,5%), ma dentro ci sono due movimenti opposti: il Vita scende a 62,3 miliardi (-1,0%), il Danni sale a 27,1 (+4,3%). Nel Danni l'auto fa 11,0 miliardi, con la RC Auto a 8,0 (+4,8%). La crescita vera sta nel resto: il ramo Malattia arriva a 3,0 miliardi (+8,3%) e l'Incendio ed elementi naturali a 2,3 miliardi (+7,6%). Sono le due cose di cui ci sentiamo chiedere di più da due anni, salute e casa, e i numeri lo confermano. Un dettaglio per chi ci legge da sempre: la Long Term Care, nel ramo IV, cresce del 32,4% e resta a 229 milioni, lo 0,4% del Vita. Tanto rumore, numeri ancora piccolissimi.
+
+Gli incidenti informatici delle banche e delle assicurazioni passano alla Guardia di Finanza. Il 27 novembre Banca d'Italia, CONSOB, IVASS, COVIP e Guardia di Finanza hanno firmato un protocollo per scambiarsi le informazioni sui gravi incidenti informatici e sulle minacce cibernetiche segnalate alle autorità di vigilanza. L'accordo è previsto dal decreto legislativo n. 23 del 2025, quello che ha adeguato le norme italiane al regolamento europeo DORA, e il referente operativo sarà il Nucleo Speciale Repressione Frodi Tecnologiche. Al lettore non chiede niente, e lo mettiamo per una ragione sola: il rischio informatico ha smesso di essere una faccenda da reparto tecnico ed è finito sul tavolo di cinque istituzioni insieme. Quando tocca a un'azienda, la domanda su chi paga arriva subito dopo.
+
+Fonti ufficiali (verificate il 7 dicembre 2026)
+
+Agenzia delle Entrate, scadenzario fiscale del 31 dicembre 2026: https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?op=2&entroil=31-12-2026&vista=0
+
+IVASS, Comunicazione statistica n. 9 del 30 novembre 2026: https://www.ivass.it/pubblicazioni-e-statistiche/statistiche/comunicazioni-statistiche/2026/cs-n-9-2026/index.html
+
+IVASS, comunicato stampa del 27 novembre 2026 sul protocollo con la Guardia di Finanza: https://www.ivass.it/media/comunicati/documenti/2026/ivcs857.pdf
+
+D.Lgs. 10 marzo 2025, n. 23 (adeguamento al regolamento DORA): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-03-10;23
+
+Alla prossima domenica.
+
+FIM Insurance Broker - www.fimbroker.it
+
+Immagine generata con intelligenza artificiale.

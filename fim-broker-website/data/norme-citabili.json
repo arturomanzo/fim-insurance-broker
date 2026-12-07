@@ -8,7 +8,7 @@
     "Il controllo automatico ferma le norme sconosciute o inventate. NON può dimostrare che una frase",
     "descriva correttamente la norma che cita: quello resta lavoro di chi rilegge."
   ],
-  "aggiornato": "2026-11-07",
+  "aggiornato": "2026-12-07",
   "norme": [
     {
       "id": "L-289-2002",
@@ -735,6 +735,72 @@
       "oggetto": "Legge di bilancio 2022. Art. 1, c. 515: istituisce il Fondo mutualistico nazionale per la copertura dei danni catastrofali meteoclimatici alle produzioni agricole causati da alluvione, gelo o brina e siccità; c. 516: gestore ISMEA. È il fondo a cui rinvia il c. 111 dell'art. 1 della L. 213/2023 per le imprese agricole escluse dall'obbligo catastrofale.",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2021-12-30;234~art1",
       "verificata_il": "2026-10-31"
+    },
+    {
+      "id": "CC-1907",
+      "citazione": "art. 1907 c.c.",
+      "chiavi": [
+        "cc-1907"
+      ],
+      "stato": "verificata",
+      "oggetto": "Assicurazione parziale: se l'assicurazione copre solo una parte del valore che la cosa assicurata aveva nel tempo del sinistro, l'assicuratore risponde dei danni in proporzione della parte suddetta, a meno che non sia diversamente convenuto. Non è tra le norme inderogabili dell'art. 1932: il contratto può derogare.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1907",
+      "verificata_il": "2026-12-07"
+    },
+    {
+      "id": "CC-1908",
+      "citazione": "art. 1908 c.c.",
+      "chiavi": [
+        "cc-1908"
+      ],
+      "stato": "verificata",
+      "oggetto": "Valore della cosa assicurata: nell'accertare il danno non si può attribuire alle cose perite o danneggiate un valore superiore a quello che avevano al tempo del sinistro. Il valore può essere stabilito al tempo della conclusione del contratto mediante stima accettata per iscritto dalle parti. Non equivale a stima la dichiarazione di valore delle cose assicurate contenuta nella polizza o in altri documenti. Per i prodotti del suolo il danno si determina sul valore che avrebbero avuto al tempo della maturazione o della raccolta.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1908",
+      "verificata_il": "2026-12-07"
+    },
+    {
+      "id": "CC-1932",
+      "citazione": "art. 1932 c.c.",
+      "chiavi": [
+        "cc-1932"
+      ],
+      "stato": "verificata",
+      "oggetto": "Norme inderogabili se non in senso più favorevole all'assicurato: artt. 1887, 1892, 1893, 1894, 1897, 1898, 1899 c. 2, 1901, 1903 c. 2, 1914 c. 2, 1915 c. 2, 1917 cc. 3 e 4, 1926. Le clausole che derogano in senso meno favorevole all'assicurato sono sostituite di diritto dalle corrispondenti disposizioni di legge. Gli artt. 1907, 1908, 1913 e 2952 non sono in elenco.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1932",
+      "verificata_il": "2026-12-07"
+    },
+    {
+      "id": "CC-2947",
+      "citazione": "art. 2947 c.c.",
+      "chiavi": [
+        "cc-2947"
+      ],
+      "stato": "verificata",
+      "oggetto": "Prescrizione del diritto al risarcimento del danno da fatto illecito: cinque anni dal giorno in cui il fatto si è verificato; due anni per il danno prodotto dalla circolazione dei veicoli di ogni specie. Se il fatto è reato con prescrizione più lunga, questa si applica anche all'azione civile, con le decorrenze indicate al terzo comma.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2947",
+      "verificata_il": "2026-12-07"
+    },
+    {
+      "id": "CC-2952",
+      "citazione": "art. 2952 c.c.",
+      "chiavi": [
+        "cc-2952"
+      ],
+      "stato": "verificata",
+      "oggetto": "Prescrizione in materia di assicurazione: un anno dalle singole scadenze per il diritto al pagamento delle rate di premio; due anni dal giorno in cui si è verificato il fatto su cui il diritto si fonda per gli altri diritti derivanti dal contratto di assicurazione e di riassicurazione, con esclusione dell'assicurazione sulla vita, i cui diritti si prescrivono in dieci anni (testo dopo la sentenza della Corte costituzionale n. 32 del 2024, richiamata in nota all'articolo). Nell'assicurazione della responsabilità civile il termine decorre dal giorno in cui il terzo ha richiesto il risarcimento all'assicurato o ha promosso contro di questo l'azione; la comunicazione all'assicuratore della richiesta del terzo o dell'azione proposta sospende il corso della prescrizione finché il credito del danneggiato non sia divenuto liquido ed esigibile o il diritto del terzo non sia prescritto.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2952",
+      "verificata_il": "2026-12-07"
+    },
+    {
+      "id": "DLGS-23-2025",
+      "citazione": "D.Lgs. 23/2025",
+      "chiavi": [
+        "23/2025"
+      ],
+      "stato": "verificata",
+      "oggetto": "Disposizioni per l'adeguamento della normativa nazionale al regolamento (UE) 2022/2554 sulla resilienza operativa digitale per il settore finanziario (DORA) e per il recepimento della direttiva (UE) 2022/2556. È la norma che prevede le forme di collaborazione fra le Autorità di vigilanza richiamate nel protocollo d'intesa con la Guardia di Finanza del 27/11/2026.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-03-10;23",
+      "verificata_il": "2026-12-07"
     }
   ]
 }
