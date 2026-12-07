@@ -180,8 +180,15 @@ Stesso webhook dei post, con `giorno` che dichiara di che si tratta:
 ```bash
 python3 -c "import json;print(json.dumps({'giorno':'Articolo di lunedì','tema':'<titolo>','post':open('articolo.md').read().split('---',2)[2].strip()[:2800],'cartella':'<path>','branch':'<branch>'},ensure_ascii=False))" > /tmp/bozza.json
 curl -s -X POST https://n8n.srv1762577.hstgr.cloud/webhook/fim-linkedin-bozza \
+  -H "X-FIM-Bozza: $FIM_BOZZA_TOKEN" \
   -H "Content-Type: application/json" --data-binary @/tmp/bozza.json
 ```
+
+Dal 07/12/2026 il webhook vuole la chiave nell'header `X-FIM-Bozza`. La chiave
+sta nella variabile `FIM_BOZZA_TOKEN` dell'ambiente cloud «Arturo», mai nel
+repository, che è pubblico: non stamparla e non scriverla in nessun file. Senza
+chiave n8n risponde `403`; se `FIM_BOZZA_TOKEN` è vuota, non riprovare e scrivilo
+nel messaggio finale.
 
 Il JSON si costruisce con `json.dumps` e si manda con `--data-binary @file`:
 composto a mano, accenti e virgolette rompono la chiamata. Risposta attesa
