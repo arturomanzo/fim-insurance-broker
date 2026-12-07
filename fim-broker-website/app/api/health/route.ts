@@ -30,6 +30,7 @@ export async function GET(request: NextRequest) {
               resend: !!process.env.RESEND_API_KEY,
               anthropic: !!process.env.ANTHROPIC_API_KEY,
               clientAuth: !!process.env.CLIENT_AUTH_SECRET,
+              areaCliente: !!process.env.AREA_CLIENTE_SECRET,
               adminAuth: !!process.env.ADMIN_AUTH_SECRET,
               cron: !!process.env.CRON_SECRET,
             },
