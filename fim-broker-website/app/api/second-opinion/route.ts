@@ -247,9 +247,19 @@ export async function POST(req: NextRequest) {
     const rawFiles = formData.getAll('polizze') as File[]
     // Il modulo tiene il totale sotto i 4 MB (Vercel rifiuta oltre 4,5 MB):
     // qui resta il filtro sul tipo e sul numero.
-    const validFiles = rawFiles.filter(
+    const candidati = rawFiles.filter(
       (f) => f instanceof File && f.size > 0 && f.type === 'application/pdf'
     ).slice(0, 5)
+    // Il tipo lo dichiara il browser: si controlla anche che il file cominci
+    // davvero con «%PDF-» (revisione di sicurezza del 07/12/2026).
+    const validFiles = (
+      await Promise.all(
+        candidati.map(async (f) => {
+          const testa = new Uint8Array(await f.slice(0, 5).arrayBuffer())
+          return String.fromCharCode(...testa) === '%PDF-' ? f : null
+        })
+      )
+    ).filter((f): f is File => f !== null)
 
     const requestData = {
       id: `SO-${Date.now()}`,

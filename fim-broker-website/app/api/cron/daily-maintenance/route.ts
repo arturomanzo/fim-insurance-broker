@@ -24,6 +24,7 @@ import { GET as cleanupDocumenti } from '../cleanup-documenti/route'
 import { GET as allegatiWatcher } from '../allegati-watcher/route'
 import { GET as newsletter } from '../newsletter/route'
 import { GET as codaLead } from '../coda-lead/route'
+import { cronAutorizzato } from '@/lib/secrets'
 
 const CRON_SECRET = process.env.CRON_SECRET
 
@@ -45,7 +46,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Cron non configurato' }, { status: 503 })
   }
   const auth = req.headers.get('authorization') ?? ''
-  if (auth !== `Bearer ${CRON_SECRET}`) {
+  if (!cronAutorizzato(auth, CRON_SECRET)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
