@@ -4,7 +4,8 @@ import Card from '@/components/ui/Card'
 import FaqSection from '@/components/ui/FaqSection'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { scuoleRcPatrimonialeFaq } from '@/lib/faq/scuole-rc-patrimoniale'
-import { SCUOLE_EMAIL } from '@/lib/scuole'
+import { SCUOLE_EMAIL, VIDEO_RC_PATRIMONIALE } from '@/lib/scuole'
+import VideoScuola from '@/components/scuole/VideoScuola'
 import { OG_BASE } from '@/lib/seo'
 import { linkWhatsApp } from '@/lib/whatsappSito'
 
@@ -187,8 +188,17 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
         </div>
       </section>
 
-      {/* Le norme */}
+      {/* Video */}
       <section className="section-padding bg-gray-50">
+        <div className="container-custom max-w-4xl space-y-16">
+          {VIDEO_RC_PATRIMONIALE.map((v) => (
+            <VideoScuola key={v.id} video={v} />
+          ))}
+        </div>
+      </section>
+
+      {/* Le norme */}
+      <section className="section-padding bg-white">
         <div className="container-custom max-w-4xl">
           <h2 className="text-3xl font-black text-primary mb-8">Le norme che contano</h2>
           <div className="space-y-4">
@@ -204,7 +214,7 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
       </section>
 
       {/* Dove nasce il danno */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-gray-50">
         <div className="container-custom max-w-4xl">
           <h2 className="text-3xl font-black text-primary mb-4">Dove nasce, di solito, un danno erariale a scuola</h2>
           <p className="text-gray-600 mb-8 max-w-3xl leading-relaxed">
@@ -222,7 +232,7 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
       </section>
 
       {/* Cosa guardare */}
-      <section className="section-padding bg-gray-50">
+      <section className="section-padding bg-white">
         <div className="container-custom max-w-4xl">
           <h2 className="text-3xl font-black text-primary mb-4">Cosa guardare nel contratto</h2>
           <p className="text-gray-600 mb-8 max-w-3xl leading-relaxed">

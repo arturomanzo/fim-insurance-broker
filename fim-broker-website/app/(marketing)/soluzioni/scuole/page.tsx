@@ -6,7 +6,7 @@ import FaqSection from '@/components/ui/FaqSection'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import ScuoleForm from '@/components/forms/ScuoleForm'
 import { scuoleFaq } from '@/lib/faq/scuole'
-import { SCUOLE_DOCS, SCUOLE_EMAIL, SCUOLE_PEC } from '@/lib/scuole'
+import { SCUOLE_DOCS, SCUOLE_EMAIL, SCUOLE_PEC, VIDEO_RC_PATRIMONIALE_ATTO_1 as videoRc } from '@/lib/scuole'
 import { OG_BASE } from '@/lib/seo'
 import { Icona } from '@/components/icons/TettoIcons'
 import { SPUNTA } from '@/lib/icone'
@@ -273,6 +273,33 @@ export default function ScuolePage() {
               </Card>
             ))}
           </div>
+          <Link
+            href={`${videoRc.pagina}#${videoRc.id}`}
+            className="group mt-10 grid grid-cols-1 md:grid-cols-5 gap-6 items-center rounded-2xl border border-gray-100 bg-gray-50 p-4 md:p-6 hover:border-primary/30 transition-colors"
+          >
+            <div className="md:col-span-2 relative rounded-xl overflow-hidden aspect-video bg-black">
+              <Image
+                src={videoRc.poster}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+              />
+              <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                <span className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+                  <svg viewBox="0 0 24 24" className="w-6 h-6 text-primary ml-1" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </span>
+            </div>
+            <div className="md:col-span-3">
+              <p className="text-xs font-bold text-accent-cta uppercase tracking-widest mb-2">Video in due parti · Dirigenti e D.S.G.A.</p>
+              <h3 className="text-lg md:text-xl font-black text-primary leading-snug mb-2">{videoRc.titolo}</h3>
+              <p className="text-gray-600 leading-relaxed text-sm md:text-base">{videoRc.sottotitolo}</p>
+              <span className="inline-block mt-3 text-primary font-semibold underline underline-offset-2">Guarda i due video</span>
+            </div>
+          </Link>
         </div>
       </section>
 

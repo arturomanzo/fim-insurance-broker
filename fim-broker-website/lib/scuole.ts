@@ -56,3 +56,54 @@ export function isValidTipoIstituto(value: string): value is TipoIstitutoValue {
   return TIPI_ISTITUTO.some((t) => t.value === value)
 }
 
+
+/**
+ * Video del Dipartimento Scuole. Titolo e sottotitolo sono quelli forniti da
+ * chi ha girato il video e vanno pubblicati così, senza cambiarli (mail del
+ * 08/12/2026). Il file sta in public/videos, compresso per il web: la CSP del
+ * sito ammette media solo dallo stesso dominio.
+ */
+export interface VideoScuola {
+  id: string
+  /** Etichetta fuori dal titolo, per le serie: «Parte 1 di 2» */
+  parte?: string
+  titolo: string
+  /** Solo se fornito da chi ha girato il video */
+  sottotitolo?: string
+  src: string
+  poster: string
+  /** Durata ISO 8601, per lo schema VideoObject */
+  durata: string
+  pubblicato: string
+  /** Pagina che ospita il video intero */
+  pagina: string
+}
+
+export const VIDEO_RC_PATRIMONIALE_ATTO_1: VideoScuola = {
+  id: 'video-colpa-grave-2027',
+  parte: 'Parte 1 di 2',
+  titolo:
+    'COLPA GRAVE, DAL 1° GENNAIO 2027: DS E DSGA SONO DAVVERO PROTETTI O LE LORO POLIZZE NASCONDONO NUOVE INSIDIE?',
+  sottotitolo:
+    'Polizze patrimoniali a confronto: quali offrono una tutela realmente efficace e quali clausole rischiano di trasformare una garanzia assicurativa in una falsa sicurezza?',
+  src: '/videos/scuole-colpa-grave-2027-atto-1.mp4',
+  poster: '/videos/scuole-colpa-grave-2027-atto-1.jpg',
+  durata: 'PT4M28S',
+  pubblicato: '2026-12-10',
+  pagina: '/soluzioni/scuole/rc-patrimoniale-dirigente-dsga',
+}
+
+export const VIDEO_RC_PATRIMONIALE_ATTO_2: VideoScuola = {
+  id: 'video-colpa-grave-2027-parte-2',
+  parte: 'Parte 2 di 2',
+  titolo:
+    'SE SEI ISCRITTO A PIÙ SINDACATI E HAI SOTTOSCRITTO PIÙ POLIZZE PER LO STESSO RISCHIO, SEI DAVVERO PIÙ SICURO O RISCHI CHE SI ESCLUDANO A VICENDA, RITROVANDOTI SENZA LA TUTELA CHE CREDEVI DI AVERE?',
+  src: '/videos/scuole-colpa-grave-2027-atto-2.mp4',
+  poster: '/videos/scuole-colpa-grave-2027-atto-2.jpg',
+  durata: 'PT3M',
+  pubblicato: '2026-12-10',
+  pagina: '/soluzioni/scuole/rc-patrimoniale-dirigente-dsga',
+}
+
+/** I due atti sulla RC patrimoniale, nell'ordine in cui vanno visti */
+export const VIDEO_RC_PATRIMONIALE = [VIDEO_RC_PATRIMONIALE_ATTO_1, VIDEO_RC_PATRIMONIALE_ATTO_2]
