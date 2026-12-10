@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { cronAutorizzato } from '@/lib/secrets'
 
 export const runtime = 'nodejs'
 
@@ -17,7 +18,7 @@ export const runtime = 'nodejs'
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET
   const header = request.headers.get('authorization')
-  const authorized = Boolean(secret) && header === `Bearer ${secret}`
+  const authorized = cronAutorizzato(header, secret)
 
   return NextResponse.json(
     {

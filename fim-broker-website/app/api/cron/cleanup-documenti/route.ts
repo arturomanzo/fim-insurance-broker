@@ -10,6 +10,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabase } from '@/lib/supabase'
 import { DOC_BUCKET, DOC_PATH_PREFIX } from '@/lib/preventivoDocumenti'
+import { cronAutorizzato } from '@/lib/secrets'
 
 const CRON_SECRET = process.env.CRON_SECRET
 const RETENTION_DAYS = 30
@@ -21,7 +22,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Cron non configurato' }, { status: 503 })
   }
   const auth = req.headers.get('authorization') ?? ''
-  if (auth !== `Bearer ${CRON_SECRET}`) {
+  if (!cronAutorizzato(auth, CRON_SECRET)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
