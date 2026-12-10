@@ -4,12 +4,13 @@ import { rateLimit } from '@/lib/rateLimit'
 import { sendLeadFromRequest } from '@/lib/metaCapi'
 import { inviaLead } from '@/lib/codaLead'
 import { pulisciCampagna } from '@/lib/campagna'
-import { leadScuole } from '@/lib/leadModuli'
+import { leadScuole, leadScuoleRcPatrimoniale } from '@/lib/leadModuli'
 import {
   RUOLO_LABELS,
   SCUOLE_EMAIL,
   SCUOLE_PEC,
   TIPO_ISTITUTO_LABELS,
+  isModuloRcPatrimoniale,
   isValidRuolo,
   isValidTipoIstituto,
 } from '@/lib/scuole'
@@ -21,9 +22,15 @@ import {
  * - il destinatario è la casella del Dipartimento Scuole, non info@;
  * - la conferma all'istituto è sobria e non promozionale: una risposta
  *   automatica che vende è una comunicazione commerciale non richiesta.
+ *
+ * Con `modulo: 'rc-patrimoniale'` arriva dalla pagina RC patrimoniale: è il
+ * check-up della polizza personale di Dirigente o D.S.G.A. (lib/scuole.ts,
+ * ModuloScuole). Stessa casella, oggetto e testi diversi.
  */
 
 interface ScuoleRequest {
+  /** 'rc-patrimoniale' dalla pagina della RC patrimoniale; assente = istituto */
+  modulo?: string
   istituto: string
   tipoIstituto?: string
   comune: string
@@ -67,6 +74,7 @@ const FIM_FROM = process.env.FIM_FROM_EMAIL || 'FIM Insurance Broker <noreply@fi
 
 interface ScuoleData {
   id: string
+  rcPatrimoniale: boolean
   istituto: string
   tipoIstituto: string
   comune: string
@@ -106,19 +114,20 @@ function buildTeamEmailHtml(d: ScuoleData): string {
 <body style="font-family: system-ui, sans-serif; background: #f8fafc; margin: 0; padding: 20px;">
   <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.07);">
     <div style="background: linear-gradient(135deg, #060f1d, #0B1F3A, #132d52); padding: 28px 32px;">
-      <h1 style="color: white; margin: 0; font-size: 20px; font-weight: 900;">Richiesta di check-up — Dipartimento Scuole</h1>
+      <h1 style="color: white; margin: 0; font-size: 20px; font-weight: 900;">${d.rcPatrimoniale ? 'Check-up RC patrimoniale personale' : 'Richiesta di check-up'} — Dipartimento Scuole</h1>
       <p style="color: rgba(255,255,255,0.7); margin: 6px 0 0; font-size: 13px;">ID: ${d.id}</p>
     </div>
     <div style="padding: 28px 32px;">
       <table style="width: 100%; border-collapse: collapse;">
-        ${row('Istituto', istituto, { strong: true })}
-        ${row('Tipo', escapeHtml(d.tipoIstituto))}
+        ${d.rcPatrimoniale ? row('Richiedente', escapeHtml(d.nome), { strong: true }) : row('Istituto', istituto, { strong: true })}
+        ${d.rcPatrimoniale ? row('Ruolo', escapeHtml(d.ruolo)) : row('Tipo', escapeHtml(d.tipoIstituto))}
+        ${d.rcPatrimoniale ? row('Istituto', istituto) : ''}
         ${row('Comune', escapeHtml(d.comune))}
-        ${row('Referente', escapeHtml(d.nome))}
-        ${row('Ruolo', escapeHtml(d.ruolo))}
+        ${d.rcPatrimoniale ? '' : row('Referente', escapeHtml(d.nome))}
+        ${d.rcPatrimoniale ? '' : row('Ruolo', escapeHtml(d.ruolo))}
         ${row('Email', email, { link: `mailto:${email}` })}
         ${row('Telefono', telefono, { link: `tel:${telefono}` })}
-        ${row('Scadenza polizza', escapeHtml(d.scadenza))}
+        ${row(d.rcPatrimoniale ? 'Scadenza polizza RC patrimoniale' : 'Scadenza polizza', escapeHtml(d.scadenza))}
         ${row('Compagnia attuale', escapeHtml(d.compagnia))}
         ${messaggio ? `
         <tr>
@@ -131,12 +140,12 @@ function buildTeamEmailHtml(d: ScuoleData): string {
 
       <div style="margin-top: 24px; padding: 16px; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0;">
         <p style="margin: 0; font-size: 13px; color: #166534;">
-          Ricevuta il <strong>${new Date(d.timestamp).toLocaleString('it-IT')}</strong>. Promesso all'istituto: risposta entro due giorni lavorativi.
+          Ricevuta il <strong>${new Date(d.timestamp).toLocaleString('it-IT')}</strong>. ${d.rcPatrimoniale ? 'Polizza personale: si risponde in modo riservato all\'indirizzo indicato, non alla scuola. Promesso: risposta entro due giorni lavorativi.' : 'Promesso all\'istituto: risposta entro due giorni lavorativi.'}
         </p>
       </div>
 
       <div style="margin-top: 20px; text-align: center;">
-        <a href="mailto:${email}?subject=Re: Check-up assicurativo ${encodeURIComponent(d.istituto)} — FIM Insurance Broker"
+        <a href="mailto:${email}?subject=${d.rcPatrimoniale ? 'Re: Check-up RC patrimoniale' : `Re: Check-up assicurativo ${encodeURIComponent(d.istituto)}`} — FIM Insurance Broker"
            style="display: inline-block; background: #0B1F3A; color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">
           Rispondi →
         </a>
@@ -167,6 +176,17 @@ function buildConfirmHtml(d: ScuoleData): string {
     </div>
     <div style="padding: 32px;">
       <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Gentile <strong>${nome}</strong>,</p>
+      ${d.rcPatrimoniale ? `
+      <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 16px;">
+        la richiesta di check-up della Sua polizza RC patrimoniale è stata ricevuta dal Dipartimento Scuole
+        di FIM Insurance Broker. Le risponderemo entro <strong>due giorni lavorativi</strong>, a questo indirizzo.
+      </p>
+      <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 16px;">
+        Per leggere la copertura ci servono i documenti della polizza: può rispondere a questa mail allegando la scheda
+        di polizza e le condizioni di assicurazione, e l'eventuale adesione tramite sindacato o associazione. Guardiamo
+        soprattutto retroattività, garanzia postuma ed esclusioni. La lettura è riservata, resta fra Lei e noi, è gratuita
+        e non costituisce proposta contrattuale.
+      </p>` : `
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 16px;">
         la richiesta di check-up assicurativo per <strong>${istituto}</strong> è stata ricevuta dal Dipartimento Scuole
         di FIM Insurance Broker. Le risponderemo entro <strong>due giorni lavorativi</strong>.
@@ -176,7 +196,7 @@ function buildConfirmHtml(d: ScuoleData): string {
         allegando polizza e condizioni generali, la determina di affidamento, il capitolato o la scheda tecnica se presenti,
         e la circolare alle famiglie. L'analisi è gratuita, non comporta alcun obbligo per l'Istituto e non costituisce
         proposta contrattuale.
-      </p>
+      </p>`}
       <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; font-size: 14px; color: #475569; line-height: 1.7;">
         <p style="margin: 0 0 6px;">Per comunicazioni urgenti: <a href="tel:+390696883381" style="color: #0B1F3A;">+39 06 96883381</a>, dal lunedì al venerdì, 9:00-13:00 e 15:00-18:00.</p>
         <p style="margin: 0;">Per gli atti che richiedono posta elettronica certificata: <a href="mailto:${SCUOLE_PEC}" style="color: #0B1F3A;">${SCUOLE_PEC}</a>.</p>
@@ -222,6 +242,7 @@ export async function POST(req: NextRequest) {
     const scadenza = sanitize(body.scadenza)
     const compagnia = sanitize(body.compagnia)
     const messaggio = sanitize(body.messaggio)
+    const rcPatrimoniale = isModuloRcPatrimoniale(body.modulo)
 
     if (!istituto || !comune || !nome || !ruolo || !email) {
       return NextResponse.json({ error: 'Campi obbligatori mancanti' }, { status: 400 })
@@ -240,9 +261,11 @@ export async function POST(req: NextRequest) {
     }
 
     const data: ScuoleData = {
-      id: `SCU-${Date.now()}`,
+      id: `${rcPatrimoniale ? 'SCU-RCP' : 'SCU'}-${Date.now()}`,
+      rcPatrimoniale,
       istituto,
-      tipoIstituto: tipoIstituto && isValidTipoIstituto(tipoIstituto) ? TIPO_ISTITUTO_LABELS[tipoIstituto] : '',
+      tipoIstituto:
+        !rcPatrimoniale && tipoIstituto && isValidTipoIstituto(tipoIstituto) ? TIPO_ISTITUTO_LABELS[tipoIstituto] : '',
       comune,
       nome,
       ruolo: RUOLO_LABELS[ruolo],
@@ -263,13 +286,27 @@ export async function POST(req: NextRequest) {
       email,
       phone: telefono || undefined,
       fullName: nome,
-      contentCategory: 'scuole',
+      contentCategory: rcPatrimoniale ? 'scuole-rc-patrimoniale' : 'scuole',
     })
 
     // Prima l'archivio del gestionale (lib/codaLead.ts: se non risponde il lead
     // va in coda), poi le mail, che restano come prima. inviaLead non lancia mai.
     await inviaLead(
-      leadScuole({
+      rcPatrimoniale
+        ? leadScuoleRcPatrimoniale({
+            id: data.id,
+            nome,
+            email,
+            telefono,
+            istituto,
+            comune,
+            ruolo: data.ruolo,
+            scadenza,
+            compagnia,
+            messaggio,
+            campagna: pulisciCampagna(body.campagna),
+          })
+        : leadScuole({
         id: data.id,
         nome,
         email,
@@ -292,14 +329,18 @@ export async function POST(req: NextRequest) {
           from: FIM_FROM,
           to: [TEAM_EMAIL],
           replyTo: email,
-          subject: `[Scuole] Check-up — ${istituto} (${comune})`,
+          subject: rcPatrimoniale
+            ? `[Scuole] Check-up RC patrimoniale — ${nome} (${data.ruolo}, ${istituto})`
+            : `[Scuole] Check-up — ${istituto} (${comune})`,
           html: buildTeamEmailHtml(data),
         }),
         resend.emails.send({
           from: FIM_FROM,
           to: [email],
           replyTo: SCUOLE_EMAIL,
-          subject: 'Richiesta ricevuta — Dipartimento Scuole FIM Insurance Broker',
+          subject: rcPatrimoniale
+            ? 'Check-up della polizza RC patrimoniale: richiesta ricevuta — FIM Insurance Broker'
+            : 'Richiesta ricevuta — Dipartimento Scuole FIM Insurance Broker',
           html: buildConfirmHtml(data),
         }),
       ])

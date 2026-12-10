@@ -1,5 +1,4 @@
 import type { FaqCategory } from '.'
-import { linkWhatsApp } from '@/lib/whatsappSito'
 
 // Domande della pagina P20 (/soluzioni/scuole/assicurazione-pcto). Norme lette
 // su normattiva il 28/10/2026: D.L. 48/2023 art. 18, D.L. 159/2025 art. 7
@@ -14,7 +13,7 @@ export const scuolePctoFaq: FaqCategory = {
     text: 'Prima di firmare le convenzioni di quest\'anno',
     description:
       'Mandateci la polizza della scuola e una convenzione tipo. Vi diciamo per iscritto se gli studenti in azienda sono coperti per quello che può succedere davvero.',
-    primary: { label: 'Scrivi al Dipartimento Scuole', href: linkWhatsApp("Buongiorno, scrivo per l'assicurazione PCTO della nostra scuola", '/soluzioni/scuole/assicurazione-pcto') },
+    primary: { label: 'Scrivi al Dipartimento Scuole', href: '/soluzioni/scuole#check-up' },
     secondary: { label: '06 96883381', href: 'tel:+390696883381' },
   },
   items: [

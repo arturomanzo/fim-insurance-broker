@@ -1,5 +1,4 @@
 import type { FaqCategory } from '.'
-import { linkWhatsApp } from '@/lib/whatsappSito'
 
 export const scuoleFaq: FaqCategory = {
   slug: 'scuole',
@@ -9,7 +8,7 @@ export const scuoleFaq: FaqCategory = {
     description:
       'Mandateci le polizze in corso. Le leggiamo per intero, condizioni generali comprese, e vi consegniamo un documento scritto. Nessun costo, nessun impegno.',
     primary: { label: 'Richiedi il check-up gratuito', href: '/soluzioni/scuole#check-up' },
-    secondary: { label: 'Scrivi al Dipartimento Scuole', href: linkWhatsApp('Buongiorno, scrivo per la polizza della nostra scuola', '/soluzioni/scuole') },
+    secondary: { label: '06 96883381', href: 'tel:+390696883381' },
   },
   items: [
     {

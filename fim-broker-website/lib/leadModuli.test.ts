@@ -8,6 +8,7 @@ import {
   leadPrenotazione,
   leadPreventivoAuto,
   leadScuole,
+  leadScuoleRcPatrimoniale,
   leadSecondOpinion,
 } from './leadModuli.ts'
 
@@ -48,6 +49,23 @@ test('scuole: istituto nel tipo, profilo scuola, niente righe vuote', () => {
   assert.equal(l.profilo, 'scuola')
   assert.equal(l.referrer, 'dipartimento-scuole')
   assert.doesNotMatch(l.messaggio ?? '', /Compagnia attuale|Scadenza/)
+})
+
+test('scuole RC patrimoniale: lead di un privato, con ruolo e polizza personale', () => {
+  const l = leadScuoleRcPatrimoniale({
+    ...BASE,
+    id: 'SCU-RCP-1',
+    istituto: 'IC Cisterna 1',
+    comune: 'Cisterna di Latina',
+    ruolo: 'Direttore S.G.A.',
+    compagnia: 'Compagnia X',
+  })
+  assert.equal(l.lead_id, 'SCU-RCP-1')
+  assert.equal(l.tipo, 'Scuole: check-up RC patrimoniale — Direttore S.G.A.')
+  assert.equal(l.referrer, 'dipartimento-scuole')
+  assert.equal(l.profilo, undefined)
+  assert.match(l.messaggio ?? '', /Compagnia attuale: Compagnia X/)
+  assert.doesNotMatch(l.messaggio ?? '', /Scadenza/)
 })
 
 test('seconda opinione: PDF non nel lead, profilo azienda solo se c\'è', () => {

@@ -6,6 +6,7 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { scuoleRcPatrimonialeFaq } from '@/lib/faq/scuole-rc-patrimoniale'
 import { SCUOLE_EMAIL, VIDEO_RC_PATRIMONIALE } from '@/lib/scuole'
 import VideoScuola from '@/components/scuole/VideoScuola'
+import ScuoleForm from '@/components/forms/ScuoleForm'
 import { OG_BASE } from '@/lib/seo'
 import { linkWhatsApp } from '@/lib/whatsappSito'
 
@@ -267,6 +268,33 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
       </section>
 
       <FaqSection items={scuoleRcPatrimonialeFaq.items} cta={scuoleRcPatrimonialeFaq.cta} background="gray" />
+
+      {/* Modulo check-up: il tasto verde delle domande frequenti porta qui */}
+      <section id="check-up" className="section-padding bg-white scroll-mt-24">
+        <div className="container-custom">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
+            <div className="lg:col-span-2">
+              <span className="inline-block bg-accent/10 text-accent-cta text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
+                Check-up gratuito e riservato
+              </span>
+              <h2 className="text-3xl font-black text-primary mb-4">Facciamo il check-up della tua polizza patrimoniale</h2>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                Compila il modulo: la richiesta arriva al Dipartimento Scuole e ti scriviamo all&apos;indirizzo personale che
+                indichi, non a quello della scuola. Poi rispondi alla mail di conferma allegando la polizza.
+              </p>
+              <p className="text-gray-600 leading-relaxed">
+                Ti diciamo per iscritto se regge: retroattività, postuma, cosa esclude, se più polizze sullo stesso rischio
+                si escludono a vicenda. Non contiene offerte e non impegna a niente.
+              </p>
+            </div>
+            <div className="lg:col-span-3">
+              <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8">
+                <ScuoleForm modulo="rc-patrimoniale" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Informativa */}
       <section className="py-8 bg-white border-t border-gray-100">
