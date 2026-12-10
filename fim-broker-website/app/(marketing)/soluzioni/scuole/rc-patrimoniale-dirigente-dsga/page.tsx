@@ -4,7 +4,7 @@ import Card from '@/components/ui/Card'
 import FaqSection from '@/components/ui/FaqSection'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { scuoleRcPatrimonialeFaq } from '@/lib/faq/scuole-rc-patrimoniale'
-import { SCUOLE_EMAIL, VIDEO_RC_PATRIMONIALE_ATTO_1 } from '@/lib/scuole'
+import { SCUOLE_EMAIL, VIDEO_RC_PATRIMONIALE } from '@/lib/scuole'
 import VideoScuola from '@/components/scuole/VideoScuola'
 import { OG_BASE } from '@/lib/seo'
 import { linkWhatsApp } from '@/lib/whatsappSito'
@@ -190,8 +190,10 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
 
       {/* Video */}
       <section className="section-padding bg-gray-50">
-        <div className="container-custom max-w-4xl">
-          <VideoScuola video={VIDEO_RC_PATRIMONIALE_ATTO_1} />
+        <div className="container-custom max-w-4xl space-y-16">
+          {VIDEO_RC_PATRIMONIALE.map((v) => (
+            <VideoScuola key={v.id} video={v} />
+          ))}
         </div>
       </section>
 

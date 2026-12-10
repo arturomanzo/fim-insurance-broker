@@ -294,10 +294,10 @@ export default function ScuolePage() {
               </span>
             </div>
             <div className="md:col-span-3">
-              <p className="text-xs font-bold text-accent-cta uppercase tracking-widest mb-2">Video · Dirigenti e D.S.G.A.</p>
+              <p className="text-xs font-bold text-accent-cta uppercase tracking-widest mb-2">Video in due parti · Dirigenti e D.S.G.A.</p>
               <h3 className="text-lg md:text-xl font-black text-primary leading-snug mb-2">{videoRc.titolo}</h3>
               <p className="text-gray-600 leading-relaxed text-sm md:text-base">{videoRc.sottotitolo}</p>
-              <span className="inline-block mt-3 text-primary font-semibold underline underline-offset-2">Guarda il video</span>
+              <span className="inline-block mt-3 text-primary font-semibold underline underline-offset-2">Guarda i due video</span>
             </div>
           </Link>
         </div>

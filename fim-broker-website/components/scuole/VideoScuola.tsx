@@ -11,7 +11,7 @@ export default function VideoScuola({ video }: { video: Video }) {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: video.titolo,
-    description: video.sottotitolo,
+    description: video.sottotitolo ?? video.titolo,
     thumbnailUrl: `${BASE_URL}${video.poster}`,
     contentUrl: `${BASE_URL}${video.src}`,
     uploadDate: video.pubblicato,
@@ -23,8 +23,12 @@ export default function VideoScuola({ video }: { video: Video }) {
   return (
     <figure id={video.id} className="scroll-mt-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      {video.parte && (
+        <p className="text-xs font-bold text-accent-cta uppercase tracking-widest mb-2">{video.parte}</p>
+      )}
       <h2 className="text-2xl md:text-3xl font-black text-primary leading-tight mb-3">{video.titolo}</h2>
-      <p className="text-gray-600 leading-relaxed mb-6">{video.sottotitolo}</p>
+      {video.sottotitolo && <p className="text-gray-600 leading-relaxed mb-6">{video.sottotitolo}</p>}
+      {!video.sottotitolo && <div className="mb-6" />}
       <div className="rounded-2xl overflow-hidden shadow-lg bg-black aspect-video">
         <video
           controls

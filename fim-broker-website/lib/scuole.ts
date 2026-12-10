@@ -65,8 +65,11 @@ export function isValidTipoIstituto(value: string): value is TipoIstitutoValue {
  */
 export interface VideoScuola {
   id: string
+  /** Etichetta fuori dal titolo, per le serie: «Parte 1 di 2» */
+  parte?: string
   titolo: string
-  sottotitolo: string
+  /** Solo se fornito da chi ha girato il video */
+  sottotitolo?: string
   src: string
   poster: string
   /** Durata ISO 8601, per lo schema VideoObject */
@@ -78,6 +81,7 @@ export interface VideoScuola {
 
 export const VIDEO_RC_PATRIMONIALE_ATTO_1: VideoScuola = {
   id: 'video-colpa-grave-2027',
+  parte: 'Parte 1 di 2',
   titolo:
     'COLPA GRAVE, DAL 1° GENNAIO 2027: DS E DSGA SONO DAVVERO PROTETTI O LE LORO POLIZZE NASCONDONO NUOVE INSIDIE?',
   sottotitolo:
@@ -88,3 +92,18 @@ export const VIDEO_RC_PATRIMONIALE_ATTO_1: VideoScuola = {
   pubblicato: '2026-12-10',
   pagina: '/soluzioni/scuole/rc-patrimoniale-dirigente-dsga',
 }
+
+export const VIDEO_RC_PATRIMONIALE_ATTO_2: VideoScuola = {
+  id: 'video-colpa-grave-2027-parte-2',
+  parte: 'Parte 2 di 2',
+  titolo:
+    'SE SEI ISCRITTO A PIÙ SINDACATI E HAI SOTTOSCRITTO PIÙ POLIZZE PER LO STESSO RISCHIO, SEI DAVVERO PIÙ SICURO O RISCHI CHE SI ESCLUDANO A VICENDA, RITROVANDOTI SENZA LA TUTELA CHE CREDEVI DI AVERE?',
+  src: '/videos/scuole-colpa-grave-2027-atto-2.mp4',
+  poster: '/videos/scuole-colpa-grave-2027-atto-2.jpg',
+  durata: 'PT3M',
+  pubblicato: '2026-12-10',
+  pagina: '/soluzioni/scuole/rc-patrimoniale-dirigente-dsga',
+}
+
+/** I due atti sulla RC patrimoniale, nell'ordine in cui vanno visti */
+export const VIDEO_RC_PATRIMONIALE = [VIDEO_RC_PATRIMONIALE_ATTO_1, VIDEO_RC_PATRIMONIALE_ATTO_2]
