@@ -1,5 +1,5 @@
 import type { FaqCategory } from '.'
-import { SCUOLE_EMAIL } from '@/lib/scuole'
+import { linkWhatsApp } from '@/lib/whatsappSito'
 
 // Domande della pagina P12 (/soluzioni/scuole/rc-patrimoniale-dirigente-dsga).
 // Norme lette su normattiva il 28/10/2026: L. 20/1994 art. 1 (commi 1, 1-octies,
@@ -14,7 +14,15 @@ export const scuoleRcPatrimonialeFaq: FaqCategory = {
     text: 'Vuoi arrivare al 2027 con la polizza giusta?',
     description:
       'Mandaci la polizza che hai, se ce l\'hai. Ti diciamo in modo riservato se regge: retroattività, postuma, cosa esclude. È una questione tua, non della scuola.',
-    primary: { label: 'Scrivi al Dipartimento Scuole', href: `mailto:${SCUOLE_EMAIL}` },
+    // Il mailto non apre niente se il visitatore non ha un programma di posta
+    // configurato (segnalato da Arturo il 10/12/2026): il tasto va su WhatsApp.
+    primary: {
+      label: 'Vuoi fare un check-up della tua polizza patrimoniale?',
+      href: linkWhatsApp(
+        'Buongiorno, vorrei fare un check-up della mia polizza RC patrimoniale',
+        '/soluzioni/scuole/rc-patrimoniale-dirigente-dsga',
+      ),
+    },
     secondary: { label: '06 96883381', href: 'tel:+390696883381' },
   },
   items: [
