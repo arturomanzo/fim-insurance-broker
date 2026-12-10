@@ -1,5 +1,5 @@
 import type { FaqCategory } from '.'
-import { SCUOLE_EMAIL } from '@/lib/scuole'
+import { linkWhatsApp } from '@/lib/whatsappSito'
 
 export const scuoleFaq: FaqCategory = {
   slug: 'scuole',
@@ -9,7 +9,7 @@ export const scuoleFaq: FaqCategory = {
     description:
       'Mandateci le polizze in corso. Le leggiamo per intero, condizioni generali comprese, e vi consegniamo un documento scritto. Nessun costo, nessun impegno.',
     primary: { label: 'Richiedi il check-up gratuito', href: '/soluzioni/scuole#check-up' },
-    secondary: { label: 'Scrivi al Dipartimento Scuole', href: `mailto:${SCUOLE_EMAIL}` },
+    secondary: { label: 'Scrivi al Dipartimento Scuole', href: linkWhatsApp('Buongiorno, scrivo per la polizza della nostra scuola', '/soluzioni/scuole') },
   },
   items: [
     {
