@@ -22,6 +22,20 @@ export const SCUOLE_DOCS = {
   },
 } as const
 
+/**
+ * Il modulo del Dipartimento Scuole ha due versioni (10/12/2026):
+ * - `istituto`: check-up delle polizze della scuola, risposta all'istituto;
+ * - `rc-patrimoniale`: check-up della polizza personale di colpa grave di
+ *   Dirigente o D.S.G.A. La paga la persona, non la scuola: email personale,
+ *   niente tipo di istituto, e la mail al Dipartimento lo dice nell'oggetto.
+ * Arrivano tutte e due a dipartimentoscuole@ (app/api/scuole/route.ts).
+ */
+export type ModuloScuole = 'istituto' | 'rc-patrimoniale'
+
+export function isModuloRcPatrimoniale(value: unknown): boolean {
+  return value === 'rc-patrimoniale'
+}
+
 export const RUOLI = [
   { value: 'dirigente', label: 'Dirigente Scolastico' },
   { value: 'dsga', label: 'Direttore S.G.A.' },

@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Button from '@/components/ui/Button'
 import { trackScuoleSubmit } from '@/lib/analytics'
 import { metaLeadFields } from '@/lib/metaLead'
-import { RUOLI, SCUOLE_EMAIL, TIPI_ISTITUTO } from '@/lib/scuole'
+import { RUOLI, SCUOLE_EMAIL, TIPI_ISTITUTO, type ModuloScuole } from '@/lib/scuole'
 import { campagnaPerInvio } from '@/lib/campagnaBrowser'
 
 const UTM_SESSION_KEY = 'fim_utm'
@@ -36,8 +36,14 @@ interface FormData {
 /**
  * Richiesta di check-up gratuito da un istituto scolastico.
  * Arriva a dipartimentoscuole@, non a info@: vedi app/api/scuole/route.ts.
+ *
+ * Con modulo="rc-patrimoniale" (pagina della RC patrimoniale) è il check-up
+ * della polizza personale di Dirigente o D.S.G.A.: email personale, si dà del
+ * tu come nella pagina, niente tipo di istituto.
  */
-export default function ScuoleForm() {
+export default function ScuoleForm({ modulo = 'istituto' }: { modulo?: ModuloScuole } = {}) {
+  const rc = modulo === 'rc-patrimoniale'
+  const idp = rc ? 'scuole-rc' : 'scuole'
   const [formData, setFormData] = useState<FormData>({
     istituto: '',
     tipoIstituto: '',
@@ -72,7 +78,7 @@ export default function ScuoleForm() {
       const res = await fetch('/api/scuole', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, ...meta, campagna: campagnaPerInvio() }),
+        body: JSON.stringify({ ...formData, ...meta, modulo, campagna: campagnaPerInvio() }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
@@ -104,16 +110,27 @@ export default function ScuoleForm() {
         </div>
         <h3 className="text-xl font-bold text-primary mb-2 text-center">Richiesta ricevuta</h3>
         <p className="text-gray-600 text-center mb-6">
-          Vi rispondiamo entro due giorni lavorativi da <strong>{SCUOLE_EMAIL}</strong>.
+          {rc ? 'Ti rispondiamo' : 'Vi rispondiamo'} entro due giorni lavorativi da <strong>{SCUOLE_EMAIL}</strong>.
         </p>
-        <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 text-sm text-gray-700 leading-relaxed">
-          <p className="font-semibold text-primary mb-2">Per il check-up ci servono le polizze in corso.</p>
-          <p>
-            Potete rispondere alla mail di conferma allegando polizza e condizioni generali, la determina di affidamento,
-            il capitolato o la scheda tecnica se c&apos;è, e la circolare alle famiglie. Se avete a portata di mano i sinistri
-            degli ultimi tre anni, aggiungete anche quelli: fanno la differenza sulle franchigie.
-          </p>
-        </div>
+        {rc ? (
+          <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 text-sm text-gray-700 leading-relaxed">
+            <p className="font-semibold text-primary mb-2">Per il check-up ci serve la tua polizza.</p>
+            <p>
+              Rispondi alla mail di conferma allegando la scheda di polizza e le condizioni di assicurazione, e
+              l&apos;adesione al sindacato o all&apos;associazione se la polizza passa da lì. Guardiamo retroattività,
+              garanzia postuma ed esclusioni. Resta una conversazione fra te e noi.
+            </p>
+          </div>
+        ) : (
+          <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 text-sm text-gray-700 leading-relaxed">
+            <p className="font-semibold text-primary mb-2">Per il check-up ci servono le polizze in corso.</p>
+            <p>
+              Potete rispondere alla mail di conferma allegando polizza e condizioni generali, la determina di affidamento,
+              il capitolato o la scheda tecnica se c&apos;è, e la circolare alle famiglie. Se avete a portata di mano i sinistri
+              degli ultimi tre anni, aggiungete anche quelli: fanno la differenza sulle franchigie.
+            </p>
+          </div>
+        )}
       </div>
     )
   }
@@ -122,9 +139,9 @@ export default function ScuoleForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       {/* Honeypot anti-bot: nascosto visivamente, mai compilato da utenti reali */}
       <div style={{ position: 'absolute', left: '-9999px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }} aria-hidden="true">
-        <label htmlFor="scuole-website">Non compilare questo campo</label>
+        <label htmlFor={`${idp}-website`}>Non compilare questo campo</label>
         <input
-          id="scuole-website"
+          id={`${idp}-website`}
           type="text"
           name="website"
           value={formData.website}
@@ -135,10 +152,10 @@ export default function ScuoleForm() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="sm:col-span-2">
-          <label htmlFor="scuole-istituto" className="label-field">Istituto *</label>
+        <div className={rc ? '' : 'sm:col-span-2'}>
+          <label htmlFor={`${idp}-istituto`} className="label-field">{rc ? 'Istituto in cui lavori *' : 'Istituto *'}</label>
           <input
-            id="scuole-istituto"
+            id={`${idp}-istituto`}
             autoComplete="organization"
             type="text"
             name="istituto"
@@ -149,10 +166,11 @@ export default function ScuoleForm() {
             className="input-field"
           />
         </div>
+        {!rc && (
         <div>
-          <label htmlFor="scuole-tipo" className="label-field">Tipo di istituto</label>
+          <label htmlFor={`${idp}-tipo`} className="label-field">Tipo di istituto</label>
           <select
-            id="scuole-tipo"
+            id={`${idp}-tipo`}
             name="tipoIstituto"
             value={formData.tipoIstituto}
             onChange={handleChange}
@@ -164,10 +182,11 @@ export default function ScuoleForm() {
             ))}
           </select>
         </div>
+        )}
         <div>
-          <label htmlFor="scuole-comune" className="label-field">Comune *</label>
+          <label htmlFor={`${idp}-comune`} className="label-field">Comune *</label>
           <input
-            id="scuole-comune"
+            id={`${idp}-comune`}
             type="text"
             name="comune"
             value={formData.comune}
@@ -181,9 +200,9 @@ export default function ScuoleForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="scuole-nome" className="label-field">Nome e Cognome *</label>
+          <label htmlFor={`${idp}-nome`} className="label-field">Nome e Cognome *</label>
           <input
-            id="scuole-nome"
+            id={`${idp}-nome`}
             autoComplete="name"
             type="text"
             name="nome"
@@ -195,9 +214,9 @@ export default function ScuoleForm() {
           />
         </div>
         <div>
-          <label htmlFor="scuole-ruolo" className="label-field">Ruolo *</label>
+          <label htmlFor={`${idp}-ruolo`} className="label-field">Ruolo *</label>
           <select
-            id="scuole-ruolo"
+            id={`${idp}-ruolo`}
             name="ruolo"
             value={formData.ruolo}
             onChange={handleChange}
@@ -214,29 +233,29 @@ export default function ScuoleForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="scuole-email" className="label-field">Email istituzionale *</label>
+          <label htmlFor={`${idp}-email`} className="label-field">{rc ? 'La tua email personale *' : 'Email istituzionale *'}</label>
           <input
-            id="scuole-email"
+            id={`${idp}-email`}
             autoComplete="email"
             type="email" spellCheck={false}
             name="email"
             value={formData.email}
             onChange={handleChange}
             required
-            placeholder="ltic000000@istruzione.it"
+            placeholder={rc ? 'nome.cognome@esempio.it' : 'ltic000000@istruzione.it'}
             className="input-field"
           />
         </div>
         <div>
-          <label htmlFor="scuole-telefono" className="label-field">Telefono della segreteria</label>
+          <label htmlFor={`${idp}-telefono`} className="label-field">{rc ? 'Cellulare' : 'Telefono della segreteria'}</label>
           <input
-            id="scuole-telefono"
+            id={`${idp}-telefono`}
             autoComplete="tel"
             type="tel"
             name="telefono"
             value={formData.telefono}
             onChange={handleChange}
-            placeholder="0773 000000"
+            placeholder={rc ? '333 0000000' : '0773 000000'}
             className="input-field"
           />
         </div>
@@ -244,9 +263,9 @@ export default function ScuoleForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="scuole-scadenza" className="label-field">Scadenza della polizza attuale</label>
+          <label htmlFor={`${idp}-scadenza`} className="label-field">{rc ? 'Scadenza della tua polizza RC patrimoniale' : 'Scadenza della polizza attuale'}</label>
           <input
-            id="scuole-scadenza"
+            id={`${idp}-scadenza`}
             type="text"
             name="scadenza"
             value={formData.scadenza}
@@ -256,28 +275,32 @@ export default function ScuoleForm() {
           />
         </div>
         <div>
-          <label htmlFor="scuole-compagnia" className="label-field">Compagnia attuale</label>
+          <label htmlFor={`${idp}-compagnia`} className="label-field">{rc ? 'Compagnia, sindacato o associazione' : 'Compagnia attuale'}</label>
           <input
-            id="scuole-compagnia"
+            id={`${idp}-compagnia`}
             type="text"
             name="compagnia"
             value={formData.compagnia}
             onChange={handleChange}
-            placeholder="Se la conoscete"
+            placeholder={rc ? 'Se lo sai' : 'Se la conoscete'}
             className="input-field"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="scuole-messaggio" className="label-field">Note</label>
+        <label htmlFor={`${idp}-messaggio`} className="label-field">Note</label>
         <textarea
-          id="scuole-messaggio"
+          id={`${idp}-messaggio`}
           name="messaggio"
           value={formData.messaggio}
           onChange={handleChange}
           rows={4}
-          placeholder="Numero di alunni, plessi, laboratori, viaggi previsti: tutto quello che ci aiuta a leggere la polizza nel contesto giusto."
+          placeholder={
+            rc
+              ? 'Da quanti anni sei nel ruolo, se hai più polizze per lo stesso rischio, cosa ti preoccupa: tutto quello che ci aiuta a leggere la tua polizza.'
+              : 'Numero di alunni, plessi, laboratori, viaggi previsti: tutto quello che ci aiuta a leggere la polizza nel contesto giusto.'
+          }
           className="input-field resize-none"
         />
       </div>
@@ -307,7 +330,7 @@ export default function ScuoleForm() {
       )}
 
       <Button type="submit" loading={status === 'loading'} size="lg" className="w-full">
-        Richiedi il check-up gratuito
+        {rc ? 'Richiedi il check-up della tua polizza' : 'Richiedi il check-up gratuito'}
       </Button>
       <p className="text-xs text-gray-500 text-center">
         Analisi gratuita e senza impegno. Non costituisce proposta contrattuale.

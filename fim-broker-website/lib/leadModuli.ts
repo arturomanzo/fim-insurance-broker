@@ -115,6 +115,35 @@ export function leadScuole(
   )
 }
 
+/** Check-up della RC patrimoniale personale di Dirigente o D.S.G.A.: è un privato, non la scuola. */
+export function leadScuoleRcPatrimoniale(
+  b: Base & {
+    istituto: string
+    comune: string
+    ruolo: string
+    scadenza?: string
+    compagnia?: string
+    messaggio?: string
+  },
+): LeadGestionale {
+  return lead(
+    b,
+    `Scuole: check-up RC patrimoniale — ${t(b.ruolo)}`,
+    'dipartimento-scuole',
+    messaggio(
+      'Richiesta di check-up della polizza RC patrimoniale personale (colpa grave) dal sito. La mail è andata anche a dipartimentoscuole@. Risposta riservata, all\'indirizzo personale.',
+      righe([
+        ['Ruolo', b.ruolo],
+        ['Istituto in cui presta servizio', b.istituto],
+        ['Comune', b.comune],
+        ['Scadenza della polizza RC patrimoniale', b.scadenza],
+        ['Compagnia attuale', b.compagnia],
+        ['Messaggio', b.messaggio],
+      ]),
+    ),
+  )
+}
+
 export function leadSecondOpinion(
   b: Base & {
     azienda?: string
