@@ -358,10 +358,11 @@ export default function BrokerLatina() {
             </Card>
           </div>
           <p className="text-center text-gray-600 text-sm mt-8">
-            Lavoriamo anche a{' '}
+            Lavoriamo anche{' '}
             {altre.map((z, i) => (
               <span key={z.slug}>
-                {i > 0 && ' e a '}
+                {i > 0 && ' e '}
+                {z.prep}{' '}
                 <Link href={zonaHref(z)} className="text-primary font-semibold hover:underline">
                   {z.citta}
                 </Link>
