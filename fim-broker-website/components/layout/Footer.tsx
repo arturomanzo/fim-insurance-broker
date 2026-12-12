@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import FimLogo from '@/components/ui/FimLogo'
 import { OPEN_COOKIE_PREFERENCES_EVENT } from '@/components/ui/CookieBanner'
+import { ZONE, zonaHref } from '@/lib/zone'
 
 const serviceLinks = [
   { href: '/servizi/assicurazione-auto', label: 'Assicurazione Auto' },
@@ -240,6 +241,18 @@ export default function Footer() {
                 </svg>
                 Via Roma 41, 04012 Cisterna di Latina (LT)
               </div>
+              {/* Le pagine locali: senza un link dal sito Google le trattava come isolate */}
+              <p className="text-white/70 pl-6">
+                Broker a{' '}
+                {ZONE.map((z, i) => (
+                  <span key={z.slug}>
+                    {i > 0 && ' · '}
+                    <Link href={zonaHref(z)} className="hover:text-white underline-offset-2 hover:underline transition-colors">
+                      {z.citta}
+                    </Link>
+                  </span>
+                ))}
+              </p>
             </div>
             {/* Social */}
             <div className="flex items-center gap-3 mt-5">

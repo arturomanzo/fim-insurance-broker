@@ -205,7 +205,7 @@ export default function BrokerAprilia() {
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
               La nostra sede è a Cisterna di Latina, facilmente raggiungibile da {CITY},
-              Aprilia, Velletri e Latina, Cisterna, Pomezia, Nettuno e tutto il litorale. Offriamo anche consulenze telefoniche e in videocall.
+              Velletri, Latina, Pomezia, Nettuno e dal litorale. Offriamo anche consulenze telefoniche e in videocall.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

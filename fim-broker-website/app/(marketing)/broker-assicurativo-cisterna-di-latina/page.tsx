@@ -204,8 +204,8 @@ export default function BrokerCisterna() {
               Dove trovarci
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              La nostra sede è a Cisterna di Latina, facilmente raggiungibile da {CITY},
-              Aprilia, Velletri e Latina, Aprilia, Velletri e tutto il comprensorio pontino. Offriamo anche consulenze telefoniche e in videocall.
+              La nostra sede è in via Roma 41, a {CITY}, comoda da Latina, Aprilia,
+              Velletri e dal resto della provincia. Offriamo anche consulenze telefoniche e in videocall.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
