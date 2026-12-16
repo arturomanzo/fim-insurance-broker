@@ -91,6 +91,8 @@ export interface VideoScuola {
   pubblicato: string
   /** Pagina che ospita il video intero */
   pagina: string
+  /** Video girato in verticale (9:16): si mostra stretto e centrato */
+  verticale?: boolean
 }
 
 export const VIDEO_RC_PATRIMONIALE_ATTO_1: VideoScuola = {
@@ -119,5 +121,22 @@ export const VIDEO_RC_PATRIMONIALE_ATTO_2: VideoScuola = {
   pagina: '/soluzioni/scuole/rc-patrimoniale-dirigente-dsga',
 }
 
-/** I due atti sulla RC patrimoniale, nell'ordine in cui vanno visti */
-export const VIDEO_RC_PATRIMONIALE = [VIDEO_RC_PATRIMONIALE_ATTO_1, VIDEO_RC_PATRIMONIALE_ATTO_2]
+/** Atto II nella versione verticale mandata da RMSI il 16/12/2026, aggiunta sotto l'orizzontale */
+export const VIDEO_RC_PATRIMONIALE_ATTO_2_VERTICALE: VideoScuola = {
+  id: 'video-colpa-grave-2027-parte-2-verticale',
+  parte: 'Parte 2 di 2 · versione verticale',
+  titolo: VIDEO_RC_PATRIMONIALE_ATTO_2.titolo,
+  src: '/videos/scuole-colpa-grave-2027-atto-2-verticale.mp4',
+  poster: '/videos/scuole-colpa-grave-2027-atto-2-verticale.jpg',
+  durata: 'PT2M52S',
+  pubblicato: '2026-12-16',
+  pagina: '/soluzioni/scuole/rc-patrimoniale-dirigente-dsga',
+  verticale: true,
+}
+
+/** I video sulla RC patrimoniale, nell'ordine in cui vanno visti */
+export const VIDEO_RC_PATRIMONIALE = [
+  VIDEO_RC_PATRIMONIALE_ATTO_1,
+  VIDEO_RC_PATRIMONIALE_ATTO_2,
+  VIDEO_RC_PATRIMONIALE_ATTO_2_VERTICALE,
+]
