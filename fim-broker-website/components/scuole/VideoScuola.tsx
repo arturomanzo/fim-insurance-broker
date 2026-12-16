@@ -29,7 +29,13 @@ export default function VideoScuola({ video }: { video: Video }) {
       <h2 className="text-2xl md:text-3xl font-black text-primary leading-tight mb-3">{video.titolo}</h2>
       {video.sottotitolo && <p className="text-gray-600 leading-relaxed mb-6">{video.sottotitolo}</p>}
       {!video.sottotitolo && <div className="mb-6" />}
-      <div className="rounded-2xl overflow-hidden shadow-lg bg-black aspect-video">
+      <div
+        className={
+          video.verticale
+            ? 'rounded-2xl overflow-hidden shadow-lg bg-black aspect-[9/16] w-full max-w-sm mx-auto'
+            : 'rounded-2xl overflow-hidden shadow-lg bg-black aspect-video'
+        }
+      >
         <video
           controls
           playsInline
