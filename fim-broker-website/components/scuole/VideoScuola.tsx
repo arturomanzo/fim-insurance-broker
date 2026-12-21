@@ -27,7 +27,7 @@ export default function VideoScuola({ video }: { video: Video }) {
         <p className="text-xs font-bold text-accent-cta uppercase tracking-widest mb-2">{video.parte}</p>
       )}
       <h2 className="text-2xl md:text-3xl font-black text-primary leading-tight mb-3">{video.titolo}</h2>
-      {video.sottotitolo && <p className="text-gray-600 leading-relaxed mb-6">{video.sottotitolo}</p>}
+      {video.sottotitolo && <p className="text-gray-600 leading-relaxed whitespace-pre-line mb-6">{video.sottotitolo}</p>}
       {!video.sottotitolo && <div className="mb-6" />}
       <div
         className={
