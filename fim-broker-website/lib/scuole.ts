@@ -140,3 +140,37 @@ export const VIDEO_RC_PATRIMONIALE = [
   VIDEO_RC_PATRIMONIALE_ATTO_2,
   VIDEO_RC_PATRIMONIALE_ATTO_2_VERTICALE,
 ]
+
+/**
+ * Video sulle polizze scolastiche, mandati da RMSI il 21/12/2026 (mail «mettere
+ * sul tuo sito in giornata I VIDEO» e «SECONDO VIDEO DA METTERE SUL SITO»).
+ * Titoli e sottotitoli come scritti nelle mail, maiuscole comprese.
+ */
+export const VIDEO_POLIZZE_SCOLASTICHE_PARTE_1: VideoScuola = {
+  id: 'video-polizze-scolastiche-parte-1',
+  parte: 'Parte 1',
+  titolo: 'POLIZZE SCOLASTICHE: ECCELLENTI IN APPARENZA, RISCHIOSE NELLE CLAUSOLE!',
+  sottotitolo:
+    'DS e DSGA, sapete davvero cosa avete sottoscritto? Nelle pieghe dei contratti potrebbero nascondersi insidie capaci di esporre il vostro patrimonio personale.',
+  src: '/videos/scuole-polizze-scolastiche-parte-1.mp4',
+  poster: '/videos/scuole-polizze-scolastiche-parte-1.jpg',
+  durata: 'PT3M26S',
+  pubblicato: '2026-12-21',
+  pagina: '/soluzioni/scuole',
+}
+
+export const VIDEO_POLIZZE_SCOLASTICHE_PARTE_2: VideoScuola = {
+  id: 'video-polizze-scolastiche-parte-2',
+  parte: 'Parte 2',
+  titolo:
+    'POLIZZE SCOLASTICHE DA 6/7 EURO: E SE, OLTRE A COSTARE POCO, VALGONO ANCORA MENO PERCHÉ SONO VUOTE DI GARANZIE?',
+  sottotitolo: 'SAREBBE CORRETTO PER LA POPOLAZIONE SCOLASTICA CHE PAGA IL PREMIO?\nGuarda cosa abbiamo scoperto',
+  src: '/videos/scuole-polizze-scolastiche-parte-2.mp4',
+  poster: '/videos/scuole-polizze-scolastiche-parte-2.jpg',
+  durata: 'PT9M33S',
+  pubblicato: '2026-12-21',
+  pagina: '/soluzioni/scuole',
+}
+
+/** I video sulle polizze scolastiche, nell'ordine in cui vanno visti */
+export const VIDEO_POLIZZE_SCOLASTICHE = [VIDEO_POLIZZE_SCOLASTICHE_PARTE_1, VIDEO_POLIZZE_SCOLASTICHE_PARTE_2]

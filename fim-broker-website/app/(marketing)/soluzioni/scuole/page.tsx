@@ -6,7 +6,14 @@ import FaqSection from '@/components/ui/FaqSection'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import ScuoleForm from '@/components/forms/ScuoleForm'
 import { scuoleFaq } from '@/lib/faq/scuole'
-import { SCUOLE_DOCS, SCUOLE_EMAIL, SCUOLE_PEC, VIDEO_RC_PATRIMONIALE_ATTO_1 as videoRc } from '@/lib/scuole'
+import {
+  SCUOLE_DOCS,
+  SCUOLE_EMAIL,
+  SCUOLE_PEC,
+  VIDEO_POLIZZE_SCOLASTICHE,
+  VIDEO_RC_PATRIMONIALE_ATTO_1 as videoRc,
+} from '@/lib/scuole'
+import VideoScuola from '@/components/scuole/VideoScuola'
 import { OG_BASE } from '@/lib/seo'
 import { Icona } from '@/components/icons/TettoIcons'
 import { SPUNTA } from '@/lib/icone'
@@ -335,6 +342,22 @@ export default function ScuolePage() {
               deve assicurare il fabbricato, ma è responsabile del contenuto e delle dotazioni affidate. Confondere i
               due piani porta a pagare per un rischio che non è proprio e a lasciare scoperto quello che lo è.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Video sulle polizze scolastiche */}
+      <section id="video-polizze-scolastiche" className="section-padding bg-white scroll-mt-24">
+        <div className="container-custom max-w-4xl">
+          <div className="text-center mb-12">
+            <span className="inline-block bg-primary/10 text-primary text-sm font-semibold px-4 py-1.5 rounded-full">
+              Video · Polizze scolastiche
+            </span>
+          </div>
+          <div className="space-y-16">
+            {VIDEO_POLIZZE_SCOLASTICHE.map((v) => (
+              <VideoScuola key={v.id} video={v} />
+            ))}
           </div>
         </div>
       </section>
