@@ -31,7 +31,7 @@ const VANTAGGI = [
   {
     icon: IDEA,
     title: 'Confronto tra compagnie',
-    desc: 'Lavoriamo con 20 compagnie partner e ti mostriamo le alternative a confronto, garanzie e prezzo.',
+    desc: 'Lavoriamo con più compagnie e ti mostriamo le alternative a confronto, garanzie e prezzo.',
   },
   {
     icon: LUCCHETTO_APERTO,

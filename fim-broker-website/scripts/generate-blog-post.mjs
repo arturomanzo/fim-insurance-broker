@@ -240,7 +240,7 @@ ${elencoNorme}
 
 3. NIENTE PROMESSE. Non scrivere che una polizza fa risparmiare, né di quanto; non scrivere «senza sorprese», «sempre coperto», «nessun rischio». Un cliente può pretendere quello che gli hai promesso per iscritto. Se vuoi parlare di prezzo, di' da cosa dipende, non quanto costa.
 
-4. NIENTE COMPAGNIE in chiave comparativa, nessun nome. FIM lavora con 20 fra mandati diretti e collaborazioni: non scrivere mai «oltre 30 compagnie» o simili.
+4. NIENTE COMPAGNIE in chiave comparativa, nessun nome. Non scrivere mai quante sono le compagnie di FIM (niente «20 compagnie», «oltre 30 compagnie») e non parlare di «mandati» delle compagnie: scrivi «le compagnie con cui lavoriamo».
 
 5. NIENTE CIFRE INVENTATE. Un premio in euro, una percentuale, un numero di sinistri: o viene dal contesto di ricerca web qui sopra e allora citi la fonte nel testo, o non lo scrivi.
 

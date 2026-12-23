@@ -189,7 +189,7 @@ export default function PolicyAnalyzer() {
     e.preventDefault()
     if (!file) { setFileError('Seleziona la tua polizza in formato PDF.'); return }
     if (!formData.nome || !formData.email || !formData.privacy) {
-      setFormError('Compila tutti i campi obbligatori e accetta la privacy.')
+      setFormError('Compila tutti i campi obbligatori e conferma di aver letto l\'informativa privacy.')
       return
     }
 
@@ -577,11 +577,10 @@ export default function PolicyAnalyzer() {
           className="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
         />
         <span className="text-sm text-gray-600">
-          Accetto la{' '}
-          <a href="/privacy-policy" className="text-primary underline" target="_blank">
-            Privacy Policy
-          </a>{' '}
-          e il trattamento dei miei dati per l&apos;analisi della polizza e per essere ricontattato da FIM sui risultati. Il documento PDF non viene salvato. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline" target="_blank">
+            informativa privacy
+          </a>.{' '}
+          I dati servono per l&apos;analisi della polizza e per ricontattarti sui risultati. Il documento PDF non viene salvato. *
         </span>
       </label>
 

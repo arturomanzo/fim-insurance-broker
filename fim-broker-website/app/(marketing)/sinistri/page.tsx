@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { COMPAGNIE_NUMERO } from '@/lib/compagnie'
 import Card from '@/components/ui/Card'
 import FaqSection from '@/components/ui/FaqSection'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
@@ -135,7 +136,7 @@ export default function SinistriPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             {[
               { num: '1 giorno', label: 'Lavorativo, per ricontattarti' },
-              { num: '20', label: 'Compagnie partner' },
+              { num: COMPAGNIE_NUMERO, label: 'Compagnie e partner' },
               { num: '30+', label: 'Anni di mestiere, dal 1993' },
             ].map((s) => (
               <div key={s.label}>

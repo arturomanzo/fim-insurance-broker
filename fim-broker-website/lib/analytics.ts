@@ -3,6 +3,8 @@
  * Chiama sempre gtag() in modo safe (undefined se non caricato).
  */
 
+import { hasAnalyticsConsent, hasMarketingConsent } from '@/lib/consent'
+
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function gtag(...args: any[]): void
@@ -26,11 +28,8 @@ declare global {
 // array di argomenti, che i trigger "Evento personalizzato" di GTM non leggono
 // in modo pulito. Quindi ogni lead spinge anche un evento nominato.
 //
-// GDPR: qui non serve nessun gate. Il push in sé non scrive cookie e non parla
-// con Google; è il tag dentro GTM a farlo, ed è governato dal Consent Mode v2
-// impostato in app/layout.tsx (`ad_storage` / `ad_user_data` su 'denied' finché
-// l'utente non dà il consenso MARKETING). Il Pixel Meta invece è caricato solo
-// col consenso perché Meta il Consent Mode non lo supporta.
+// GDPR: il push si fa solo col consenso MARKETING, e GTM stesso si carica solo
+// dopo il consenso (components/analytics/GoogleTagLoader.tsx), come il Pixel Meta.
 const ADS_LEAD_EVENT = 'fim_lead'
 
 /**
@@ -119,6 +118,7 @@ function pushAdsLead(
 ) {
   if (typeof window === 'undefined') return
   if (!COMMERCIAL_LEAD_TYPES.has(leadType)) return
+  if (!hasMarketingConsent()) return
 
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({
@@ -145,7 +145,10 @@ function track(
       ? { ...params, value: leadValue(leadType), currency: 'EUR' }
       : params
 
-  if (typeof gtag !== 'undefined') gtag('event', eventName, gaParams)
+  // Senza consenso l'evento non va nemmeno in coda: se l'utente accettasse dopo,
+  // Google riceverebbe anche quello che ha fatto prima della scelta.
+  const consenso = hasAnalyticsConsent() || hasMarketingConsent()
+  if (consenso && typeof gtag !== 'undefined') gtag('event', eventName, gaParams)
 
   if (eventName === 'generate_lead') pushAdsLead(leadType, params, options.eventId)
 

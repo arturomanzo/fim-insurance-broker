@@ -81,3 +81,46 @@ export function hasMarketingConsent(): boolean {
 export function hasAnalyticsConsent(): boolean {
   return readConsent()?.analytics === true
 }
+
+/** Cookie e voci di memoria scritti dagli strumenti di misura, divisi per finalità. */
+const TRACCE_ANALITICHE = /^(?:_ga(?:_.*)?|_gid|_gat.*|_clck|_clsk|_cltk)$/
+const TRACCE_MARKETING = /^(?:_gcl_.*|_gac_.*|_fbp|_fbc)$/
+
+/** True se la traccia appartiene a una finalità che non ha (più) il consenso. */
+export function tracciaDaCancellare(nome: string, consenso: { analytics: boolean; marketing: boolean }): boolean {
+  if (TRACCE_ANALITICHE.test(nome)) return !consenso.analytics
+  if (TRACCE_MARKETING.test(nome)) return !consenso.marketing
+  return false
+}
+
+/**
+ * Cancella i cookie delle finalità senza consenso. La chiama il CookieBanner alla
+ * revoca e a ogni apertura di pagina: fino al 23/12/2026 dopo «Solo necessari»
+ * _ga, _gcl_au e _fbp restavano nel browser.
+ */
+export function cancellaTracceNonConsentite(): void {
+  if (typeof window === 'undefined') return
+  const consenso = { analytics: hasAnalyticsConsent(), marketing: hasMarketingConsent() }
+
+  // Google e Meta scrivono i cookie sul dominio principale (.fimbroker.it): per
+  // cancellarli bisogna ripetere lo stesso dominio, quindi si provano tutti.
+  const parti = window.location.hostname.split('.')
+  const domini = ['', ...parti.map((_, i) => `; domain=.${parti.slice(i).join('.')}`)]
+  for (const voce of document.cookie.split(';')) {
+    const nome = voce.split('=')[0].trim()
+    if (!nome || !tracciaDaCancellare(nome, consenso)) continue
+    for (const dominio of domini) {
+      document.cookie = `${nome}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dominio}`
+    }
+  }
+
+  try {
+    for (const memoria of [localStorage, sessionStorage]) {
+      Object.keys(memoria)
+        .filter((k) => tracciaDaCancellare(k, consenso))
+        .forEach((k) => memoria.removeItem(k))
+    }
+  } catch {
+    /* memoria del browser non disponibile: non c'è niente da cancellare */
+  }
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Card from '@/components/ui/Card'
+import { EMAIL_RECLAMI, FAX } from '@/lib/contatti'
 
 export const metadata: Metadata = {
   title: 'Note Legali',
@@ -14,7 +15,7 @@ export default function NoteLegaliPage() {
       <div className="container-custom">
         <Card padding="lg" className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-black text-primary mb-2">Note Legali</h1>
-          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: agosto 2026 — Modulo Unico Precontrattuale (Provv. IVASS n. 147/2024) aggiornato ai Provv. n. 163/2025 (Arbitro Assicurativo) e n. 169/2026 (diritto all&apos;oblio oncologico)</p>
+          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: dicembre 2026 — Modulo Unico Precontrattuale (Provv. IVASS n. 147/2024) aggiornato ai Provv. n. 163/2025 (Arbitro Assicurativo) e n. 169/2026 (diritto all&apos;oblio oncologico)</p>
 
           <div className="prose-fim space-y-8">
             <section>
@@ -26,7 +27,8 @@ export default function NoteLegaliPage() {
                 REA: LT - 187466<br />
                 PEC: fiminsurancebrokersas@pec.it<br />
                 Email: info@fimbroker.it<br />
-                Telefono: +39 06 96883381
+                Telefono: +39 06 96883381<br />
+                Fax: {FAX}
               </p>
             </section>
 
@@ -55,7 +57,9 @@ export default function NoteLegaliPage() {
                 qualità di <strong>broker</strong> ai sensi del D.Lgs. 209/2005 (Codice delle Assicurazioni Private) e del
                 D.Lgs. 68/2018 (recepimento Direttiva IDD). Non rappresenta alcuna compagnia assicurativa: agisce
                 nell&apos;esclusivo interesse dei propri clienti nella ricerca, comparazione e negoziazione di
-                coperture assicurative su un&apos;ampia analisi del mercato.
+                coperture assicurative. L&apos;elenco delle imprese di cui distribuisce i contratti è nella
+                pagina{' '}
+                <Link href="/trasparenza#imprese" className="text-primary underline font-medium">Trasparenza</Link>.
               </p>
               <p>
                 L&apos;informativa precontrattuale completa &mdash; il <strong>Modulo Unico Precontrattuale
@@ -116,7 +120,9 @@ export default function NoteLegaliPage() {
                 <li>
                   <strong>Reclamo all&apos;intermediario.</strong> Il cliente invia reclamo scritto a
                   FIM Insurance Broker S.a.s. — PEC{' '}
-                  <a href="mailto:fiminsurancebrokersas@pec.it" className="text-primary underline">fiminsurancebrokersas@pec.it</a>{' '}
+                  <a href="mailto:fiminsurancebrokersas@pec.it" className="text-primary underline">fiminsurancebrokersas@pec.it</a>,
+                  email{' '}
+                  <a href={`mailto:${EMAIL_RECLAMI}`} className="text-primary underline">{EMAIL_RECLAMI}</a>{' '}
                   o raccomandata A/R a Via Roma 41, 04012 Cisterna di Latina (LT). Riscontro entro{' '}
                   <strong>45 giorni</strong> dalla ricezione.
                 </li>
@@ -130,7 +136,8 @@ export default function NoteLegaliPage() {
                 <li>
                   <strong>Ricorso all&apos;Arbitro Assicurativo.</strong> Decorsi i 45 giorni senza riscontro o in
                   caso di risposta ritenuta non soddisfacente, il cliente può presentare ricorso
-                  all&apos;Arbitro Assicurativo entro <strong>12 mesi</strong> dalla data del reclamo all&apos;impresa.
+                  all&apos;Arbitro Assicurativo entro <strong>12 mesi</strong> dalla data del reclamo
+                  all&apos;impresa o all&apos;intermediario.
                   Il ricorso si presenta online (contributo di 20 euro, rimborsato in caso di
                   accoglimento) sul portale{' '}
                   <a href="https://www.arbitroassicurativo.org" target="_blank" rel="noopener noreferrer" className="text-primary underline font-medium">arbitroassicurativo.org</a>.

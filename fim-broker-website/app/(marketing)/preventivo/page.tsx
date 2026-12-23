@@ -130,7 +130,7 @@ export default function PreventivoPage() {
                 <h3 className="font-bold text-primary mb-4">Perché FIM?</h3>
                 <div className="space-y-3">
                   {[
-                    'Confronto tra 20 compagnie',
+                    'Confronto tra le compagnie con cui lavoriamo',
                     'Consulenza gratuita e senza impegno',
                     `Ricontatto ${RICONTATTO}`,
                     'Assistenza post-vendita inclusa',

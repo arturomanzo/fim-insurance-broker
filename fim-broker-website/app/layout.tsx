@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import { Montserrat, Source_Serif_4 } from 'next/font/google'
-import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import CookieBanner from '@/components/ui/CookieBanner'
 import ClarityLoader from '@/components/analytics/ClarityLoader'
 import MetaPixelLoader from '@/components/analytics/MetaPixelLoader'
 import AttribuzioneCampagna from '@/components/analytics/AttribuzioneCampagna'
+import GoogleTagLoader from '@/components/analytics/GoogleTagLoader'
 import { CONSENT_STORAGE_KEY, CONSENT_VERSION } from '@/lib/consent'
 
 const montserrat = Montserrat({
@@ -21,18 +21,12 @@ const sourceSerif = Source_Serif_4({
   variable: '--font-source-serif',
 })
 
-// GA4 e Google Ads ora sono gestiti DENTRO Google Tag Manager (GTM-T4LC5GFD)
-// per evitare double-counting e centralizzare i tag marketing.
-// Configurare i tag corrispondenti nella UI di GTM con gli ID:
-//   - GA4: G-F6DB47VZ4Z
-//   - Google Ads: AW-18034188310
-const GTM_ID = 'GTM-T4LC5GFD'
-
 // Consent Mode v2 (GDPR + ePrivacy) — eseguito PRIMA di GTM con uno
 // <script> inline sincrono. Setta il default su "denied" per gli storage
 // pubblicitari/analitici e legge l'eventuale consenso pregresso da
 // localStorage ('fim-cookie-consent') per applicarlo subito, prima che
-// GTM carichi i tag. Il CookieBanner aggiorna poi il consenso runtime.
+// i tag di Google partano (components/analytics/GoogleTagLoader.tsx). Il
+// CookieBanner aggiorna poi il consenso runtime.
 const CONSENT_INIT_SCRIPT = `(function(){
   window.dataLayer = window.dataLayer || [];
   function gtag(){window.dataLayer.push(arguments);}
@@ -49,7 +43,7 @@ const CONSENT_INIT_SCRIPT = `(function(){
   });
 
   gtag('set', 'ads_data_redaction', true);
-  gtag('set', 'url_passthrough', true);
+  gtag('set', 'url_passthrough', false);
 
   // Applica subito l'eventuale consenso pregresso salvato in localStorage.
   // Le due finalità sono indipendenti: gli storage pubblicitari seguono
@@ -107,7 +101,7 @@ export const metadata: Metadata = {
   },
   // 154 caratteri — entro la soglia SERP di ~160
   description:
-    'Broker assicurativo indipendente: polizze auto, vita, casa, salute e aziendali su misura. 20 compagnie confrontate per te. Preventivo gratuito.',
+    'Broker assicurativo indipendente: polizze auto, vita, casa, salute e aziendali su misura. Confrontiamo più compagnie per te. Preventivo gratuito.',
   metadataBase: new URL(BASE_URL),
   // Nessun `alternates.canonical` qui: il canonical del root layout viene
   // ereditato da ogni pagina che non ne dichiara uno proprio, e le fa
@@ -302,40 +296,8 @@ export default function RootLayout({
             Inline <script> sincrono: viene eseguito al parse del documento,
             prima di qualsiasi tag iniettato da GTM. */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_INIT_SCRIPT }} />
-
-        {/* Google Tag Manager — caricamento DIFFERITO per ridurre il TBT.
-            gtm.js (~280 KB con GA4/Ads/Pixel) non viene iniettato all'avvio:
-            parte al primo gesto dell'utente (scroll/click/tap/keydown/mousemove)
-            oppure dopo 3,5s, qualunque evento avvenga prima — una sola volta.
-            Le conversioni di chi interagisce restano tracciate; si toglie solo
-            il costo dal critical path iniziale.
-            Consent Mode v2 (CONSENT_INIT_SCRIPT sopra) resta sincrono e gira
-            comunque PRIMA di GTM. Tag aggiuntivi (GA4 G-F6DB47VZ4Z, Google Ads
-            AW-18034188310, Meta Pixel, ecc.) sono configurati DENTRO GTM. */}
-        <Script id="gtm-init" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];function gtmLoad(){w[l].push(
-{'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
-var loaded=false;function trigger(){if(loaded)return;loaded=true;
-['scroll','mousemove','touchstart','keydown','click'].forEach(function(e){
-w.removeEventListener(e,trigger);});gtmLoad();}
-['scroll','mousemove','touchstart','keydown','click'].forEach(function(e){
-w.addEventListener(e,trigger,{once:true,passive:true});});
-w.setTimeout(trigger,3500);
-})(window,document,'script','dataLayer','${GTM_ID}');`}
-        </Script>
       </head>
       <body className={`${montserrat.className} min-h-screen flex flex-col`}>
-        {/* Google Tag Manager (noscript) — deve stare immediatamente dopo <body> */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:text-primary focus:rounded-lg focus:shadow-lg focus:font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
@@ -360,9 +322,8 @@ w.setTimeout(trigger,3500);
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
-        {/* GA4 (G-F6DB47VZ4Z) e Google Ads (AW-18034188310) sono ora gestiti
-            DENTRO Google Tag Manager (GTM-T4LC5GFD) per evitare double-counting.
-            Configura i tag corrispondenti nella UI di GTM. */}
+        {/* Google Analytics 4 e Google Ads — caricati SOLO dopo il consenso, ognuno
+            per la sua finalità (vedi components/analytics/GoogleTagLoader.tsx). */}
         {/* Microsoft Clarity — caricato SOLO previo consenso analitico
             (vedi components/analytics/ClarityLoader.tsx). */}
         {children}
@@ -375,6 +336,9 @@ w.setTimeout(trigger,3500);
         {/* Da quale campagna arriva il visitatore: lo allegano i moduli che
             creano un lead (lib/campagnaBrowser.ts). */}
         <AttribuzioneCampagna />
+        {/* Dopo AttribuzioneCampagna, che legge il gclid dall'indirizzo prima che
+            GoogleTagLoader lo tolga a chi non ha accettato il marketing. */}
+        <GoogleTagLoader />
         {/* Vercel Web Analytics — conteggio visite senza cookie e senza
             identificativi persistenti, quindi fuori dal banner: conta anche
             chi rifiuta i cookie statistici, che GA4 non vede. Script e invio

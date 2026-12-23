@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Card from '@/components/ui/Card'
 import Link from 'next/link'
 import { AUTHORS, buildPersonSchema } from '@/lib/authors'
-import { COMPAGNIE_NOMI } from '@/lib/compagnie'
+import { COMPAGNIE_NOMI, COMPAGNIE_NUMERO } from '@/lib/compagnie'
 import { OG_BASE } from '@/lib/seo'
 import { linkWhatsApp } from '@/lib/whatsappSito'
 import { RICONTATTO } from '@/lib/tempi'
@@ -176,7 +176,7 @@ export default function ChiSiamoPage() {
               <div className="grid grid-cols-2 gap-4">
                 {[
                   { value: '30+', label: 'Anni di mestiere' },
-                  { value: '20', label: 'Compagnie partner' },
+                  { value: COMPAGNIE_NUMERO, label: 'Compagnie e partner' },
                 ].map((stat) => (
                   <div key={stat.label} className="text-center p-4 bg-gray-50 rounded-xl">
                     <div className="text-2xl font-black text-primary">{stat.value}</div>
@@ -186,10 +186,10 @@ export default function ChiSiamoPage() {
               </div>
               <div className="space-y-3 mt-6">
                 {[
-                  { icon: ANALISI, title: 'Analisi oggettiva', desc: 'Dati concreti, non opinioni. Cerchiamo la verità nei numeri per consigliarti senza conflitti di interesse.' },
+                  { icon: ANALISI, title: 'Analisi oggettiva', desc: 'Dati concreti, non opinioni. Cerchiamo la verità nei numeri e prima della firma ti diciamo come siamo remunerati.' },
                   { icon: BUSSOLA, title: 'Guida nella complessità', desc: 'Prendiamo il timone nei momenti critici: sinistri, contenziosi, rinnovi strategici.' },
                   { icon: BANDIERA, title: 'Visione strategica', desc: 'L\'assicurazione non è un costo: è un investimento. Ti aiutiamo a pianificare per crescere.' },
-                  { icon: BILANCIA, title: 'Indipendenza assoluta', desc: 'Non rappresentiamo compagnie. Le offerte di 20 partner confrontate con un solo obiettivo: il tuo.' },
+                  { icon: BILANCIA, title: 'Indipendenza assoluta', desc: 'Non rappresentiamo compagnie. Le offerte dei nostri partner confrontate con un solo obiettivo: il tuo.' },
                 ].map((val) => (
                   <Card key={val.title} className="flex items-start gap-4">
                     <Icona forma={val.icon} size={44} className="text-primary" />
@@ -382,10 +382,10 @@ export default function ChiSiamoPage() {
               Le Nostre Compagnie Partner
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-primary mb-4">
-              Accesso a 20 compagnie partner
+              Le compagnie con cui lavoriamo
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Come broker indipendente, siamo convenzionati con le principali compagnie assicurative italiane e internazionali. Confrontiamo le offerte per trovare la soluzione più adatta a te.
+              Come broker indipendente, lavoriamo con compagnie italiane e internazionali, direttamente o tramite altri intermediari. Confrontiamo le offerte per trovare la soluzione più adatta a te.
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -399,7 +399,8 @@ export default function ChiSiamoPage() {
             ))}
           </div>
           <p className="text-center text-gray-500 text-sm mt-6">
-            + molte altre compagnie a seconda del prodotto assicurativo richiesto
+            L&apos;elenco completo, con il tipo di rapporto, è nella pagina{' '}
+            <Link href="/trasparenza#imprese" className="text-primary underline">Trasparenza</Link>.
           </p>
         </div>
       </section>

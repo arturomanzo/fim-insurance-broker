@@ -8,6 +8,7 @@ import {
   NORMATIVA_LABEL,
   PROVVEDIMENTO_VIGENTE,
   RC_PROFESSIONALE_MASSIMALE,
+  RUI_ARTURO,
   RUI_DATA_ISCRIZIONE,
   RUI_NUMERO,
   ULTIMA_REVISIONE,
@@ -57,7 +58,10 @@ const SEZIONI_MUP = [
           e riassicurativa svolta a titolo principale. FIM Insurance Broker non è iscritta alla
           Sezione E del RUI e non opera per conto o su incarico di un altro intermediario.
         </p>
-        <p><strong>Legale rappresentante:</strong> Arturo Manzo (socio accomandatario).</p>
+        <p>
+          <strong>Legale rappresentante:</strong> Arturo Manzo (socio accomandatario), iscritto
+          alla Sezione B del RUI con il numero {RUI_ARTURO.numero} dal {RUI_ARTURO.data}.
+        </p>
         <p>
           <strong>Autorità di vigilanza:</strong> IVASS — Istituto per la Vigilanza sulle
           Assicurazioni, Via del Quirinale 21, 00187 Roma —{' '}
@@ -208,14 +212,13 @@ const SEZIONI_MUP = [
           (art. 117, comma 3-bis, del Codice). <strong>FIM Insurance Broker non si avvale di questa
           facoltà</strong> e opera con il regime del conto corrente separato.
         </p>
-        {/* Arturo, 31/10/2026: tutti gli accordi con le imprese prevedono l'incasso. Se se ne
-            aggiunge uno che non lo prevede, questo paragrafo torna condizionato (art. 118, c. 2). */}
+        {/* Condizionato dal 23/12/2026: con X Underwriting (accordo del 04/11/2026) il premio
+            lo incassa a titolo liberatorio solo X Underwriting (art. 118, c. 2). */}
         <p>
-          <strong>Efficacia liberatoria.</strong> Il premio pagato a FIM Insurance Broker si
-          considera pagato direttamente all&apos;impresa di assicurazione, con effetto liberatorio
-          per il contraente: gli accordi sottoscritti da FIM Insurance Broker con le imprese di cui
-          distribuisce i contratti prevedono l&apos;incasso dei premi (art. 118, comma 2, del Codice
-          delle Assicurazioni Private).
+          <strong>Efficacia liberatoria.</strong> Il premio pagato a FIM Insurance Broker ha effetto
+          liberatorio per il contraente, cioè si considera pagato direttamente all&apos;impresa, se
+          l&apos;accordo con l&apos;impresa lo prevede (art. 118 del Codice delle Assicurazioni
+          Private). Lo indichiamo per ogni contratto nel Modulo Unico Precontrattuale.
         </p>
         <p><strong>Modalità di pagamento ammesse:</strong></p>
         <ol className="list-decimal pl-5 space-y-1 my-2">
@@ -339,7 +342,9 @@ const SEZIONI_MUP = [
         </p>
         <p>
           <strong>Clausole nulle.</strong> Le clausole contrattuali in contrasto con l&apos;art. 2,
-          commi da 1 a 5, della Legge n. 193 del 2023 sono nulle, e le informazioni eventualmente
+          commi da 1 a 5, della Legge n. 193 del 2023 sono nulle, fatta salva l&apos;efficacia e la
+          validità del contratto. La nullità opera soltanto a vantaggio del contraente o
+          dell&apos;assicurato ed è rilevabile d&apos;ufficio. Le informazioni eventualmente
           acquisite in violazione del diritto all&apos;oblio non possono incidere sulle condizioni
           del rapporto contrattuale.
         </p>
@@ -427,10 +432,11 @@ export default function TrasparenzaPage() {
                 ))}
               </div>
               <p className="text-gray-500 text-xs mt-4">
-                Le imprese indicate come &laquo;collaborazione tramite agenzia&raquo; sono raggiunte
-                attraverso accordi di collaborazione orizzontale con altri intermediari iscritti al
-                RUI: per il singolo contratto gli estremi dell&apos;intermediario coinvolto sono
-                indicati nel Modulo che ti consegniamo.
+                Alcuni nomi in elenco non sono imprese ma intermediari iscritti al RUI: agenzie
+                tradizionali e agenzie di sottoscrizione, con cui lavoriamo in collaborazione
+                orizzontale. Accanto trovi l&apos;agenzia o l&apos;impresa che assume il rischio. Per
+                il singolo contratto, gli estremi dell&apos;intermediario coinvolto e dell&apos;impresa
+                sono indicati nel Modulo che ti consegniamo.
               </p>
             </div>
           </Card>

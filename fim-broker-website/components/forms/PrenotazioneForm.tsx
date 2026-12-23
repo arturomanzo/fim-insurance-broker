@@ -271,11 +271,10 @@ export default function PrenotazioneForm() {
           className="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
         />
         <span className="text-sm text-gray-600">
-          Accetto la{' '}
-          <a href="/privacy-policy" className="text-primary underline" target="_blank">
-            Privacy Policy
-          </a>{' '}
-          e il trattamento dei dati personali per la gestione della prenotazione. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline" target="_blank">
+            informativa privacy
+          </a>.{' '}
+          I dati servono a FIM per gestire la prenotazione. *
         </span>
       </label>
 

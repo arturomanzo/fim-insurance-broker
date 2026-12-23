@@ -55,8 +55,9 @@ const PROMESSE = [
   { re: /\bnessun\s+rischio\b/i, cosa: 'promessa implicita di copertura' },
   { re: /\bmiglior[ei]?\s+rapporto\s+(?:qualità|copertura|costi|protezione|prezzo|garanzie|tra\b|fra\b)/i, cosa: 'superlativo sul prezzo non verificabile' },
   { re: /\b(?:prezz[oi]|premi[o]?|tariff[ae])\s+(?:più\s+)?competitiv[oaie]\b/i, cosa: 'promessa di prezzo competitivo' },
-  { re: /\b(?:intero|tutto il) mercato\b/i, cosa: 'copertura del mercato non documentata (le compagnie sono 20)' },
-  { re: /(?:oltre|più\s+di)\s+(?:30|trenta)\s+compagnie|\b30\+\s*compagnie/i, cosa: 'claim «30+ compagnie» (i mandati e le collaborazioni sono 20)' },
+  { re: /\b(?:intero|tutto il) mercato\b/i, cosa: 'copertura del mercato non documentata' },
+  { re: /\b(?:20|30|venti|trenta)\+?\s+(?:compagnie|partner)\b/i, cosa: 'numero di compagnie: vale solo l\'elenco di /trasparenza (lib/compagnie.ts)' },
+  { re: /\bmandat[oi]\s+dirett[oi]\b/i, cosa: 'il mandato al broker lo dà il cliente: con le compagnie sono «accordi diretti»' },
 ]
 
 // Dal 22/11/2026 il sito non ha emoji. © ® ™ sono testo, non emoji.

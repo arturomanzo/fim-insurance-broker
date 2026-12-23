@@ -179,7 +179,7 @@ export default function CyberRiskPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/40 rounded-full px-4 py-1.5 text-sm font-semibold mb-5 text-accent-light">
               <Icona forma={OMBRELLO} size={16} />
-              DUAL Cyber Smart Plus — Mandato diretto FIM
+              DUAL Cyber Smart Plus — Accordo diretto con FIM
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
               Un attacco cyber<br />
@@ -259,7 +259,7 @@ export default function CyberRiskPage() {
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
               DUAL Cyber Smart Plus è il prodotto che FIM ha selezionato per la protezione cyber di PMI e professionisti.
-              Abbiamo un mandato diretto con DUAL: trattiamo con loro senza passaggi intermedi.
+              Abbiamo un accordo diretto con DUAL: trattiamo con loro senza passaggi intermedi.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -288,7 +288,7 @@ export default function CyberRiskPage() {
               <div className="bg-primary px-6 py-4 flex items-center justify-between">
                 <div>
                   <p className="text-white font-black text-lg">DUAL Cyber Smart Plus</p>
-                  <p className="text-white/70 text-sm">Mandato diretto FIM Insurance Broker</p>
+                  <p className="text-white/70 text-sm">Accordo diretto con FIM Insurance Broker</p>
                 </div>
                 <div className="text-right">
                   <p className="text-accent font-black text-xl">Su preventivo</p>
@@ -431,8 +431,8 @@ export default function CyberRiskPage() {
             {[
               {
                 icon: SIGILLO,
-                title: 'Mandato diretto DUAL',
-                desc: 'FIM ha un mandato diretto con DUAL Italia, specializzata nel cyber risk: la polizza la chiediamo noi, senza passare da un\'agenzia.',
+                title: 'Accordo diretto con DUAL',
+                desc: 'FIM ha un accordo diretto con DUAL Italia, specializzata nel cyber risk: la polizza la chiediamo noi, senza passare da un\'agenzia.',
               },
               {
                 icon: ANALISI,

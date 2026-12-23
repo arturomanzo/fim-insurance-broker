@@ -169,7 +169,7 @@ export default function VerificaRequisiti() {
       return
     }
     if (!formData.nome || !formData.email || !formData.privacy) {
-      setErrorMsg('Compila nome ed email e accetta la privacy.')
+      setErrorMsg('Compila nome ed email e conferma di aver letto l\'informativa privacy.')
       return
     }
 
@@ -474,12 +474,11 @@ export default function VerificaRequisiti() {
           className="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
         />
         <span className="text-sm text-gray-600">
-          Accetto la{' '}
-          <a href="/privacy-policy" className="text-primary underline" target="_blank">
-            Privacy Policy
-          </a>{' '}
-          e il trattamento dei miei dati per la verifica e per essere ricontattato da FIM con un preventivo. I PDF non
-          vengono salvati. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline" target="_blank">
+            informativa privacy
+          </a>.{' '}
+          I dati servono per la verifica e per ricontattarti con un preventivo. I PDF non vengono
+          salvati. *
         </span>
       </label>
 

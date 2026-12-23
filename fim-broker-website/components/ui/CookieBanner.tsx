@@ -5,10 +5,12 @@ import Link from 'next/link'
 import {
   CONSENT_STORAGE_KEY,
   CONSENT_VERSION,
+  cancellaTracceNonConsentite,
   readConsent,
   type ConsentChoice,
   type StoredConsent,
 } from '@/lib/consent'
+import { spegniAnalytics } from '@/components/analytics/GoogleTagLoader'
 import { Icona } from '@/components/icons/TettoIcons'
 import { BISCOTTO } from '@/lib/icone'
 
@@ -66,7 +68,9 @@ export default function CookieBanner() {
   // tecnici richiedono opt-in esplicito (Linee guida Garante 2021).
   const [analyticsChecked, setAnalyticsChecked] = useState(false)
   const [marketingChecked, setMarketingChecked] = useState(false)
-  const firstButtonRef = useRef<HTMLButtonElement>(null)
+  // Vero quando il banner è riaperto da chi una scelta l'ha già fatta.
+  const [sceltaGiaFatta, setSceltaGiaFatta] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
 
   /**
    * Salva le due finalità in modo indipendente. Ogni pulsante del banner passa
@@ -74,6 +78,7 @@ export default function CookieBanner() {
    * "solo analitici" non può più tradursi in consenso pubblicitario.
    */
   const saveConsent = useCallback((analytics: boolean, marketing: boolean) => {
+    const prima = readConsent()
     const payload: StoredConsent = {
       version: CONSENT_VERSION,
       choice: choiceFrom(analytics, marketing),
@@ -82,14 +87,37 @@ export default function CookieBanner() {
       timestamp: new Date().toISOString(),
     }
     localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(payload))
-    // Propaga la scelta al Consent Mode v2 di Google (GA4 + Google Ads in GTM)
-    updateGtagConsent(analytics, marketing)
-    // Notifica i loader consent-aware (Meta Pixel, Microsoft Clarity)
+    const cambiata = prima !== null && (prima.analytics !== analytics || prima.marketing !== marketing)
+    if (cambiata) {
+      // La pagina si ricarica: avvisare Google adesso gli manderebbe un ultimo
+      // segnale con l'indirizzo della pagina, proprio mentre l'utente revoca.
+      spegniAnalytics()
+    } else {
+      // Propaga la scelta al Consent Mode v2 di Google (GA4 + Google Ads in GTM)
+      updateGtagConsent(analytics, marketing)
+    }
+    // Notifica i loader consent-aware (Google, Meta Pixel, Microsoft Clarity)
     notifyConsentUpdated()
     setVisible(false)
+    // La scelta è cambiata rispetto a prima: gli script già caricati non si
+    // possono togliere, quindi si cancellano i cookie e si riparte da capo.
+    if (cambiata) {
+      cancellaTracceNonConsentite()
+      window.location.reload()
+    }
   }, [])
 
+  /**
+   * La X e il tasto Esc. Alla prima visita valgono come rifiuto (Linee guida del
+   * Garante del 10/06/2021); se una scelta c'è già, chiudono e non la toccano.
+   */
+  const chiudi = useCallback(() => {
+    if (readConsent()) setVisible(false)
+    else saveConsent(false, false)
+  }, [saveConsent])
+
   useEffect(() => {
+    cancellaTracceNonConsentite()
     // readConsent() ritorna null anche per i consensi di versione precedente:
     // quelli non sono ereditabili e il banner torna a chiedere.
     if (!readConsent()) {
@@ -109,6 +137,7 @@ export default function CookieBanner() {
       const saved = readConsent()
       setAnalyticsChecked(saved?.analytics === true)
       setMarketingChecked(saved?.marketing === true)
+      setSceltaGiaFatta(saved !== null)
       setShowDetails(true)
       setVisible(true)
     }
@@ -118,21 +147,22 @@ export default function CookieBanner() {
 
   useEffect(() => {
     if (!visible) return
-    firstButtonRef.current?.focus()
+    // Il fuoco va alla finestra, non a un pulsante: nessuna scelta suggerita.
+    dialogRef.current?.focus()
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      // Chiudere senza scegliere equivale a rifiutare: solo cookie tecnici.
-      saveConsent(false, false)
+      if (e.key === 'Escape') chiudi()
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [visible, saveConsent])
+  }, [visible, chiudi])
 
   if (!visible) return null
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-[60] p-4 md:p-6 animate-slide-up"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed bottom-0 left-0 right-0 z-[60] p-4 md:p-6 animate-slide-up focus:outline-none"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cookie-banner-title"
@@ -142,6 +172,16 @@ export default function CookieBanner() {
         <div className="gradient-primary px-6 py-4 flex items-center gap-3">
           <Icona forma={BISCOTTO} size={40} className="text-white" />
           <h2 className="text-white font-bold text-lg" id="cookie-banner-title">Preferenze Cookie</h2>
+          <button
+            type="button"
+            onClick={chiudi}
+            aria-label={sceltaGiaFatta ? 'Chiudi senza cambiare le tue scelte' : 'Chiudi e continua con i soli cookie tecnici'}
+            className="ml-auto flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border-2 border-white text-white hover:bg-white hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+              <path d="M5 5l14 14M19 5L5 19" />
+            </svg>
+          </button>
         </div>
 
         <div className="p-6">
@@ -150,6 +190,9 @@ export default function CookieBanner() {
             usato e cookie di profilazione per misurare le nostre campagne pubblicitarie. Le ultime
             due cose sono separate: puoi accettarne una e rifiutare l&apos;altra da
             &ldquo;Personalizza&rdquo;.{' '}
+            {sceltaGiaFatta
+              ? 'Se chiudi con la X, le scelte che hai già fatto non cambiano.'
+              : 'Se chiudi con la X, continui senza cookie o altri strumenti di tracciamento diversi da quelli tecnici.'}{' '}
             <Link href="/cookie-policy" className="text-primary underline font-medium">
               Leggi la Cookie Policy
             </Link>
@@ -233,7 +276,6 @@ export default function CookieBanner() {
           {/* Azioni */}
           <div className="flex flex-wrap items-center gap-3">
             <button
-              ref={firstButtonRef}
               onClick={() => saveConsent(true, true)}
               className="btn-primary text-sm px-5 py-2.5"
             >
@@ -241,23 +283,23 @@ export default function CookieBanner() {
             </button>
             <button
               onClick={() => saveConsent(false, false)}
-              className="btn-secondary text-sm px-5 py-2.5"
+              className="btn-primary text-sm px-5 py-2.5"
             >
               Solo necessari
             </button>
             {showDetails ? (
               <button
                 onClick={() => saveConsent(analyticsChecked, marketingChecked)}
-                className="text-sm text-primary font-semibold hover:underline"
+                className="btn-secondary text-sm px-5 py-2.5"
               >
                 Salva preferenze
               </button>
             ) : (
               <button
                 onClick={() => setShowDetails(true)}
-                className="text-sm text-gray-500 hover:text-primary transition-colors"
+                className="btn-secondary text-sm px-5 py-2.5"
               >
-                Personalizza →
+                Personalizza
               </button>
             )}
           </div>

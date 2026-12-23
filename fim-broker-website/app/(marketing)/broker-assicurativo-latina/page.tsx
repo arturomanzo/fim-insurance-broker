@@ -66,11 +66,11 @@ const pageSchema = {
 // 67 caratteri: dentro la soglia di Google, con "assicurazioni" e "Latina" in testa.
 export const metadata: Metadata = {
   title: { absolute: `Broker Assicurativo e Assicurazioni a ${CITY} | FIM Insurance Broker` },
-  description: `Assicurazioni a ${CITY} e provincia con un broker indipendente: auto, casa, impresa, scuole. 20 compagnie a confronto, sede a Cisterna, analisi gratuita.`,
+  description: `Assicurazioni a ${CITY} e provincia con un broker indipendente: auto, casa, impresa, scuole. Più compagnie a confronto, sede a Cisterna, analisi gratuita.`,
   openGraph: {
     ...OG_BASE,
     url: `/${SLUG}`,
-    images: [{ url: `/api/og?title=Broker+Assicurativo+a+${CITY}&tag=FIM+Insurance+Broker&sub=Confrontiamo+20+compagnie.+Preventivo+gratuito.`, width: 1200, height: 630 }],
+    images: [{ url: `/api/og?title=Broker+Assicurativo+a+${CITY}&tag=FIM+Insurance+Broker&sub=Confrontiamo+più+compagnie.+Preventivo+gratuito.`, width: 1200, height: 630 }],
   },
   alternates: { canonical: `/${SLUG}` },
 }
@@ -115,7 +115,7 @@ const rischiLocali = [
 
 const vantaggi = [
   { icon: BILANCIA, title: 'Indipendenza totale', desc: `Non rappresentiamo nessuna compagnia: a ${CITY} lavoriamo solo per il tuo interesse.` },
-  { icon: BARRE, title: '20 compagnie partner', desc: 'Allianz, Generali, AXA, HDI, Unipol, Prima e le altre con cui collaboriamo.' },
+  { icon: BARRE, title: 'Più compagnie a confronto', desc: 'Allianz, Generali, AXA, HDI, Unipol, Prima e le altre con cui collaboriamo.' },
   { icon: PERSONE, title: 'Consulente dedicato', desc: 'Un professionista che conosce il tuo nome, non un call center.' },
   { icon: CRONOMETRO, title: 'Gestione sinistri', desc: 'Ti seguiamo dalla denuncia alla liquidazione e teniamo noi i contatti con la compagnia.' },
 ]
@@ -133,7 +133,7 @@ const domande = [
   },
   {
     domanda: 'Che differenza c\'è tra un broker e un agente?',
-    risposta: 'L\'agente ha il mandato di una o più compagnie e ne vende i prodotti. Il broker lavora su incarico del cliente: noi mettiamo a confronto le offerte di 20 compagnie e ti diciamo quale copertura regge per il tuo caso.',
+    risposta: 'L\'agente ha il mandato di una o più compagnie e ne vende i prodotti. Il broker lavora su incarico del cliente: noi mettiamo a confronto le offerte delle compagnie con cui lavoriamo e ti diciamo quale copertura regge per il tuo caso.',
     link: { href: '/blog/differenza-broker-agente-assicurativo', label: 'Le differenze, spiegate per bene' },
   },
   {
@@ -173,7 +173,7 @@ export default function BrokerLatina() {
             </h1>
             <p className="text-xl text-white/80 leading-relaxed mb-8">
               Siamo un broker indipendente con sede a Cisterna, a pochi chilometri da {CITY}.
-              Mettiamo a confronto le offerte di 20 compagnie, ti diciamo cosa copre davvero
+              Mettiamo a confronto le offerte delle compagnie con cui lavoriamo, ti diciamo cosa copre davvero
               ogni polizza e da cosa dipende il premio, prima che tu firmi.
             </p>
             <div className="flex flex-wrap gap-3">

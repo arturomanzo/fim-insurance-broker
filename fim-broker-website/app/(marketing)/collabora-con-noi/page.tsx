@@ -46,8 +46,8 @@ const vantaggi = [
   },
   {
     icon: PALAZZO,
-    title: '20 compagnie partner',
-    desc: 'Accesso diretto alle principali compagnie del mercato: Allianz, Generali, AXA, HDI, Unipol, Prima e molte altre.',
+    title: 'Più compagnie partner',
+    desc: 'Lavori con le compagnie del nostro elenco: Allianz, Generali, AXA, HDI, Unipol, Prima e le altre pubblicate in Trasparenza.',
   },
   {
     icon: LIBRO,
@@ -175,7 +175,7 @@ export default function CollaboraConNoiPage() {
               Entra a far parte del <span className="text-accent">mondo FIM</span>
             </h1>
             <p className="text-xl text-white/80 leading-relaxed mb-8">
-              Siamo un broker indipendente, un mestiere di famiglia dal 1993, 20 compagnie partner
+              Siamo un broker indipendente, un mestiere di famiglia dal 1993, con più compagnie partner
               e un team che mette le persone al centro. Se cerchi un contesto professionale serio,
               dinamico e orientato alla crescita, parliamone.
             </p>

@@ -22,7 +22,7 @@ export default function Hero() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm mb-6 backdrop-blur-sm">
               <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-              Broker autorizzato IVASS — RUI B000405449
+              Broker iscritto al RUI, Sez. B n. B000405449 — vigilanza IVASS
             </div>
 
             {/* Headline */}
@@ -77,7 +77,7 @@ export default function Hero() {
                 { label: 'Analisi oggettiva e trasparente' },
                 { label: 'Guida esperta nella complessità' },
                 { label: 'Nel mestiere dal 1993' },
-                { label: '20 compagnie confrontate' },
+                { label: 'Più compagnie a confronto' },
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-2">
                   <Icona forma={SPUNTA} size={14} className="text-accent" />
@@ -118,6 +118,7 @@ export default function Hero() {
                   ))}
                 </div>
                 <p className="text-xs text-gray-600 font-semibold">4.9/5 Google</p>
+                <p className="text-[11px] text-gray-500">Recensioni non verificate da FIM</p>
               </div>
             </div>
           </div>
