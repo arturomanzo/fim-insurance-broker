@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   // Description: entro la soglia ~160 di Google.
   // USP "indipendente" + territorio + numero compagnie + CTA "analisi gratuita".
   description:
-    'Broker assicurativo indipendente a Cisterna di Latina, al lavoro in tutta Italia: confrontiamo 20 compagnie per trovare la polizza giusta. Analisi gratuita.',
+    'Broker assicurativo indipendente a Cisterna di Latina, al lavoro in tutta Italia: confrontiamo più compagnie per trovare la polizza giusta. Analisi gratuita.',
   alternates: { canonical: '/' },
   openGraph: {
     ...OG_BASE,
@@ -89,7 +89,7 @@ const PILASTRI: { icon: ReactNode; title: string; desc: string }[] = [
   {
     icon: <IconTrasparenza className="text-accent" size={28} />,
     title: 'Trasparenza Assoluta',
-    desc: 'Nessun conflitto di interesse, nessun costo nascosto. Ogni clausola spiegata, ogni alternativa mostrata. Vedi esattamente cosa paghi e perché.',
+    desc: 'Lavoriamo su incarico del cliente e prima della firma ti diciamo come siamo remunerati. Ogni clausola spiegata, ogni alternativa mostrata. Vedi esattamente cosa paghi e perché.',
   },
   {
     icon: <IconDesign className="text-accent" size={28} />,
@@ -401,6 +401,7 @@ export default function HomePage() {
               <span className="text-sm font-bold text-gray-700">4.9</span>
               <span className="text-sm text-gray-500">su Google Reviews</span>
             </div>
+            <p className="text-xs text-gray-500 mt-3">Recensioni pubblicate su Google, non verificate da FIM.</p>
           </div>
           {/* CTA lascia recensione */}
           <div className="text-center mt-8">

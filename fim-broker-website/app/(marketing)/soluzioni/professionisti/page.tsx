@@ -285,7 +285,7 @@ export default function ProfessionistiPage() {
                   {
                     icon: LENTE,
                     title: 'Confrontiamo il mercato per te',
-                    desc: 'Non rappresentiamo una sola compagnia: confrontiamo AXA, Allianz, Generali, HDI e molte altre e mettiamo a confronto coperture e premi.',
+                    desc: 'Non rappresentiamo una sola compagnia: confrontiamo AXA, Allianz, Generali, HDI e le altre con cui lavoriamo e mettiamo a confronto coperture e premi.',
                   },
                   {
                     icon: CRONOMETRO,

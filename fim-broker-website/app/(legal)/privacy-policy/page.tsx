@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
       <div className="container-custom">
         <Card padding="lg" className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-black text-primary mb-2">Privacy Policy</h1>
-          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: Novembre 2026</p>
+          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: Dicembre 2026</p>
 
           <div className="prose-fim space-y-8">
             <section>
@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
                 che visitano il presente sito web e che richiedono i nostri servizi.
               </p>
               <p>
-                Contatto privacy: privacy@fimbroker.it
+                Contatto privacy: privacy@fimbroker.it — PEC: fiminsurancebrokersas@pec.it
               </p>
             </section>
 
@@ -32,11 +32,16 @@ export default function PrivacyPolicyPage() {
               <h2>2. Dati raccolti e finalità</h2>
               <p>Raccogliamo e trattiamo le seguenti categorie di dati personali:</p>
               <ul>
-                <li><strong>Dati di navigazione</strong>: indirizzo IP, tipo di browser, pagine visitate, per finalità statistiche anonime</li>
+                <li><strong>Dati di navigazione</strong>: indirizzo IP, tipo di browser, pagine visitate. Servono a far funzionare il sito, a proteggerlo da abusi e a correggere gli errori (base giuridica: legittimo interesse). Le statistiche individuali e la misurazione delle campagne partono solo con il tuo consenso, come spiega la <a href="/cookie-policy" className="text-primary underline">Cookie Policy</a></li>
                 <li><strong>Dati forniti dall&apos;utente</strong>: nome, cognome, email, telefono, richiesti per l&apos;erogazione dei servizi di preventivazione e consulenza</li>
                 <li><strong>Dati di comunicazione</strong>: messaggi inviati tramite form di contatto o tramite l&apos;assistente virtuale FIMA (elaborati da Anthropic AI per generare le risposte), nonché messaggi scritti e vocali, email e videochiamate scambiati con FIM nell&apos;ambito del rapporto</li>
                 <li><strong>Dati di iscrizione alla newsletter</strong>: indirizzo email fornito volontariamente per ricevere comunicazioni commerciali e aggiornamenti assicurativi (solo previo consenso esplicito)</li>
                 <li><strong>Documenti caricati per la preventivazione</strong>: documenti che l&apos;utente sceglie volontariamente di caricare (es. carta d&apos;identità, patente, libretto di circolazione, visura), trattati al solo fine di elaborare il preventivo richiesto. I file sono conservati in archivio cifrato ad accesso riservato e cancellati al termine della preventivazione (base giuridica: esecuzione di misure precontrattuali su richiesta dell&apos;interessato)</li>
+                <li><strong>Polizze inviate per una seconda opinione</strong>: i PDF che alleghi ci arrivano per email e servono solo a preparare il confronto che ci hai chiesto</li>
+                <li><strong>Area Cliente</strong>: l&apos;indirizzo email con cui entri, che usiamo per mandarti il link di accesso e mostrarti le tue polizze e i relativi documenti (base giuridica: esecuzione del contratto)</li>
+                <li><strong>Questionario richieste ed esigenze</strong>: le risposte, la data, l&apos;indirizzo IP e il browser con cui lo compili, a prova della compilazione (base giuridica: obbligo legale)</li>
+                <li><strong>Richieste degli istituti scolastici</strong>: nome, ruolo e recapiti di chi ci scrive per conto della scuola</li>
+                <li><strong>Candidature</strong>: i dati che invii dalla pagina &ldquo;Collabora con noi&rdquo;, usati solo per valutare la collaborazione (base giuridica: esecuzione di misure precontrattuali)</li>
               </ul>
               <p>Le finalità del trattamento sono:</p>
               <ul>
@@ -77,6 +82,12 @@ export default function PrivacyPolicyPage() {
                   ricontattarti sui risultati, e trattati come quelli dei moduli di contatto del sito. Il
                   report ha valore informativo e non costituisce una valutazione di adeguatezza ai sensi
                   della normativa IVASS.
+                </li>
+                <li>
+                  <strong>Verifica requisiti</strong>: il bando o il contratto che carichi, e la polizza
+                  se la alleghi, sono trasmessi ad Anthropic per ricavare le coperture richieste. I file
+                  non vengono conservati sui nostri server. Nome, recapiti e un riepilogo del risultato
+                  sono salvati nel nostro archivio contatti per ricontattarti.
                 </li>
               </ul>
               <p>
@@ -198,7 +209,7 @@ export default function PrivacyPolicyPage() {
                   <strong>Anthropic Ireland, Limited</strong> (Dublino, Irlanda) — elabora, tramite i
                   sistemi di IA descritti alla sezione 3, i messaggi dell&apos;assistente virtuale FIMA
                   e dell&apos;Agente Sinistri AI, i documenti caricati su &ldquo;Analizza
-                  Polizza&rdquo; e, nella gestione interna, i documenti di polizza e le bozze delle
+                  Polizza&rdquo; e su &ldquo;Verifica requisiti&rdquo; e, nella gestione interna, i documenti di polizza e le bozze delle
                   comunicazioni. I dati possono essere elaborati negli Stati Uniti da Anthropic, PBC;
                   il trasferimento avviene sulla base delle Clausole Contrattuali Standard (SCC)
                   approvate dalla Commissione Europea.
@@ -212,9 +223,31 @@ export default function PrivacyPolicyPage() {
                   Clausole Contrattuali Standard (SCC) approvate dalla Commissione Europea.
                 </li>
                 <li>
+                  <strong>Google Analytics e Google Ads</strong> (Google Ireland Ltd, con trasferimento a
+                  Google LLC, USA) — statistiche del sito e misurazione delle campagne, solo con il tuo
+                  consenso. Il trasferimento avviene sulla base del Data Privacy Framework UE-USA e delle
+                  Clausole Contrattuali Standard (SCC).
+                </li>
+                <li>
+                  <strong>Microsoft Clarity</strong> (Microsoft Ireland Operations Ltd, con trasferimento
+                  a Microsoft Corporation, USA) — mappe dei clic e registrazione delle sessioni, solo con
+                  il tuo consenso. Il trasferimento avviene sulla base del Data Privacy Framework UE-USA e
+                  delle Clausole Contrattuali Standard (SCC).
+                </li>
+                <li>
+                  <strong>Functional Software, Inc.</strong> (Sentry, USA) — segnala gli errori tecnici
+                  del sito. I dati sono raccolti in Germania; per l&apos;eventuale accesso dagli USA
+                  valgono il Data Privacy Framework UE-USA e le Clausole Contrattuali Standard (SCC).
+                </li>
+                <li>
+                  <strong>Upstash, Inc.</strong> (USA) — conta le richieste per indirizzo IP e blocca gli
+                  abusi dei moduli. Il trasferimento avviene sulla base delle Clausole Contrattuali
+                  Standard (SCC).
+                </li>
+                <li>
                   <strong>Resend, Inc.</strong> (USA) — gestisce l&apos;invio delle email di conferma
-                  per richieste di preventivo e messaggi di contatto, nonché il database degli iscritti
-                  alla newsletter (Resend Audiences). Il trasferimento avviene sulla base delle
+                  per richieste di preventivo e messaggi di contatto, delle email interne con i documenti
+                  allegati e della newsletter. Il trasferimento avviene sulla base delle
                   Clausole Contrattuali Standard (SCC).
                 </li>
                 <li>
@@ -244,10 +277,15 @@ export default function PrivacyPolicyPage() {
                 <li>
                   <strong>Meta Platforms Ireland Ltd</strong> (Irlanda), con trasferimento a Meta
                   Platforms, Inc. (USA) — servizio WhatsApp Business, usato per le comunicazioni con i
-                  clienti. Il trasferimento avviene sulla base del Data Privacy Framework UE-USA e delle
+                  clienti, e, solo con il tuo consenso, Meta Pixel e Conversions API per misurare le
+                  campagne su Facebook e Instagram. Il trasferimento avviene sulla base del Data Privacy Framework UE-USA e delle
                   Clausole Contrattuali Standard (SCC).
                 </li>
               </ul>
+              <p>
+                Il database con i contatti, gli iscritti alla newsletter e le pratiche è gestito da{' '}
+                <strong>Supabase</strong> e si trova in Irlanda.
+              </p>
               <p>
                 I predetti fornitori garantiscono un livello di protezione adeguato ai sensi degli artt. 45 e 46 GDPR.
                 Per maggiori informazioni sui trasferimenti puoi scrivere a: privacy@fimbroker.it
@@ -255,7 +293,36 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2>8. Cookie</h2>
+              <h2>8. Destinatari dei dati</h2>
+              <p>Per dare seguito alla tua richiesta possiamo comunicare i dati a:</p>
+              <ul>
+                <li>imprese di assicurazione e loro agenzie, per preventivi, polizze e sinistri</li>
+                <li>altri intermediari iscritti al RUI con cui collaboriamo e nostri collaboratori</li>
+                <li>periti, medici e legali, nella gestione dei sinistri</li>
+                <li>IVASS e altre autorità, quando la legge lo richiede</li>
+                <li>
+                  fornitori tecnici (hosting, database, posta, sicurezza, consulenza), che trattano i
+                  dati per nostro conto come Responsabili del trattamento ai sensi dell&apos;art. 28 GDPR
+                </li>
+              </ul>
+              <p>
+                L&apos;elenco delle imprese è nella pagina{' '}
+                <a href="/trasparenza#imprese" className="text-primary underline">Trasparenza</a>. I dati
+                non vengono diffusi né venduti.
+              </p>
+            </section>
+
+            <section>
+              <h2>9. Conferimento dei dati</h2>
+              <p>
+                I dati contrassegnati come obbligatori nei moduli servono a rispondere: senza, non
+                possiamo dare seguito alla richiesta. Quelli facoltativi e il consenso alle
+                comunicazioni commerciali non incidono sul servizio.
+              </p>
+            </section>
+
+            <section>
+              <h2>10. Cookie</h2>
               <p>
                 Per informazioni sull&apos;uso dei cookie, consulta la nostra{' '}
                 <a href="/cookie-policy" className="text-primary underline">Cookie Policy</a>.
@@ -263,7 +330,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2>9. Reclami</h2>
+              <h2>11. Reclami</h2>
               <p>
                 Hai diritto di proporre reclamo all&apos;Autorità Garante per la Protezione
                 dei Dati Personali (www.garanteprivacy.it).

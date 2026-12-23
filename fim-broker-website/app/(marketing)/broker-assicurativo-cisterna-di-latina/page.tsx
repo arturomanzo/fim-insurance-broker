@@ -50,11 +50,11 @@ const pageSchema = {
 
 export const metadata: Metadata = {
   title: `Broker Assicurativo a ${CITY}`,
-  description: `Cerchi un broker assicurativo a ${CITY}? FIM Insurance Broker confronta 20 compagnie per trovare la polizza giusta per te. Preventivo gratuito, consulenza personalizzata.`,
+  description: `Cerchi un broker assicurativo a ${CITY}? FIM Insurance Broker confronta più compagnie per trovare la polizza giusta per te. Preventivo gratuito, consulenza personalizzata.`,
   openGraph: {
     ...OG_BASE,
     url: '/broker-assicurativo-cisterna-di-latina',
-    images: [{ url: `/api/og?title=Broker+Assicurativo+a+${CITY}&tag=FIM+Insurance+Broker&sub=Confrontiamo+20+compagnie.+Preventivo+gratuito.`, width: 1200, height: 630 }],
+    images: [{ url: `/api/og?title=Broker+Assicurativo+a+${CITY}&tag=FIM+Insurance+Broker&sub=Confrontiamo+più+compagnie.+Preventivo+gratuito.`, width: 1200, height: 630 }],
   },
   alternates: { canonical: `/${SLUG}` },
 }
@@ -70,7 +70,7 @@ const servizi = [
 
 const vantaggi = [
   { icon: BILANCIA, title: 'Indipendenza totale', desc: `Non rappresentiamo nessuna compagnia: a ${CITY} lavoriamo solo per il tuo interesse.` },
-  { icon: BARRE, title: '20 compagnie partner', desc: 'Allianz, Generali, AXA, HDI, Unipol, Prima e molte altre.' },
+  { icon: BARRE, title: 'Più compagnie a confronto', desc: 'Allianz, Generali, AXA, HDI, Unipol, Prima e le altre con cui collaboriamo.' },
   { icon: PERSONE, title: 'Consulente dedicato', desc: 'Un professionista che conosce il tuo nome, non un call center.' },
   { icon: CRONOMETRO, title: 'Gestione sinistri', desc: 'Ti seguiamo dalla denuncia alla liquidazione e teniamo noi i contatti con la compagnia.' },
 ]

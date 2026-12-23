@@ -258,7 +258,7 @@ export default function RiskCalculator() {
     if (form.website) return // honeypot
     if (!form.nome.trim() || form.nome.trim().length < 2) { setError('Inserisci il tuo nome.'); return }
     if (!form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) { setError("Inserisci un'email valida."); return }
-    if (!form.privacy) { setError('Accetta la privacy policy per continuare.'); return }
+    if (!form.privacy) { setError('Conferma di aver letto l\'informativa privacy per continuare.'); return }
 
     setIsSubmitting(true)
     setError('')
@@ -485,8 +485,7 @@ export default function RiskCalculator() {
                 className="mt-1 w-4 h-4 rounded border-gray-300 text-primary accent-primary cursor-pointer"
               />
               <label htmlFor="calc-privacy" className="text-sm text-gray-600 cursor-pointer">
-                Acconsento al trattamento dei dati personali secondo la{' '}
-                <Link href="/privacy-policy" className="text-primary underline" target="_blank">Privacy Policy</Link>. Riceverò via email il riepilogo dell&apos;analisi.
+                Ho letto l&apos;<Link href="/privacy-policy" className="text-primary underline" target="_blank">informativa privacy</Link>. Riceverò via email il riepilogo dell&apos;analisi.
               </label>
             </div>
             {/* Consenso commerciale: separato, facoltativo, spento di default.

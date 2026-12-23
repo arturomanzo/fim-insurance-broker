@@ -221,9 +221,8 @@ export default function LeadMagnet() {
                   </button>
 
                   <p className="text-center text-xs text-gray-500 leading-relaxed">
-                    Inviando accetti la nostra{' '}
-                    <Link href="/privacy-policy" className="underline hover:text-gray-600">
-                      Privacy Policy
+                    Usiamo i tuoi dati come spiega l&apos;<Link href="/privacy-policy" className="underline hover:text-gray-600">
+                      informativa privacy
                     </Link>
                     . La guida arriva per email anche senza la casella qui sopra.
                   </p>

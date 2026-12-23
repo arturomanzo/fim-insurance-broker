@@ -139,7 +139,7 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
     if (!cognome.trim()) e.cognome = 'Campo obbligatorio'
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "Email non valida"
     if (!telefono.trim()) e.telefono = 'Campo obbligatorio'
-    if (!privacy) e.privacy = 'Accetta la privacy policy per continuare'
+    if (!privacy) e.privacy = 'Conferma di aver letto l\'informativa privacy per continuare'
     setErrors(e)
     // Porta il cursore sul primo campo da correggere, nell'ordine del modulo.
     const primo = ['nome', 'cognome', 'email', 'telefono', 'privacy'].find((k) => e[k])
@@ -364,9 +364,8 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
                 <input id="prev-privacy" type="checkbox" checked={privacy} aria-invalid={!!errors.privacy} aria-describedby={errors.privacy ? 'prev-privacy-errore' : undefined} onChange={(e) => { setPrivacy(e.target.checked); setErrors((p) => ({ ...p, privacy: '' })) }}
                   className="mt-1 w-4 h-4 rounded border-gray-300 text-primary accent-primary" />
                 <span className="text-sm text-gray-600">
-                  Ho letto e accetto la{' '}
-                  <Link href="/privacy-policy" className="text-primary underline" target="_blank">Privacy Policy</Link>{' '}
-                  e acconsento al trattamento dei miei dati per ricevere il preventivo. *
+                  Ho letto l&apos;<Link href="/privacy-policy" className="text-primary underline" target="_blank">informativa privacy</Link>.{' '}
+                  I dati servono a FIM per preparare il preventivo. *
                 </span>
               </label>
               {errors.privacy && <p id="prev-privacy-errore" className="text-red-600 text-xs mt-1">{errors.privacy}</p>}

@@ -343,9 +343,8 @@ export default function PreventivoAutoDocumenti() {
           onChange={(e) => setFormData({ ...formData, privacy: e.target.checked })}
           className="mt-1 w-4 h-4 accent-accent flex-shrink-0" />
         <span>
-          Acconsento al trattamento dei documenti caricati (inclusi documenti d&apos;identità) ai soli fini
-          della preventivazione assicurativa, secondo la{' '}
-          <a href="/privacy-policy" className="text-primary underline hover:text-accent" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline hover:text-accent" target="_blank" rel="noopener noreferrer">informativa privacy</a>.{' '}
+          I documenti caricati, compresi quelli d&apos;identità, servono a FIM solo per il preventivo. *
         </span>
       </label>
 

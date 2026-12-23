@@ -1,10 +1,11 @@
 import { Icona } from '@/components/icons/TettoIcons'
 import { STELLA } from '@/lib/icone'
+import { COMPAGNIE_NUMERO } from '@/lib/compagnie'
 
 const stats = [
   { value: '30+', label: 'Anni di mestiere', description: 'Di famiglia, dal 1993' },
-  { value: '4.9/5', label: 'Rating Google Reviews', description: 'clienti soddisfatti', stelle: true },
-  { value: '20', label: 'Compagnie partner', description: 'Le confrontiamo per te' },
+  { value: '4.9/5', label: 'Rating Google Reviews', description: 'non verificate da FIM', stelle: true },
+  { value: COMPAGNIE_NUMERO, label: 'Compagnie e partner', description: 'Elenco nella pagina Trasparenza' },
 ]
 
 export default function Stats() {

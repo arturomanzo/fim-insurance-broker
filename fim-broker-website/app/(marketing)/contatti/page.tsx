@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import ContactForm from '@/components/forms/ContactForm'
 import Card from '@/components/ui/Card'
+import MappaSuRichiesta from '@/components/ui/MappaSuRichiesta'
 import { EMAIL_CHANNELS, EMAIL_RECLAMI } from '@/lib/contatti'
 import { OG_BASE } from '@/lib/seo'
 import { Icona } from '@/components/icons/TettoIcons'
@@ -92,16 +93,10 @@ export default function ContattiPage() {
                 </Card>
               ))}
 
-              {/* Google Maps embed */}
+              {/* Mappa Google, caricata solo se il visitatore la chiede */}
               <Card padding="none" className="overflow-hidden">
-                <iframe
+                <MappaSuRichiesta
                   src="https://maps.google.com/maps?q=Via+Roma,+41,+04012+Cisterna+di+Latina+LT,+Italy&output=embed&z=16"
-                  width="100%"
-                  height="220"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
                   title="FIM Insurance Broker - Via Roma 41, Cisterna di Latina"
                 />
                 <div className="px-4 py-2 bg-gray-50 text-center">

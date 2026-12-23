@@ -315,11 +315,10 @@ export default function ScuoleForm({ modulo = 'istituto' }: { modulo?: ModuloScu
           className="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
         />
         <span className="text-sm text-gray-600">
-          Ho letto la{' '}
-          <a href="/privacy-policy" className="text-primary underline" target="_blank">
-            Privacy Policy
-          </a>{' '}
-          e acconsento al trattamento dei dati per la risposta a questa richiesta. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline" target="_blank">
+            informativa privacy
+          </a>.{' '}
+          I dati servono a FIM per rispondere a questa richiesta. *
         </span>
       </label>
 

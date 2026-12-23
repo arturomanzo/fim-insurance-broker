@@ -14,7 +14,7 @@ export default function PrivacyLeadAdsPage() {
       <div className="container-custom">
         <Card padding="lg" className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-black text-primary mb-2">Informativa Privacy — Modulo Lead Meta</h1>
-          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: Maggio 2026</p>
+          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: Dicembre 2026</p>
 
           <div className="prose-fim space-y-8">
             <section>
@@ -102,7 +102,7 @@ export default function PrivacyLeadAdsPage() {
                   <strong>Compagnie assicurative partner di FIM</strong>, limitatamente ai dati necessari
                   per la formulazione di preventivi richiesti dall&apos;interessato — tra cui Allianz, Bene
                   Assicurazioni, HDI, Generali, AXA, Prima Assicurazioni, Allianz Direct, DUAL Italia,
-                  Roland Italia, AEC Underwriting, MetLife, Unipol
+                  Roland Italia, AEC Underwriting, MetLife, X Underwriting, Unipol
                 </li>
                 <li>
                   <strong>Fornitori IT</strong> (servizi di hosting, CRM, posta elettronica) designati
