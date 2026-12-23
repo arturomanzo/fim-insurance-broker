@@ -32,7 +32,9 @@ export interface Compagnia {
   note?: string
 }
 
-// Aggiunti il 23/12/2026: X Underwriting (accordo del 04/11/2026) e Coface.
+// Aggiunto il 23/12/2026: X Underwriting (accordo del 04/11/2026).
+// Coface resta fuori finché non c'è l'accordo scritto con l'agenzia di Roma
+// (Reg. IVASS 40/2018, art. 42, c. 4): decisione di Arturo del 23/12/2026.
 // Rivisto il 24/10/2026 sulle polizze in corso nel gestionale e sui rapporti
 // confermati da Arturo. Prima e AEC sono intermediari: la nota nomina le imprese
 // che stanno dietro, perché il MUP chiede la denominazione delle imprese.
@@ -50,7 +52,6 @@ export const COMPAGNIE: readonly Compagnia[] = [
   { name: 'AEC Underwriting', rapporto: 'accordo-diretto', note: "imprese Accelerant e Lloyd's" },
   { name: 'MetLife', rapporto: 'accordo-diretto' },
   { name: 'X Underwriting', rapporto: 'accordo-diretto', note: 'impresa Markel Insurance SE' },
-  { name: 'Coface', rapporto: 'collaborazione-agenzia', note: 'Agenzia generale di Roma' },
   { name: 'Unipol', rapporto: 'partner-prodotto' },
 ] as const
 
