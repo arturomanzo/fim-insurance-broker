@@ -163,7 +163,7 @@ export const services: Service[] = [
       },
       {
         question: "Cos'è una polizza index-linked?",
-        answer: 'È una polizza vita le cui prestazioni dipendono dall\'andamento di un indice o di un altro valore di riferimento. È un prodotto d\'investimento assicurativo: puoi perdere una parte del capitale, e una garanzia c\'è solo se la scrive il contratto. Prima della firma ricevi il documento con le informazioni chiave (KID) e il modulo informativo sull\'intermediario, e valutiamo se il prodotto è adeguato al tuo profilo.',
+        answer: 'È una polizza vita le cui prestazioni dipendono dall\'andamento di un indice o di un altro valore di riferimento. È un prodotto d\'investimento assicurativo: puoi perdere una parte del capitale, e una garanzia c\'è solo se la scrive il contratto. Prima della firma leggi il set informativo della compagnia: ricevi anche il documento con le informazioni chiave (KID) e il modulo informativo sull\'intermediario, e valutiamo se il prodotto è adeguato al tuo profilo.',
       },
       {
         question: 'Quanto capitale dovrei assicurare con una polizza vita?',
