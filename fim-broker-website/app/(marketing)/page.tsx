@@ -137,7 +137,7 @@ export default function HomePage() {
                 {[
                   'RC Auto e Kasko',
                   'Assicurazione Casa',
-                  'Polizze Vita e Previdenza',
+                  'Polizze Vita',
                   'Assicurazione Salute',
                   'Copertura Viaggi',
                 ].map((item) => (

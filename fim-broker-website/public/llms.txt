@@ -28,7 +28,7 @@
 ## Servizi assicurativi offerti
 
 - [Assicurazione Auto](https://www.fimbroker.it/servizi/assicurazione-auto): RC Auto, Kasko, Furto/Incendio, Cristalli, Infortuni conducente
-- [Assicurazione Vita](https://www.fimbroker.it/servizi/assicurazione-vita): TCM (Temporanea Caso Morte), Long Term Care (LTC), polizze miste e previdenziali
+- [Assicurazione Vita](https://www.fimbroker.it/servizi/assicurazione-vita): TCM (Temporanea Caso Morte), Long Term Care (LTC), polizze miste e index-linked
 - [Assicurazione Casa](https://www.fimbroker.it/servizi/assicurazione-casa): incendio, furto, RC capofamiglia, atti vandalici, eventi atmosferici
 - [Assicurazione Salute](https://www.fimbroker.it/servizi/assicurazione-salute): rimborso spese mediche, indennità di ricovero, copertura per grandi interventi
 - [Polizze Aziendali](https://www.fimbroker.it/servizi/polizze-aziendali): RC professionale, RC verso terzi, danni indiretti, multirischio

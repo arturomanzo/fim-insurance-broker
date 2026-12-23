@@ -177,6 +177,7 @@ export default function PrivacyPolicyPage() {
                 <li>Dati per preventivi non conclusi: 24 mesi</li>
                 <li>Documenti caricati per la preventivazione: cancellati al termine della preventivazione (al massimo 30 giorni dal caricamento)</li>
                 <li>Trascrizioni delle videochiamate di lavoro: cancellate entro 30 giorni dalla redazione del verbale; il verbale segue i tempi della pratica</li>
+                <li>Candidature da &ldquo;Collabora con noi&rdquo;: 12 mesi dalla ricezione, se non nasce una collaborazione</li>
                 <li>Dati di navigazione: 13 mesi</li>
                 <li>Dati per newsletter: fino alla revoca del consenso</li>
               </ul>

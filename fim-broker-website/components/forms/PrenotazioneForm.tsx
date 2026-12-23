@@ -19,7 +19,7 @@ function getStoredUtmSource(): string | undefined {
 
 const SERVIZI = [
   'Assicurazione Auto',
-  'Assicurazione Vita e Previdenza',
+  'Assicurazione Vita',
   'Assicurazione Casa',
   'Assicurazione Salute',
   'Polizze Aziendali',

@@ -80,7 +80,7 @@ function getDocumentiDaRichiedere(tipo: string): string[] {
     return ['Indirizzo immobile e anno di costruzione', 'Valore stimato di ricostruzione (€)', 'Proprietario o conduttore?', 'Polizze casa in essere (compagnia + massimale)']
   }
   if (t.includes('vita') || t.includes('caso morte') || t.includes('previdenza')) {
-    return ['Data di nascita e professione', 'Reddito annuo lordo indicativo', 'Familiari a carico e loro età', 'Polizze vita/previdenza già attive']
+    return ['Data di nascita e professione', 'Reddito annuo lordo indicativo', 'Familiari a carico e loro età', 'Polizze vita già attive']
   }
   if (t.includes('salute') || t.includes('infortun') || t.includes('welfare')) {
     return ['Data di nascita', 'Stato di salute generale (patologie rilevanti)', 'Professione e attività svolta', 'Polizze sanitarie in essere']
