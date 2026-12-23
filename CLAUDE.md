@@ -123,13 +123,17 @@ Esiste un **CRM/gestionale separato** deployato su `fim-gestionale-next.vercel.a
   - Email: `info@fimbroker.it`
   - PEC: `fiminsurancebrokersas@pec.it`
 - **Compliance**: IVASS (RUI Sez. B n. B000405449), GDPR (Reg. UE 2016/679), IDD (D.Lgs 68/2018)
-- **Compagnie partner**: 20. Regge: al 24/10/2026 il gestionale ha polizze in corso con più di 20 imprese. La tabella sotto elenca i 12 rapporti, e dietro Prima, AEC e DUAL ci sono più imprese
-  - Il numero non è mai "30+", "più di 30" o "20-30+". Quando lo cerchi, cerca **per concetto e non per stringa**: numero ed etichetta possono stare su campi separati (`value: '30+'` + `label: 'Compagnie partner'`).
+- **Compagnie e partner**: il numero non si scrive a mano, si usa `COMPAGNIE_NUMERO` di `lib/compagnie.ts`, che conta l'elenco pubblicato (13 al 23/12/2026). Chi legge lo deve poter ritrovare in /trasparenza
+  - Mai "20 compagnie" o "30+", e mai "confrontiamo 20 compagnie": il gestionale ha polizze con una ventina di imprese, ma l'elenco pubblicato non le riporta tutte e non si confrontano tutte a ogni preventivo. Lo blocca `lib/promesse.test.ts`. Quando cerchi un numero, cerca **per concetto e non per stringa**: numero ed etichetta possono stare su campi separati (`value: '30+'` + `label: 'Compagnie partner'`).
 - **Numeri promozionali**: si pubblica solo ciò che regge se qualcuno lo contesta — è materiale IVASS.
   - **Tasso di rinnovo** ("98% di clienti che rinnovano") e **numero di polizze attive** ("1.200+"): tolti dal sito, non erano documentati da nessuna parte (il badge «+1.200» della home è rimasto fino al 22/11/2026: ora lo blocca `lib/promesse.test.ts`). Non rimetterli senza una cifra ricavata dal gestionale, con metodo e data scritti.
   - **Rating Google**: il badge visibile in home dice 4.9/5. Nel JSON-LD l'`aggregateRating` esce solo se sono valorizzate `NEXT_PUBLIC_REVIEW_RATING` e `NEXT_PUBLIC_REVIEW_COUNT` (`app/layout.tsx`): lasciarlo cosi', senza env non si pubblica nessun rating inventato.
 
-### Mandati e collaborazioni con compagnie — SEMPRE aggiornati
+- **Cookie e tracciamento**: Google (GTM, GA4, Ads), Meta e Clarity si caricano solo dopo il consenso. Google passa da `components/analytics/GoogleTagLoader.tsx`: non rimettere script GTM o `noscript` in `app/layout.tsx` (lo blocca `lib/consent.test.ts`). Mappe e video di terzi si aprono solo su richiesta, come `MappaSuRichiesta`.
+
+### Accordi e collaborazioni con compagnie — SEMPRE aggiornati
+
+Mai "mandato" per il rapporto con una compagnia: il mandato al broker lo dà il cliente. Si scrive "accordo diretto di collaborazione". Mai "autorizzato IVASS" (FIM è iscritta al RUI e vigilata dall'IVASS) e mai "nessun conflitto di interesse".
 
 Usare queste informazioni ogni volta che si risponde a domande sulle compagnie con cui FIM collabora.
 
@@ -140,16 +144,19 @@ Usare queste informazioni ogni volta che si risponde a domande sulle compagnie c
 | **HDI Assicurazioni** | Collaborazione tramite agenzia | Agenzia di Genzano di Roma — https://www.hdiassicurazioni.it/it/trova-agenzia |
 | **Generali** | Collaborazione tramite agenzia | Ag. di Latina — P.zza della Libertà 9, Latina |
 | **AXA Assicurazioni** | Collaborazione tramite agenzia | Agenzia di Nettuno |
-| **Prima Assicurazioni** | Mandato diretto | Imprese: Great Lakes Insurance SE e Triglav |
-| **Allianz Direct** | Mandato diretto | Era Genial+ |
-| **DUAL Italia** | Mandato diretto | Impresa: Arch Insurance |
-| **Roland Italia** | Mandato diretto | https://www.roland-italia.it/ |
-| **AEC Underwriting** | Mandato diretto | https://www.aecunderwriting.it/ — imprese: Accelerant e Lloyd's |
-| **MetLife** | Mandato diretto | https://www.metlife-per-te.it/ |
+| **Prima Assicurazioni** | Accordo diretto | Imprese: Great Lakes Insurance SE e Triglav |
+| **Allianz Direct** | Accordo diretto | Era Genial+ |
+| **DUAL Italia** | Accordo diretto | Impresa: Arch Insurance |
+| **Roland Italia** | Accordo diretto | https://www.roland-italia.it/ |
+| **AEC Underwriting** | Accordo diretto | https://www.aecunderwriting.it/ — imprese: Accelerant e Lloyd's |
+| **MetLife** | Accordo diretto | https://www.metlife-per-te.it/ |
+| **X Underwriting** | Accordo diretto | Impresa: Markel Insurance SE. Accordo del 04/11/2026 |
 | **Unipol** | Partner per prodotto | Unipol Assicurazioni, l'ex UnipolSai |
 
-Elenco rivisto il 24/10/2026 sulle polizze in corso nel gestionale. Zurich, Groupama, Cattolica, Reale Mutua, Aviva, Ergo e SACE sono usciti perché senza polizze: non citarli come partner. La fonte unica nel codice è `lib/compagnie.ts`, che alimenta anche la Sezione IV del MUP su /trasparenza.
+Elenco rivisto il 24/10/2026 sulle polizze in corso nel gestionale e il 23/12/2026 con l'audit di conformità. Quando cambia, aggiornare anche `public/llms.txt`, `/privacy-leadads` e la brochure istituzionale (HTML e PDF). Zurich, Groupama, Cattolica, Reale Mutua, Aviva, Ergo e SACE sono usciti perché senza polizze: non citarli come partner. La fonte unica nel codice è `lib/compagnie.ts`, che alimenta anche la Sezione IV del MUP su /trasparenza.
 
+> ⚠️ **Coface: fuori dall'elenco finché manca l'accordo scritto** con l'agenzia di Roma (Reg. IVASS 40/2018, art. 42, c. 4). Non citarla come partner. Rientra solo con l'ok di Arturo.
+>
 > ⚠️ **Dalbogg non è più operativa** — non citarla mai in contenuti, preventivi o comunicazioni.
 >
 > ⚠️ **WAKAM: riammessa il 29/10/2026, canale FIM da confermare.** La vigilanza francese ACPR l'aveva fermata il 25/09; dopo l'acquisizione di AmTrust può di nuovo sottoscrivere e rinnovare ([comunicato IVASS del 29/10/2026](https://www.ivass.it/media/comunicati/documenti/2026/ivcs848.pdf)). Non scrivere che è bloccata, e nemmeno che è autorizzata da IVASS. Resta fuori dall'elenco e nel blocco rinnovi del gestionale finché il canale non conferma per iscritto e Arturo non dà l'ok.
