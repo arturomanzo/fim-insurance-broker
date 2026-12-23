@@ -127,7 +127,7 @@ function getResult(answers: Answers): Result {
 
   // Professional income protection
   if (isProfessionista && priority === 'reddito') {
-    polizze.push({ name: 'Previdenza Complementare', urgency: 'media', reason: 'Integra la pensione pubblica e protegge il reddito futuro.' })
+    polizze.push({ name: 'Infortuni e Invalidità', urgency: 'media', reason: 'Se un infortunio ti ferma, un capitale o una diaria sostituisce parte del reddito.' })
   }
 
   // If coverage is incomplete

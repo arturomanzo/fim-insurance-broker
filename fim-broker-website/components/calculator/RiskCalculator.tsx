@@ -62,7 +62,7 @@ const PROFILES = [
 ]
 
 const SECTORS: Record<Profile, string[]> = {
-  privato: ['Casa e Famiglia', 'Auto e Mobilità', 'Salute e Previdenza', 'Copertura completa'],
+  privato: ['Casa e Famiglia', 'Auto e Mobilità', 'Salute e Vita', 'Copertura completa'],
   professionista: ['Consulente / Manager', 'Medico / Sanitario', 'Avvocato / Notaio', 'Ingegnere / Architetto', 'IT / Tecnologia', 'Commercialista / Fiscalista', 'Altro'],
   pmi: ['Commercio / Retail', 'Artigianato / Produzione', 'Servizi Professionali', 'Edilizia / Costruzioni', 'Tecnologia / IT', 'Ristorazione / Turismo', 'Altro'],
   impresa: ['Manifatturiero / Industria', 'Commercio / GDO', 'Servizi / Consulting', 'Tecnologia / Software', 'Edilizia / Infrastrutture', 'Sanità / Pharma', 'Altro'],
@@ -125,7 +125,7 @@ function getCoperture(profile: Profile, settore: string | null, answers: Record<
       res.push({ nome: 'Polizza Cyber & Privacy', priorita: 'alta', motivo: 'Tratti dati sensibili: sei esposto a rischi GDPR e data breach. La cyber insurance copre sanzioni, ripristino dati e danni ai clienti.', slug: 'aziendali' })
     }
     res.push({ nome: 'Tutela Legale Professionale', priorita: 'consigliata', motivo: 'Copre le spese legali in caso di controversie con clienti, fornitori o autorità di vigilanza.', slug: 'aziendali' })
-    res.push({ nome: 'Previdenza Complementare', priorita: 'consigliata', motivo: 'Da autonomo, la pensione pubblica sarà ridotta. Un piano previdenziale complementare è indispensabile.', slug: 'vita' })
+    res.push({ nome: 'Vita Caso Morte', priorita: 'consigliata', motivo: 'Se la famiglia vive del tuo reddito, in caso di decesso un capitale le dà il tempo di riorganizzarsi.', slug: 'vita' })
   }
 
   if (profile === 'pmi') {
@@ -158,7 +158,7 @@ function getCoperture(profile: Profile, settore: string | null, answers: Record<
     if (answers.sedi) {
       res.push({ nome: 'All Risk Property Multi-Sede', priorita: 'alta', motivo: 'Con più sedi, una polizza centralizzata garantisce copertura coerente e riduce i costi complessivi.', slug: 'aziendali' })
     }
-    res.push({ nome: 'Welfare & Benefits Aziendali', priorita: 'consigliata', motivo: "Programmi sanitari e previdenziali strutturati: fattore chiave nell'attrarre e trattenere talenti.", slug: 'salute' })
+    res.push({ nome: 'Welfare & Benefits Aziendali', priorita: 'consigliata', motivo: "Coperture sanitarie, infortuni e vita per i dipendenti: fattore chiave nell'attrarre e trattenere talenti.", slug: 'salute' })
   }
 
   return res

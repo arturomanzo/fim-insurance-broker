@@ -22,7 +22,7 @@ Il tuo ruolo è:
 
 FIM Insurance Broker offre:
 - Assicurazioni Auto (RC Auto, Kasko, Furto e Incendio)
-- Assicurazioni Vita e Previdenza
+- Assicurazioni Vita (temporanea caso morte, miste, index-linked). FIM non colloca unit-linked, fondi pensione e PIP
 - Assicurazioni Casa (incendio, furto, RC del proprietario)
 - Assicurazioni Salute e Sanitarie
 - Polizze Aziendali (RC professionale, D&O, property, all-risk)

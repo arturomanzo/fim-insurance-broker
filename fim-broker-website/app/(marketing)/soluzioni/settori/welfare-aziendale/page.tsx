@@ -75,12 +75,6 @@ const coverages = [
     desc: 'Estensione delle coperture salute al nucleo familiare (coniuge e figli), pacchetti maternità, prevenzione pediatrica. Forte impatto sulla retention femminile.',
     highlighted: false,
   },
-  {
-    icon: MONETE,
-    title: 'Previdenza Complementare',
-    desc: 'Versamenti del datore di lavoro a fondi pensione negoziali o aperti. Vantaggi fiscali per azienda e dipendente, integrazione della pensione pubblica.',
-    highlighted: false,
-  },
 ]
 
 export default function WelfareAziendalePage() {
@@ -222,7 +216,7 @@ export default function WelfareAziendalePage() {
                 <ul className="list-disc pl-5 space-y-1 text-gray-700 leading-relaxed">
                   <li>polizza salute collettiva con un network di strutture convenzionate;</li>
                   <li>infortuni 24 ore su 24, anche fuori dal lavoro;</li>
-                  <li>previdenza complementare con un contributo dell&apos;azienda.</li>
+                  <li>temporanea caso morte, con un capitale ai familiari del dipendente.</li>
                 </ul>
                 <p className="text-gray-700 leading-relaxed">
                   Il vantaggio fiscale c&apos;è, ma dipende da come è scritto il piano: regolamento aziendale o accordo, generalità o categorie di dipendenti. Va verificato con il commercialista prima di partire.

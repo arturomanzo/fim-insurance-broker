@@ -137,35 +137,33 @@ export const services: Service[] = [
   },
   {
     slug: 'assicurazione-vita',
-    title: 'Assicurazione Vita e Previdenza',
-    shortDescription: 'Proteggi il futuro tuo e della tua famiglia con piani vita e previdenziali su misura.',
+    title: 'Assicurazione Vita',
+    shortDescription: 'Proteggi il futuro tuo e della tua famiglia con una polizza vita su misura.',
     description:
-      'Le polizze vita FIM garantiscono serenità finanziaria a te e alla tua famiglia. Offriamo soluzioni temporanee caso morte, miste, unit-linked e piani di accumulo previdenziale.',
+      'Le polizze vita FIM garantiscono serenità finanziaria a te e alla tua famiglia. Offriamo temporanee caso morte, polizze miste e index-linked.',
     icon: CUORE,
     color: 'red',
     image: '/images/brand/vita-structure.jpg',
     features: [
       'Vita temporanea caso morte',
       'Polizze miste',
-      'Unit-linked e Index-linked',
-      'Piani previdenziali integrativi',
+      'Index-linked',
       'Invalidità permanente',
       'Gravi malattie (Dread Disease)',
     ],
     benefits: [
-      'Pianificazione fiscale vantaggiosa',
-      'Deducibilità dei premi',
-      'Prodotti tradizionali o unit-linked, secondo il tuo profilo',
-      'Flessibilità nei versamenti',
+      'Capitale ai beneficiari che scegli tu',
+      'Detrazione del 19% sui premi caso morte, nei limiti di legge',
+      'Protezione o investimento, secondo il tuo profilo',
     ],
     faq: [
       {
         question: 'Posso dedurre i premi vita dalle tasse?',
-        answer: 'Sì. I premi per polizze vita caso morte e invalidità permanente sono detraibili al 19% fino a 530€ annui (art. 15 TUIR). Le polizze previdenziali complementari sono invece deducibili dal reddito fino a 5.164,57€/anno.',
+        answer: 'Sì. I premi per polizze vita caso morte e invalidità permanente sono detraibili al 19% fino a 530€ annui (art. 15 TUIR). La detrazione riguarda la parte di premio che copre il rischio, non quella investita.',
       },
       {
-        question: "Cos'è una polizza unit-linked?",
-        answer: 'Una unit-linked collega il capitale assicurato alle performance di fondi di investimento, combinando protezione assicurativa e potenziale di crescita finanziaria. Il capitale non è garantito ma offre maggiore rendimento potenziale rispetto alle polizze tradizionali a capitale garantito.',
+        question: "Cos'è una polizza index-linked?",
+        answer: 'È una polizza vita le cui prestazioni dipendono dall\'andamento di un indice o di un altro valore di riferimento. È un prodotto d\'investimento assicurativo: puoi perdere una parte del capitale, e una garanzia c\'è solo se la scrive il contratto. Prima della firma ricevi il documento con le informazioni chiave (KID) e il modulo informativo sull\'intermediario, e valutiamo se il prodotto è adeguato al tuo profilo.',
       },
       {
         question: 'Quanto capitale dovrei assicurare con una polizza vita?',
@@ -173,7 +171,7 @@ export const services: Service[] = [
       },
       {
         question: "Cosa succede se smetto di pagare i premi della polizza vita?",
-        answer: 'Dipende dal tipo di polizza. Le temporanee caso morte cessano la copertura. Le polizze miste e le unit-linked possono essere messe "in riduzione" (si mantiene una copertura ridotta senza pagare premi) o riscattate (rimborso del valore accumulato, con possibili penali). Contattaci prima di sospendere i pagamenti.',
+        answer: 'Dipende dal tipo di polizza. Le temporanee caso morte cessano la copertura. Le polizze miste e le index-linked, se il contratto lo prevede, possono essere messe "in riduzione" (si mantiene una copertura ridotta senza pagare premi) o riscattate (rimborso del valore accumulato, con possibili penali). Contattaci prima di sospendere i pagamenti.',
       },
       {
         question: "La polizza vita è pignorabile o tassabile in caso di eredità?",
@@ -192,7 +190,7 @@ export const services: Service[] = [
         'Invalidità permanente da malattia o infortunio (su garanzia)',
         'Rendita Long Term Care in caso di non autosufficienza',
         'Esonero pagamento premi in caso di invalidità totale',
-        'Capitale rivalutato per polizze miste/previdenziali',
+        'Capitale rivalutato per polizze miste',
         'Esenzione fiscale del capitale (artt. 17 e 26-ter D.P.R. 600/73)',
       ],
       notCovered: [
@@ -203,7 +201,7 @@ export const services: Service[] = [
         'Abuso di sostanze stupefacenti o alcool',
         'Conseguenze di azioni dolose dell\'assicurato',
       ],
-      note: 'Le esclusioni esatte e i periodi di carenza dipendono dalla compagnia e dal tipo di polizza (TCM, mista, unit-linked, LTC). FIM verifica per ogni cliente le condizioni più rilevanti prima della stipula.',
+      note: 'Le esclusioni esatte e i periodi di carenza dipendono dalla compagnia e dal tipo di polizza (TCM, mista, index-linked, LTC). FIM verifica per ogni cliente le condizioni più rilevanti prima della stipula.',
     },
   },
   {

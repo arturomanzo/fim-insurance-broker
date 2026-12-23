@@ -2918,6 +2918,7 @@
       "category": "Vita",
       "author": "sabrina-pazzaglini",
       "date": "8 Novembre 2024",
+      "updatedDate": "23 Dicembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1475503572774-15a45e5d60b9?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2933,7 +2934,7 @@
             "Vita intera: copre per tutta la vita, con accumulo di un valore di riscatto crescente",
             "Mista: combina protezione caso morte e accumulo di capitale a scadenza",
             "Unit-linked: il capitale è investito in fondi. Maggiore potenziale di rendimento ma anche più rischio",
-            "Index-linked: rendimento agganciato a un indice di mercato con capitale spesso garantito"
+            "Index-linked: rendimento agganciato a un indice di mercato. Il capitale è garantito solo se lo scrive il contratto"
           ]
         },
         {
@@ -2943,12 +2944,12 @@
             "Hai un mutuo acceso: una TCM garantisce che il mutuo venga estinto in caso di tua prematura scomparsa",
             "Hai figli piccoli: proteggi il loro futuro garantendo loro un capitale anche in tua assenza",
             "Sei un lavoratore autonomo: senza copertura INPS completa, hai bisogno di protezione aggiuntiva",
-            "Vuoi integrare la pensione: i piani vita con accumulo sono uno strumento efficace di previdenza complementare"
+            "Vuoi integrare la pensione: fondi pensione e PIP hanno regole e vantaggi fiscali propri, diversi da quelli di una polizza vita"
           ]
         },
         {
           "heading": "Vantaggi fiscali",
-          "body": "I premi versati per polizze caso morte e invalidità permanente sono detraibili al 19% fino a un massimo di 530 euro annui. Per le polizze previdenziali, la deducibilità arriva fino a 5.164,57 euro all'anno. Il capitale percepito in caso di morte è esente da IRPEF e non è soggetto a successione."
+          "body": "I premi versati per polizze caso morte e invalidità permanente sono detraibili al 19% fino a un massimo di 530 euro annui. Per fondi pensione e PIP la deducibilità arriva fino a 5.300 euro all'anno dal 2026. Il capitale percepito in caso di morte è esente da IRPEF e non è soggetto a successione."
         }
       ]
     },
@@ -3063,7 +3064,7 @@
       "category": "Vita",
       "author": "sabrina-pazzaglini",
       "date": "10 Ottobre 2024",
-      "updatedDate": "2 Novembre 2026",
+      "updatedDate": "23 Dicembre 2026",
       "readTime": "8 min",
       "image": "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -3085,7 +3086,7 @@
           "heading": "I vantaggi fiscali del secondo pilastro",
           "body": "La previdenza complementare gode di un regime fiscale molto favorevole:",
           "list": [
-            "Contributi deducibili dal reddito imponibile fino a 5.164,57 euro/anno",
+            "Contributi deducibili dal reddito imponibile fino a 5.300 euro/anno dal 2026",
             "Rendimenti tassati al 20% (12,5% sulla parte investita in titoli di Stato) invece dell'ordinario 26%",
             "Prestazione finale tassata al 15% (scende fino al 9% dopo 35 anni di adesione)",
             "In caso di morte, il capitale va agli eredi senza tasse di successione"
@@ -3097,7 +3098,7 @@
         },
         {
           "heading": "Quando iniziare",
-          "body": "Prima si inizia, meglio è. Grazie alla capitalizzazione composta, versare 100 euro al mese a 30 anni può valere molto di più di versarne 200 a 45 anni. FIM ti aiuta a costruire un piano previdenziale personalizzato in base alla tua età, reddito e obiettivi pensionistici."
+          "body": "Prima si inizia, meglio è. Grazie alla capitalizzazione composta, versare 100 euro al mese a 30 anni può valere molto di più di versarne 200 a 45 anni. FIM non colloca fondi pensione né PIP: per scegliere confronta le schede dei costi pubblicate dalla COVIP e verifica se il tuo contratto collettivo prevede il contributo del datore."
         }
       ]
     },
