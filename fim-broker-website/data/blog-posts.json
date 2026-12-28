@@ -1,6 +1,49 @@
 {
   "posts": [
     {
+      "slug": "rc-professionale-agenti-immobiliari-mediatori-2026",
+      "title": "RC professionale per agenti immobiliari: l'obbligo, le sanzioni e cosa guardare davvero in polizza",
+      "excerpt": "Chi esercita la mediazione deve avere una garanzia assicurativa per i rischi professionali: senza, la sanzione è prevista dalla legge. Vediamo come è fatta una polizza che regge davvero quando arriva la richiesta di risarcimento.",
+      "category": "Professionisti",
+      "date": "28 Dicembre 2026",
+      "readTime": "7 min",
+      "image": "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "L'obbligo nasce dalla legge sulla mediazione, non dal contratto con l'agenzia",
+          "body": "L'art. 3, comma 5-bis della L. 39/1989 stabilisce che per esercitare l'attività di mediazione serve idonea garanzia assicurativa per i rischi professionali, e che chi media senza è punito con una sanzione da 3.000 a 5.000 euro. È un requisito di esercizio: riguarda chi è iscritto e opera, a prescindere dalla forma con cui lavora, da solo o dentro una struttura più grande. Chi collabora in affiliazione farebbe bene a verificare per iscritto se è nominativamente incluso nella polizza della casa madre o se deve avere la propria."
+        },
+        {
+          "heading": "Il rischio vero del mediatore è l'informazione sbagliata, non l'incidente",
+          "body": "Nella mediazione immobiliare il danno quasi mai è materiale: è patrimoniale. Una difformità urbanistica non segnalata, una visura catastale letta male, un'ipoteca o un pignoramento non rilevati, una metratura riportata in modo errato nella proposta, una caparra incassata e gestita male. Il cliente che scopre il problema dopo il rogito chiede i danni al venditore, al notaio e all'agente, e la provvigione già incassata diventa il primo importo contestato. La polizza di RC professionale serve a rispondere di questo, non del cliente che scivola in ufficio: quella è un'altra garanzia.",
+          "list": [
+            "Omessa verifica di conformità urbanistica e catastale",
+            "Errori o omissioni nella visura ipotecaria e nei vincoli sull'immobile",
+            "Dati errati in annunci, proposte di acquisto e preliminari",
+            "Gestione di caparre e somme ricevute dai clienti",
+            "Richieste di restituzione o riduzione della provvigione a titolo di danno"
+          ]
+        },
+        {
+          "heading": "Claims made, retroattività e postuma: qui si decide se la polizza serve o no",
+          "body": "Quasi tutte le RC professionali operano a richiesta fatta: contano la data in cui il danneggiato presenta la richiesta di risarcimento e la validità della polizza in quel momento, non la data in cui hai commesso l'errore. Per questo pesano due clausole. La retroattività, che stabilisce da quando indietro sono coperti i comportamenti professionali, e la garanzia postuma, che tiene aperta la copertura per le richieste che arrivano dopo la cessazione dell'attività. Se cambi compagnia e la nuova polizza ha retroattività limitata, resta scoperto il periodo in mezzo: va verificato prima di firmare, non dopo."
+        },
+        {
+          "heading": "Massimale, franchigia e perimetro delle attività",
+          "body": "Il massimale va calibrato sul valore medio degli immobili che tratti, perché il danno patrimoniale contestato tende a seguire il prezzo dell'operazione, non il tuo fatturato. Controlla poi la franchigia per sinistro, se è fissa o in percentuale, e se esiste un limite di indennizzo per anno assicurativo che si consuma con il primo sinistro. Attenzione al perimetro delle attività dichiarate: se affianchi alla mediazione la gestione di locazioni, l'amministrazione di immobili per conto terzi o consulenze tecniche, devono essere scritte nella descrizione del rischio, altrimenti la compagnia può contestare che quell'attività non era assicurata. Dolo e atti volontariamente contrari alla legge restano sempre fuori, in qualsiasi contratto."
+        },
+        {
+          "heading": "Quando ti arriva una lettera di contestazione",
+          "body": "L'avviso di sinistro va dato alla compagnia nei termini previsti dal contratto: l'art. 1913 del Codice Civile indica tre giorni da quando l'assicurato ne ha conoscenza, ma non è una norma inderogabile e le polizze professionali fissano spesso un termine diverso. Conta la data in cui ricevi la prima richiesta, anche solo una PEC dell'avvocato di controparte, non quella in cui ricevi la citazione. Non rispondere nel merito e non riconoscere responsabilità prima di aver avvisato: l'ammissione fatta per buona fede può complicare la gestione. Conserva tutto il fascicolo dell'operazione, perché la tua difesa si costruisce sui documenti che hai consegnato e fatto firmare."
+        },
+        {
+          "heading": "Parlane con FIM prima del prossimo rinnovo",
+          "body": "FIM Insurance Broker ha sede a Cisterna di Latina ed è iscritta al RUI Sez. B n. B000405449. Lavoriamo come broker: leggiamo la polizza che hai già, verifichiamo retroattività, postuma, massimale e attività dichiarate, e confrontiamo le soluzioni delle compagnie con cui lavoriamo sulla base delle tue reali esigenze. Se gestisci compravendite, locazioni o immobili per conto terzi, portaci il contratto in corso e il tipo di operazioni che tratti: da lì si capisce se la copertura regge."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
       "slug": "assicurazione-eventi-sagre-manifestazioni-pubbliche-2026",
       "title": "Assicurare una sagra, una festa patronale o un evento pubblico: chi risponde e come ci si copre",
       "excerpt": "Chi organizza una manifestazione aperta al pubblico risponde dei danni a partecipanti, volontari e terzi. Vediamo quali responsabilità nascono davvero e quali coperture servono prima di montare il primo gazebo.",
