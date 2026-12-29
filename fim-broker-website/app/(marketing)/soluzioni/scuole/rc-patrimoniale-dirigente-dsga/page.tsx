@@ -275,7 +275,7 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
             <div className="lg:col-span-2">
               <span className="inline-block bg-accent/10 text-accent-cta text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
-                Check-up gratuito e riservato
+                Check-up riservato
               </span>
               <h2 className="text-3xl font-black text-primary mb-4">Facciamo il check-up della tua polizza patrimoniale</h2>
               <p className="text-gray-600 leading-relaxed mb-4">

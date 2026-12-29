@@ -261,7 +261,7 @@ export default function ChiSiamoPage() {
           <div className="mt-14 bg-white rounded-2xl border border-gray-100 p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
             <div>
               <h3 className="text-xl font-black text-primary mb-2">Vuoi parlare direttamente con noi?</h3>
-              <p className="text-gray-600">Prenota una consulenza gratuita: ti ricontattiamo {RICONTATTO}.</p>
+              <p className="text-gray-600">Prenota una consulenza: ti ricontattiamo {RICONTATTO}.</p>
             </div>
             <div className="flex flex-wrap gap-3 flex-shrink-0">
               <Link href="/prenota-consulenza" className="btn-primary px-6 py-3">
@@ -408,7 +408,7 @@ export default function ChiSiamoPage() {
       {/* CTA */}
       <section className="gradient-primary py-16">
         <div className="container-custom text-center">
-          <h2 className="text-3xl font-black text-white mb-4">Inizia con una consulenza gratuita</h2>
+          <h2 className="text-3xl font-black text-white mb-4">Inizia con una consulenza</h2>
           <p className="text-white/80 mb-8">Parla con il nostro team e scopri come possiamo proteggerti.</p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/preventivo" className="btn-primary text-lg px-8 py-4">

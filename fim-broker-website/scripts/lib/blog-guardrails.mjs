@@ -52,6 +52,7 @@ const PROMESSE = [
   { re: /\bgarantisce\s+(?:un\s+)?risparmio\b/i, cosa: 'promessa di risparmio' },
   { re: /\bsenza\s+sorprese\b/i, cosa: 'promessa implicita di copertura' },
   { re: /\bsempre\s+copert[oiae]\b/i, cosa: 'promessa implicita di copertura' },
+  { re: /\bconsulenz[ae]\b[^.:;!?]{0,40}\b(?:gratuit|gratis)|\bgratuit[aei]\s+consulenz/i, cosa: 'consulenza «gratuita»: FIM è pagata con la provvigione compresa nel premio' },
   { re: /\bnessun\s+rischio\b/i, cosa: 'promessa implicita di copertura' },
   { re: /\bmiglior[ei]?\s+rapporto\s+(?:qualità|copertura|costi|protezione|prezzo|garanzie|tra\b|fra\b)/i, cosa: 'superlativo sul prezzo non verificabile' },
   { re: /\b(?:prezz[oi]|premi[o]?|tariff[ae])\s+(?:più\s+)?competitiv[oaie]\b/i, cosa: 'promessa di prezzo competitivo' },

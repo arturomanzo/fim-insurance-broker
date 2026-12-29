@@ -397,7 +397,7 @@ export const services: Service[] = [
       },
       {
         question: "Come funziona il risk management per le PMI?",
-        answer: "Il risk management aziendale parte da un'analisi dei rischi specifici dell'attività (operativi, legali, finanziari, reputazionali), poi si costruisce un programma assicurativo che copra i rischi più critici nel modo più efficiente. FIM offre consulenza di risk assessment gratuita per le aziende clienti, con revisione annuale del programma.",
+        answer: "Il risk management aziendale parte da un'analisi dei rischi specifici dell'attività (operativi, legali, finanziari, reputazionali), poi si costruisce un programma assicurativo che copra i rischi più critici nel modo più efficiente. FIM offre la consulenza di risk assessment alle aziende clienti, con revisione annuale del programma.",
       },
     ],
     priceFrom: 'Su preventivo',
@@ -840,7 +840,7 @@ export const services: Service[] = [
       'Premi rivisti: via doppioni e coperture che non servono',
       'Un unico interlocutore per tutte le polizze e tutti i sinistri',
       'Report annuale di risk review con raccomandazioni concrete',
-      'Consulenza gratuita: la prima analisi non costa nulla',
+      'Prima analisi dei rischi senza impegno',
     ],
     faq: [
       {
@@ -868,7 +868,7 @@ export const services: Service[] = [
         answer: 'Il report annuale include: aggiornamento della mappa dei rischi (nuove attività, nuovi asset, cambiamenti normativi), verifica dell\'adeguatezza dei massimali e dei valori assicurati, analisi dell\'andamento sinistri, raccomandazioni su coperture da aggiungere, rimuovere o modificare, e un benchmark dei premi rispetto al mercato. Lo presentiamo in un incontro dedicato con la direzione, in modo da prendere decisioni informate.',
       },
     ],
-    priceFrom: 'consulenza gratuita',
+    priceFrom: 'consulenza senza impegno',
     priceNote: 'Risk assessment iniziale senza impegno. Il servizio di risk management è incluso nella gestione del portafoglio assicurativo.',
   },
 ]

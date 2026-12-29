@@ -23,7 +23,7 @@ export const calcolatoreRischiFaq: FaqCategory = {
     {
       question: "L'analisi del rischio è davvero gratuita?",
       answer:
-        "Sì, per te non costa niente e non ti impegna a nulla. Il calcolatore ti chiede nome ed email solo per mostrarti il risultato e mandartene il riepilogo. Se poi decidi di assicurarti tramite FIM, il nostro compenso lo paga la compagnia con cui colloca il contratto: è il modo in cui lavorano i broker e lo diciamo apertamente.",
+        "Sì, per te non costa niente e non ti impegna a nulla. Il calcolatore ti chiede nome ed email solo per mostrarti il risultato e mandartene il riepilogo. Se poi decidi di assicurarti tramite FIM, siamo pagati con la provvigione compresa nel premio: è il modo in cui lavorano i broker e lo diciamo apertamente.",
     },
     {
       question: 'Come funziona il calcolatore del rischio assicurativo?',

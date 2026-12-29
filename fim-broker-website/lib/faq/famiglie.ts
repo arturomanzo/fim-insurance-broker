@@ -12,7 +12,7 @@ export const famiglieFaq: FaqCategory = {
   slug: 'famiglie',
   title: 'Polizze per famiglie',
   cta: {
-    text: 'Vuoi una consulenza gratuita sulle coperture della tua famiglia?',
+    text: 'Vuoi una consulenza sulle coperture della tua famiglia?',
     description: 'Analizziamo insieme polizze attive, gap di copertura e duplicati. Senza impegno.',
     primary: { label: 'Prenota Consulenza', href: '/prenota-consulenza' },
     secondary: { label: '06 96883381', href: 'tel:+390696883381' },

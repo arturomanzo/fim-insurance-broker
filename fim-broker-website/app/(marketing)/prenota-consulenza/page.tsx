@@ -8,17 +8,17 @@ import { Icona } from '@/components/icons/TettoIcons'
 import { ANALISI, IDEA, LUCCHETTO_APERTO, SEGNAPOSTO } from '@/lib/icone'
 
 export const metadata: Metadata = {
-  title: 'Prenota una Consulenza Gratuita',
+  title: 'Prenota una consulenza',
   description:
-    'Prenota un appuntamento con un consulente FIM. Consulenza assicurativa gratuita e senza impegno, in ufficio o in videochiamata. Risposta entro poche ore.',
+    'Prenota un appuntamento con un consulente FIM. Consulenza assicurativa senza impegno, in ufficio o in videochiamata. Risposta entro poche ore.',
   alternates: { canonical: '/prenota-consulenza' },
   openGraph: {
     ...OG_BASE,
     url: '/prenota-consulenza',
-    images: [{ url: '/api/og?title=Prenota+Consulenza&tag=FIM+Insurance+Broker&sub=Consulenza+gratuita+e+senza+impegno.+In+ufficio+o+in+videochiamata.', width: 1200, height: 630 }],
+    images: [{ url: '/api/og?title=Prenota+Consulenza&tag=FIM+Insurance+Broker&sub=Consulenza+senza+impegno.+In+ufficio+o+in+videochiamata.', width: 1200, height: 630 }],
   },
   twitter: {
-    images: ['/api/og?title=Prenota+Consulenza&tag=FIM+Insurance+Broker&sub=Consulenza+gratuita+e+senza+impegno.+In+ufficio+o+in+videochiamata.'],
+    images: ['/api/og?title=Prenota+Consulenza&tag=FIM+Insurance+Broker&sub=Consulenza+senza+impegno.+In+ufficio+o+in+videochiamata.'],
   },
 }
 
@@ -36,7 +36,7 @@ const VANTAGGI = [
   {
     icon: LUCCHETTO_APERTO,
     title: 'Nessun impegno',
-    desc: 'La consulenza è completamente gratuita. Decidi tu se e quando procedere.',
+    desc: 'Decidi tu se e quando procedere.',
   },
   {
     icon: SEGNAPOSTO,
@@ -62,7 +62,7 @@ export default function PrenotaConsulenzaPage() {
               Disponibile Lun – Ven, 9:30 – 13:00 / 15:30 – 18:30
             </div>
             <h1 className="text-4xl md:text-5xl font-black mb-4 leading-tight">
-              Consulenza gratuita<br />senza impegno
+              Una consulenza<br />senza impegno
             </h1>
             <p className="text-xl text-white/80 leading-relaxed">
               Prenota un appuntamento con un nostro consulente esperto.

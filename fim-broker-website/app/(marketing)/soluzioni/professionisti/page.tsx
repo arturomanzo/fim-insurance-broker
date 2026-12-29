@@ -358,7 +358,7 @@ export default function ProfessionistiPage() {
             Sei in regola con la tua RC professionale?
           </h2>
           <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
-            Verifica subito la tua copertura attuale o richiedi un preventivo. Ti ricontattiamo {RICONTATTO}, consulenza gratuita.
+            Verifica subito la tua copertura attuale o richiedi un preventivo. Ti ricontattiamo {RICONTATTO}.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/preventivo" className="btn-primary text-lg px-8 py-4">

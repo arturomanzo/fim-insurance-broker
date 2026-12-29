@@ -106,7 +106,7 @@ export default function FaqIndexPage() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/prenota-consulenza" className="btn-primary text-lg px-8 py-4">
-              Prenota Consulenza Gratuita
+              Prenota una consulenza
             </Link>
             <a href="tel:+390696883381" className="btn-outline-white text-lg px-8 py-4">
               <Icona forma={TELEFONO} size={20} />

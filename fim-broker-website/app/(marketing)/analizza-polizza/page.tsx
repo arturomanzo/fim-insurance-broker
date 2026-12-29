@@ -213,11 +213,11 @@ export default function AnalizzaPolizzaPage() {
         <div className="container-custom max-w-xl">
           <h2 className="text-2xl font-bold mb-3">Preferisci parlare con un esperto?</h2>
           <p className="opacity-80 mb-6">
-            I nostri consulenti analizzano la tua situazione gratuitamente e trovano la soluzione migliore tra le compagnie del mercato.
+            I nostri consulenti analizzano la tua situazione e trovano la soluzione migliore tra le compagnie del mercato.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a href="/prenota-consulenza" className="btn-primary">
-              Prenota consulenza gratuita
+              Prenota una consulenza
             </a>
             <a href="tel:+390696883381" className="btn-outline-white">
               Chiama ora: 06 96883381

@@ -131,7 +131,7 @@ export default function PreventivoPage() {
                 <div className="space-y-3">
                   {[
                     'Confronto tra le compagnie con cui lavoriamo',
-                    'Consulenza gratuita e senza impegno',
+                    'Consulenza senza impegno',
                     `Ricontatto ${RICONTATTO}`,
                     'Assistenza post-vendita inclusa',
                     'Gestione sinistri dedicata',

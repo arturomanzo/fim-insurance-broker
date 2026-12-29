@@ -30,7 +30,7 @@ import {
 export const metadata: Metadata = {
   title: 'Assicurazioni per Famiglie e Privati — Casa, Vita, Salute',
   description:
-    'Polizze assicurative per famiglie e privati: casa, vita, infortuni, salute integrativa, tutela legale e viaggi. FIM Insurance Broker: consulenza gratuita in tutta Italia.',
+    'Polizze assicurative per famiglie e privati: casa, vita, infortuni, salute integrativa, tutela legale e viaggi. FIM Insurance Broker: consulenza in tutta Italia.',
   alternates: { canonical: '/soluzioni/famiglie' },
   openGraph: {
     ...OG_BASE,
@@ -304,7 +304,7 @@ export default function FamigliePage() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/prenota-consulenza" className="btn-primary text-lg px-8 py-4">
-              Prenota Consulenza Gratuita
+              Prenota una consulenza
             </Link>
             <a href="tel:+390696883381" className="btn-outline-white text-lg px-8 py-4">
               <Icona forma={TELEFONO} size={20} />

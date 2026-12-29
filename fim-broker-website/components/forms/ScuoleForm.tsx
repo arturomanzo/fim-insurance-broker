@@ -34,7 +34,7 @@ interface FormData {
 }
 
 /**
- * Richiesta di check-up gratuito da un istituto scolastico.
+ * Richiesta di check-up da un istituto scolastico.
  * Arriva a dipartimentoscuole@, non a info@: vedi app/api/scuole/route.ts.
  *
  * Con modulo="rc-patrimoniale" (pagina della RC patrimoniale) è il check-up
@@ -329,10 +329,10 @@ export default function ScuoleForm({ modulo = 'istituto' }: { modulo?: ModuloScu
       )}
 
       <Button type="submit" loading={status === 'loading'} size="lg" className="w-full">
-        {rc ? 'Richiedi il check-up della tua polizza' : 'Richiedi il check-up gratuito'}
+        {rc ? 'Richiedi il check-up della tua polizza' : 'Richiedi il check-up'}
       </Button>
       <p className="text-xs text-gray-500 text-center">
-        Analisi gratuita e senza impegno. Non costituisce proposta contrattuale.
+        Analisi senza impegno. Non costituisce proposta contrattuale.
       </p>
     </form>
   )

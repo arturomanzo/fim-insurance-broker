@@ -361,7 +361,7 @@ export default function AffittiBreviPage() {
             La stagione si prepara d&apos;inverno
           </h2>
           <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
-            Mandaci la polizza casa e dicci come affitti. La lettura è gratuita: il nostro compenso arriva dalle compagnie, solo se scegli di assicurarti con noi.
+            Mandaci la polizza casa e dicci come affitti. La lettura è gratuita: siamo pagati con la provvigione compresa nel premio, solo se scegli di assicurarti con noi.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href={`/preventivo${PREVENTIVO_QS}`} className="btn-primary text-lg px-8 py-4">

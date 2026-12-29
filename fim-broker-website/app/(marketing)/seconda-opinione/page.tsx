@@ -209,7 +209,7 @@ export default function SecondaOpinionePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a href="/prenota-consulenza" className="btn-primary">
-              Prenota consulenza gratuita
+              Prenota una consulenza
             </a>
             <a href="tel:+390696883381" className="btn-outline-white">
               Chiama ora: 06 96883381

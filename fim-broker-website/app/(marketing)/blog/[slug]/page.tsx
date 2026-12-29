@@ -233,7 +233,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <div className="mt-10 p-6 bg-primary/5 border border-primary/10 rounded-xl">
                   <h3 className="font-bold text-primary mb-2">Hai bisogno di una consulenza?</h3>
                   <p className="text-gray-600 text-sm mb-4">
-                    Il nostro team di esperti è a tua disposizione per una consulenza gratuita e senza impegno.
+                    Il nostro team di esperti è a tua disposizione per una consulenza senza impegno.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Link href="/preventivo" className="btn-primary text-sm px-5 py-2.5">
@@ -262,7 +262,7 @@ export default async function BlogPostPage({ params }: Props) {
               <Card className="gradient-primary text-white" padding="lg">
                 <h3 className="font-bold mb-3">Hai domande?</h3>
                 <p className="text-white/80 text-sm mb-4">
-                  Il nostro team ti ricontatta {RICONTATTO}, senza costi.
+                  Il nostro team ti ricontatta {RICONTATTO}, senza impegno.
                 </p>
                 <Link href="/preventivo" className="btn-primary w-full text-center block mb-3 text-sm">
                   Richiedi Preventivo

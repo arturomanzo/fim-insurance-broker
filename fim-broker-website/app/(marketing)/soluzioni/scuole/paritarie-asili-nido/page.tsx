@@ -217,7 +217,7 @@ export default function ParitarieAsiliNidoPage() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-black text-primary mb-4">Come lavoriamo</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              La lettura delle polizze è gratuita: il nostro compenso arriva dalle compagnie, solo se decidete di assicurarvi con noi.
+              Leggere le polizze non vi impegna a niente. Siamo pagati con la provvigione compresa nel premio, solo se decidete di assicurarvi con noi.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
