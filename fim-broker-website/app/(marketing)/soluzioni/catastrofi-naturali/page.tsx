@@ -287,7 +287,7 @@ export default function CatastrofiNaturaliPage() {
               Richiedi Preventivo
             </Link>
             <Link href="/prenota-consulenza" className="btn-outline-white text-lg px-8 py-4">
-              Prenota consulenza gratuita
+              Prenota una consulenza
             </Link>
           </div>
         </div>

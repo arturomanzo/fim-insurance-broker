@@ -21,12 +21,12 @@ import { SPUNTA } from '@/lib/icone'
 const SLUG = 'soluzioni/scuole'
 const BASE_URL = 'https://www.fimbroker.it'
 const OG_IMAGE =
-  '/api/og?title=Dipartimento+Scuole&tag=Istituti+scolastici&sub=Check-up+gratuito+delle+polizze%2C+capitolato+e+confronto+delle+offerte.+Il+broker+della+scuola.'
+  '/api/og?title=Dipartimento+Scuole&tag=Istituti+scolastici&sub=Check-up+delle+polizze%2C+capitolato+e+confronto+delle+offerte.+Il+broker+della+scuola.'
 
 export const metadata: Metadata = {
   title: 'Assicurazione Scuola e Broker per Istituti Scolastici — Dipartimento Scuole',
   description:
-    'Check-up gratuito delle polizze in essere, capitolato tecnico, confronto delle offerte e assistenza sui sinistri per istituti statali e paritari. FIM è il broker della scuola: nessun onere per l\'istituto.',
+    'Check-up delle polizze in essere, capitolato tecnico, confronto delle offerte e assistenza sui sinistri per istituti statali e paritari. FIM è il broker della scuola: nessun onere aggiuntivo per l\'istituto.',
   alternates: { canonical: `/${SLUG}` },
   openGraph: {
     ...OG_BASE,
@@ -58,7 +58,7 @@ const pageSchema = {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'EUR',
-      description: 'Il broker è remunerato dalla provvigione compresa nel premio, dichiarata al contraente. Nessun onere per l\'istituto.',
+      description: 'Il broker è remunerato dalla provvigione compresa nel premio, dichiarata al contraente. Nessun onere aggiuntivo per l\'istituto.',
     },
   },
 }
@@ -139,7 +139,7 @@ const passaggi = [
     n: '02',
     titolo: 'Incarico di brokeraggio',
     chi: 'L\'istituto, con atto proprio',
-    testo: 'Se l\'istituto decide di andare avanti, conferisce l\'incarico con un atto suo. Da quel momento FIM agisce per conto della scuola. Nessun costo: il broker è remunerato dalla provvigione compresa nel premio.',
+    testo: 'Se l\'istituto decide di andare avanti, conferisce l\'incarico con un atto suo. Da quel momento FIM agisce per conto della scuola. Il broker è remunerato dalla provvigione compresa nel premio.',
   },
   {
     n: '03',
@@ -214,7 +214,7 @@ export default function ScuolePage() {
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
               Il broker della scuola,{' '}
-              <span className="text-accent">senza oneri per l&apos;istituto</span>
+              <span className="text-accent">senza oneri aggiuntivi</span>
             </h1>
             <p className="text-xl text-white/80 leading-relaxed mb-8">
               Ogni istituto ha già delle polizze. Quasi nessuno le ha mai lette tutte insieme.
@@ -223,14 +223,14 @@ export default function ScuolePage() {
             </p>
             <div className="bg-white/10 border border-white/20 rounded-xl p-5 mb-8 max-w-2xl">
               <p className="text-white/90 text-sm leading-relaxed">
-                <strong className="text-accent">Quanto costa alla scuola: nulla.</strong> Il broker è remunerato dalla
+                <strong className="text-accent">Come è pagato il broker.</strong> Il broker è remunerato dalla
                 provvigione riconosciuta dalla compagnia, già compresa nel premio e dichiarata al contraente.
                 Se dall&apos;analisi esce che le coperture vanno bene così, ve lo diciamo e finisce lì.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
               <Link href="#check-up" className="btn-primary text-lg px-8 py-4">
-                Richiedi il check-up gratuito
+                Richiedi il check-up
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
@@ -555,7 +555,7 @@ export default function ScuolePage() {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
             <div className="lg:col-span-2">
               <span className="inline-block bg-accent/10 text-accent-cta text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
-                Check-up gratuito
+                Check-up delle polizze
               </span>
               <h2 className="text-3xl font-black text-primary mb-4">Mandateci le polizze, ve le leggiamo</h2>
               <p className="text-gray-600 leading-relaxed mb-6">

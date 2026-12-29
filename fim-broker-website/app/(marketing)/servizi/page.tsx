@@ -139,7 +139,7 @@ export default function ServiziPage() {
         <div className="container-custom text-center">
           <h2 className="text-3xl font-black text-white mb-4">Non trovi quello che cerchi?</h2>
           <p className="text-white/80 mb-8">
-            Contattaci per una consulenza gratuita. Troviamo la soluzione giusta per te.
+            Contattaci per una consulenza. Troviamo la soluzione giusta per te.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/preventivo" className="btn-primary text-lg px-8 py-4">

@@ -16,7 +16,7 @@ import {
 } from '@/lib/scuole'
 
 /**
- * Richiesta di check-up gratuito da un istituto scolastico.
+ * Richiesta di check-up da un istituto scolastico.
  *
  * Stesso impianto di /api/contact, con due differenze volute:
  * - il destinatario è la casella del Dipartimento Scuole, non info@;
@@ -184,7 +184,7 @@ function buildConfirmHtml(d: ScuoleData): string {
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 16px;">
         Per leggere la copertura ci servono i documenti della polizza: può rispondere a questa mail allegando la scheda
         di polizza e le condizioni di assicurazione, e l'eventuale adesione tramite sindacato o associazione. Guardiamo
-        soprattutto retroattività, garanzia postuma ed esclusioni. La lettura è riservata, resta fra Lei e noi, è gratuita
+        soprattutto retroattività, garanzia postuma ed esclusioni. La lettura è riservata, resta fra Lei e noi
         e non costituisce proposta contrattuale.
       </p>` : `
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 16px;">
@@ -194,7 +194,7 @@ function buildConfirmHtml(d: ScuoleData): string {
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 16px;">
         Per leggere la copertura in essere ci servono i documenti della polizza in corso: può rispondere a questa mail
         allegando polizza e condizioni generali, la determina di affidamento, il capitolato o la scheda tecnica se presenti,
-        e la circolare alle famiglie. L'analisi è gratuita, non comporta alcun obbligo per l'Istituto e non costituisce
+        e la circolare alle famiglie. L'analisi non comporta alcun obbligo per l'Istituto e non costituisce
         proposta contrattuale.
       </p>`}
       <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; font-size: 14px; color: #475569; line-height: 1.7;">

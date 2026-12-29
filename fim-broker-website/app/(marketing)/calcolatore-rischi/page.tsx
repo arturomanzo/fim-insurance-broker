@@ -133,8 +133,8 @@ export default function CalcolatoreRischiPage() {
             Perché è gratuita
           </h2>
           <p className="text-gray-700 leading-relaxed">
-            Per te l&apos;analisi non costa niente e non ti obbliga a nulla. Se decidi di assicurarti tramite noi, il
-            compenso di FIM lo paga la compagnia con cui colloca il contratto. È il modo in cui lavorano i broker e lo
+            Per te l&apos;analisi non costa niente e non ti obbliga a nulla. Se decidi di assicurarti tramite noi,
+            siamo pagati con la provvigione compresa nel premio. È il modo in cui lavorano i broker e lo
             trovi scritto nell&apos;informativa precontrattuale che ti consegniamo prima di qualunque proposta. Il premio
             lo decide la compagnia sui tuoi dati: noi ti mostriamo le alternative, la scelta resta tua.
           </p>

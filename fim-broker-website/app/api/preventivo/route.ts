@@ -327,12 +327,12 @@ function buildFollowUpEmailHtml(rawNome: string, rawTipo: string): string {
       </p>
       <p style="font-size:14px;color:#475569;line-height:1.7;margin:0 0 24px;">
         Se non ti abbiamo ancora contattato, o se hai nuove domande, puoi prenotare direttamente
-        una consulenza gratuita nel momento che preferisci:
+        una consulenza nel momento che preferisci:
       </p>
       <div style="text-align:center;margin:0 0 28px;">
         <a href="${BASE_URL}/prenota-consulenza"
            style="display:inline-block;background:#2FA36B;color:white;padding:14px 32px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;">
-          Prenota consulenza gratuita →
+          Prenota una consulenza →
         </a>
       </div>
       <p style="font-size:13px;color:#94a3b8;text-align:center;margin:0 0 32px;">

@@ -61,7 +61,7 @@ function buildGuideEmailHtml(nome: string, tipo: string): string {
       <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 20px; margin-bottom: 28px;">
         <p style="margin: 0 0 10px; font-size: 14px; color: #0369a1; font-weight: 600;">💡 Un consiglio gratuito da FIM</p>
         <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">
-          Dopo aver letto la guida, contattaci per una consulenza gratuita personalizzata.
+          Dopo aver letto la guida, contattaci per una consulenza personalizzata.
           Analizziamo i rischi specifici della tua attività e confrontiamo le offerte di più compagnie sulla copertura che ti serve davvero.
         </p>
       </div>

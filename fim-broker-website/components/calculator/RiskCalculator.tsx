@@ -517,7 +517,7 @@ export default function RiskCalculator() {
                 'Visualizza la mia analisi del rischio →'
               )}
             </button>
-            <p className="text-xs text-gray-500 text-center">Nessun impegno. La consulenza iniziale è sempre gratuita.</p>
+            <p className="text-xs text-gray-500 text-center">Nessun impegno.</p>
           </form>
         </div>
       )}

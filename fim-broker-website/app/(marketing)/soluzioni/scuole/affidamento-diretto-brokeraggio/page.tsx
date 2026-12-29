@@ -147,8 +147,8 @@ export default function AffidamentoBrokeraggioPage() {
           <h2 className="text-3xl font-black text-primary">In breve</h2>
           <p>
             Il broker è il consulente che lavora per la scuola sul mercato assicurativo: legge le polizze, scrive il
-            capitolato della gara sulle coperture, confronta le offerte e segue i sinistri. Non costa niente
-            all&apos;istituto, perché è remunerato dalla provvigione compresa nel premio. Ma resta un contratto di
+            capitolato della gara sulle coperture, confronta le offerte e segue i sinistri. È remunerato
+            dalla provvigione compresa nel premio e non chiede altro all&apos;istituto. Ma resta un contratto di
             servizi, quindi nella scuola statale si affida con le regole del Codice dei contratti pubblici.
           </p>
           <p>

@@ -249,7 +249,7 @@ export default async function ServizioPage({ params }: Props) {
                   </p>
                 </div>
                 <p className="text-white/80 text-sm mb-5">
-                  Ti ricontattiamo {RICONTATTO}. Consulenza gratuita, nessun impegno.
+                  Ti ricontattiamo {RICONTATTO}. Nessun impegno.
                 </p>
                 <Link href="/preventivo" className="btn-primary w-full text-center block mb-3">
                   Richiedi Preventivo
