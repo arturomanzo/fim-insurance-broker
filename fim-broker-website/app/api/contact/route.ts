@@ -5,6 +5,7 @@ import { sendLeadFromRequest } from '@/lib/metaCapi'
 import { inviaLead } from '@/lib/codaLead'
 import { pulisciCampagna } from '@/lib/campagna'
 import { leadContatto } from '@/lib/leadModuli'
+import { contieneLink } from '@/lib/linkNeiCampi'
 
 interface ContactRequest {
   nome: string
@@ -134,8 +135,9 @@ function buildTeamEmailHtml(data: {
 </html>`
 }
 
-function buildClientConfirmHtml(rawNome: string): string {
-  const nome = escapeHtml(rawNome)
+// Va all'indirizzo scritto nel modulo, che può essere di un estraneo: qui non
+// entra nulla di quello che ha scritto chi compila, nemmeno il nome.
+function buildClientConfirmHtml(): string {
   return `
 <!DOCTYPE html>
 <html lang="it">
@@ -150,7 +152,7 @@ function buildClientConfirmHtml(rawNome: string): string {
       <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0; font-size: 15px;">FIM Insurance Broker</p>
     </div>
     <div style="padding: 32px;">
-      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Gentile <strong>${nome}</strong>,</p>
+      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Buongiorno,</p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 20px;">
         Grazie per averci contattato. Abbiamo ricevuto il tuo messaggio e ti risponderemo il prima possibile,
         solitamente entro <strong>1 giorno lavorativo</strong>.
@@ -209,6 +211,13 @@ export async function POST(req: NextRequest) {
     if (!validateEmail(email)) {
       return NextResponse.json({ error: 'Indirizzo email non valido' }, { status: 400 })
     }
+    // Prima di lead, CAPI e mail: un link qui è spam (vedi lib/linkNeiCampi.ts)
+    if (contieneLink(nome) || contieneLink(oggetto)) {
+      return NextResponse.json(
+        { error: 'Togli il link dal nome o dall\'oggetto: puoi scriverlo nel messaggio.' },
+        { status: 400 },
+      )
+    }
     if (!body.privacy) {
       return NextResponse.json({ error: 'Consenso privacy obbligatorio' }, { status: 400 })
     }
@@ -250,7 +259,7 @@ export async function POST(req: NextRequest) {
           from: FIM_FROM,
           to: [email],
           subject: 'Messaggio ricevuto — FIM Insurance Broker',
-          html: buildClientConfirmHtml(nome),
+          html: buildClientConfirmHtml(),
         }),
       ])
     } else if (process.env.NODE_ENV !== 'production') {

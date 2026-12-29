@@ -38,6 +38,7 @@ export default function ContactForm() {
     website: '',
   })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
   const [utmSource, setUtmSource] = useState<string | undefined>()
 
   useEffect(() => {
@@ -49,6 +50,7 @@ export default function ContactForm() {
     if (!formData.nome || !formData.email || !formData.messaggio || !formData.privacy) return
 
     setStatus('loading')
+    setErrorMsg('')
     // Stesso event_id per Pixel browser e Conversions API server → Meta deduplica.
     const meta = metaLeadFields()
     try {
@@ -57,6 +59,11 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, ...meta, campagna: campagnaPerInvio() }),
       })
+      if (res.status === 400) {
+        // Dato da correggere: la route dice quale
+        const { error } = await res.json().catch(() => ({ error: '' }))
+        setErrorMsg(typeof error === 'string' ? error : '')
+      }
       if (!res.ok) throw new Error()
       trackContactSubmit(utmSource, meta.eventId)
       setStatus('success')
@@ -194,7 +201,7 @@ export default function ContactForm() {
 
       {status === 'error' && (
         <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
-          Errore nell&apos;invio. Riprova o contattaci al +39 06 96883381.
+          {errorMsg || "Errore nell'invio. Riprova o contattaci al +39 06 96883381."}
         </div>
       )}
 
