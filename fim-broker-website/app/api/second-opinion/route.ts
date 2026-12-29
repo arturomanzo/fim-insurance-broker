@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { rateLimit } from '@/lib/rateLimit'
+import { contieneLink, ERRORE_LINK_NEL_NOME } from '@/lib/linkNeiCampi'
 import { sendLeadFromRequest } from '@/lib/metaCapi'
 import { inviaLead } from '@/lib/codaLead'
 import { pulisciCampagna } from '@/lib/campagna'
@@ -158,8 +159,7 @@ function buildTeamEmailHtml(data: {
 </html>`
 }
 
-function buildClientConfirmHtml(rawNome: string): string {
-  const nome = escapeHtml(rawNome)
+function buildClientConfirmHtml(): string {
   return `
 <!DOCTYPE html>
 <html lang="it">
@@ -174,7 +174,7 @@ function buildClientConfirmHtml(rawNome: string): string {
       <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0; font-size: 15px;">Second Opinion Assicurativa — FIM Insurance Broker</p>
     </div>
     <div style="padding: 32px;">
-      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Gentile <strong>${nome}</strong>,</p>
+      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Buongiorno,</p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 20px;">
         Abbiamo ricevuto la tua richiesta di <strong>Second Opinion assicurativa</strong>.
         Un nostro consulente analizzerà le tue polizze e ti contatterà <strong>${RICONTATTO}</strong>
@@ -239,6 +239,10 @@ export async function POST(req: NextRequest) {
     }
     if (!validateEmail(email)) {
       return NextResponse.json({ error: 'Indirizzo email non valido' }, { status: 400 })
+    }
+    // Prima di lead, CAPI e mail: un link nel nome è spam (vedi lib/linkNeiCampi.ts)
+    if (contieneLink(nome)) {
+      return NextResponse.json({ error: ERRORE_LINK_NEL_NOME }, { status: 400 })
     }
     if (!privacy) {
       return NextResponse.json({ error: 'Consenso privacy obbligatorio' }, { status: 400 })
@@ -328,7 +332,7 @@ export async function POST(req: NextRequest) {
           from: FIM_FROM,
           to: [email],
           subject: 'Second Opinion ricevuta — FIM Insurance Broker',
-          html: buildClientConfirmHtml(nome),
+          html: buildClientConfirmHtml(),
         }),
       ])
     } else if (process.env.NODE_ENV !== 'production') {

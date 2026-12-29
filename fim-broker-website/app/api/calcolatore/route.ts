@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { rateLimit } from '@/lib/rateLimit'
+import { contieneLink, ERRORE_LINK_NEL_NOME } from '@/lib/linkNeiCampi'
+import { getCoperture, isProfile } from '@/lib/coperture'
 import { inviaLead } from '@/lib/codaLead'
 import { pulisciCampagna } from '@/lib/campagna'
 
@@ -183,7 +185,6 @@ function buildTeamEmail(data: {
  * perché è il numero su cui ci si ancora.
  */
 function buildClientEmail(data: {
-  nome: string
   livello: string
   punteggio: number
   coperture: CoperturaSummary[]
@@ -191,7 +192,6 @@ function buildClientEmail(data: {
   prezzoMax: number
 }): string {
   const risk = RISK_CONFIG[data.livello] ?? RISK_CONFIG.medio
-  const nome = escapeHtml(data.nome.split(/\s+/)[0] ?? data.nome)
 
   const copertureHtml = data.coperture.length > 0
     ? data.coperture.map((c) => {
@@ -219,7 +219,7 @@ function buildClientEmail(data: {
     </div>
 
     <div style="padding:28px 32px;">
-      <p style="margin:0 0 16px;font-size:15px;color:#1e293b;line-height:1.6;">Ciao ${nome}, ecco il riepilogo dell'analisi che hai appena fatto sul nostro sito.</p>
+      <p style="margin:0 0 16px;font-size:15px;color:#1e293b;line-height:1.6;">Buongiorno, ecco il riepilogo dell'analisi che hai appena fatto sul nostro sito.</p>
 
       <p style="margin:0 0 16px;font-size:14px;color:#475569;line-height:1.6;">Il punteggio nasce da tre domande, quindi è un primo orientamento e non una misura del tuo lavoro. Quello che conta davvero sono le coperture che ne escono.</p>
 
@@ -264,9 +264,6 @@ export async function POST(req: NextRequest) {
     const email = String(body?.email ?? '').trim().toLowerCase().slice(0, 200)
     const profile = String(body?.profile ?? '').trim().slice(0, 50)
     const settore = String(body?.settore ?? '').trim().slice(0, 100)
-    // Il client manda anche `answers` (le risposte grezze, id → boolean): non serve,
-    // perché `answersDecoded` porta la stessa informazione già leggibile ed è quella
-    // che finisce nell'email al team.
     // Consenso alle comunicazioni commerciali: casella separata e facoltativa,
     // spenta di default. Vale solo se arriva esplicitamente true.
     const marketing = body?.marketing === true
@@ -280,18 +277,20 @@ export async function POST(req: NextRequest) {
           risposta: String((a as Record<string, unknown>)?.risposta ?? '').slice(0, 100),
         }))
       : []
-    const coperture: CoperturaSummary[] = Array.isArray(body?.coperture)
-      ? (body.coperture as unknown[]).slice(0, 10).map((c) => ({
-          nome: String((c as Record<string, unknown>)?.nome ?? '').slice(0, 100),
-          priorita: (['urgente', 'alta', 'consigliata'].includes(String((c as Record<string, unknown>)?.priorita ?? ''))
-            ? String((c as Record<string, unknown>)?.priorita)
-            : 'consigliata') as 'urgente' | 'alta' | 'consigliata',
-          motivo: String((c as Record<string, unknown>)?.motivo ?? '').slice(0, 300),
-        }))
-      : []
+    // Le coperture si ricalcolano dalle risposte: i testi che arrivano dal client
+    // finirebbero in una mail nostra a un indirizzo qualsiasi.
+    const answers: Record<string, boolean> = {}
+    for (const [id, valore] of Object.entries((body?.answers ?? {}) as Record<string, unknown>)) {
+      answers[id] = valore === true
+    }
+    const coperture: CoperturaSummary[] = isProfile(profile) ? getCoperture(profile, settore, answers) : []
 
     if (!nome || nome.length < 2) {
       return NextResponse.json({ error: 'Nome non valido.' }, { status: 400 })
+    }
+    // Prima di lead, CAPI e mail: un link nel nome è spam (vedi lib/linkNeiCampi.ts)
+    if (contieneLink(nome)) {
+      return NextResponse.json({ error: ERRORE_LINK_NEL_NOME }, { status: 400 })
     }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Email non valida.' }, { status: 400 })
@@ -356,7 +355,7 @@ export async function POST(req: NextRequest) {
           from: FIM_FROM,
           to: [email],
           subject: 'La tua analisi del rischio — FIM Insurance Broker',
-          html: buildClientEmail({ nome, livello, punteggio, coperture, prezzoMin, prezzoMax }),
+          html: buildClientEmail({ livello, punteggio, coperture, prezzoMin, prezzoMax }),
         }),
       ])
     } else if (process.env.NODE_ENV !== 'production') {

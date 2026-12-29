@@ -4,6 +4,7 @@ import { pulisciCampagna } from '@/lib/campagna'
 import { leadGuidaPmi } from '@/lib/leadModuli'
 import { Resend } from 'resend'
 import { rateLimit } from '@/lib/rateLimit'
+import { contieneLink, ERRORE_LINK_NEL_NOME } from '@/lib/linkNeiCampi'
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
 const FIM_EMAIL = process.env.FIM_EMAIL || 'info@fimbroker.it'
@@ -19,9 +20,7 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;')
 }
 
-function buildGuideEmailHtml(nome: string, tipo: string): string {
-  const safeName = escapeHtml(nome)
-  const safeType = escapeHtml(tipo)
+function buildGuideEmailHtml(): string {
   const guideUrl = `${BASE_URL}/risorse/guida-pmi`
   return `
 <!DOCTYPE html>
@@ -37,10 +36,9 @@ function buildGuideEmailHtml(nome: string, tipo: string): string {
       <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0; font-size: 15px;">Guida alle Assicurazioni per PMI</p>
     </div>
     <div style="padding: 32px;">
-      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Ciao <strong>${safeName}</strong>,</p>
+      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Buongiorno,</p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 20px;">
         Grazie per aver richiesto la <strong>Guida Completa alle Assicurazioni per PMI</strong>.
-        ${safeType ? `La guida è pensata per ${safeType} come te, con informazioni pratiche e aggiornate.` : ''}
       </p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 24px;">
         Troverai risposte a domande come:
@@ -131,6 +129,10 @@ export async function POST(req: NextRequest) {
     if (!nome || nome.length < 2) {
       return NextResponse.json({ error: 'Inserisci il tuo nome.' }, { status: 400 })
     }
+    // Prima di lead, CAPI e mail: un link nel nome è spam (vedi lib/linkNeiCampi.ts)
+    if (contieneLink(nome)) {
+      return NextResponse.json({ error: ERRORE_LINK_NEL_NOME }, { status: 400 })
+    }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Inserisci un indirizzo email valido.' }, { status: 400 })
     }
@@ -169,7 +171,7 @@ export async function POST(req: NextRequest) {
           from: FIM_FROM,
           to: [email],
           subject: '📋 La tua Guida Assicurazioni PMI — FIM Insurance Broker',
-          html: buildGuideEmailHtml(nome, tipo),
+          html: buildGuideEmailHtml(),
         }),
         resend.emails.send({
           from: FIM_FROM,
