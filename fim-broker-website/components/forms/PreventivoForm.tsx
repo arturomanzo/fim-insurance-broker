@@ -103,6 +103,7 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
   const [website, setWebsite] = useState('') // honeypot
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
   const [utm, setUtm] = useState<UtmData>({})
   // Ref per tracciare l'abbandono senza stale closures
   const abandonRef = useRef({ step, profile })
@@ -153,6 +154,7 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
     if (!validateStep3()) return
 
     setStatus('loading')
+    setErrorMsg('')
     // Stesso event_id per Pixel browser e Conversions API server → Meta deduplica.
     const meta = metaLeadFields()
     try {
@@ -175,6 +177,10 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
           campagna: campagnaPerInvio(),
         }),
       })
+      if (res.status === 400) {
+        const { error } = await res.json()
+        setErrorMsg(typeof error === 'string' ? error : '')
+      }
       if (!res.ok) throw new Error()
       trackPreventivoSubmit(profile ?? 'unknown', copertura || 'generico', utm.utm_source, meta.eventId)
       // Per le coperture auto, prepara il pre-riempimento del flusso di upload
@@ -372,7 +378,7 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
             </div>
             {status === 'error' && (
               <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
-                Si è verificato un errore. Riprova o contattaci direttamente al 06 96883381.
+                {errorMsg || 'Si è verificato un errore. Riprova o contattaci direttamente al 06 96883381.'}
               </div>
             )}
             <Button type="submit" loading={status === 'loading'} size="lg" className="w-full">

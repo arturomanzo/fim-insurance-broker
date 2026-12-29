@@ -8,3 +8,6 @@ const LINK = /https?:|:\/\/|\bwww\.|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\/\S
 export function contieneLink(testo: string): boolean {
   return LINK.test(testo.normalize('NFKC'))
 }
+
+/** Risposta dei moduli quando il link sta nel nome. */
+export const ERRORE_LINK_NEL_NOME = 'Togli il link dal nome.'
