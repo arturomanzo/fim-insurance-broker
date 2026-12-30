@@ -228,7 +228,7 @@ function buildClientEmail(data: {
 
       <div style="margin-top:24px;"></div>
 
-      <p style="margin:0 0 8px;font-size:14px;color:#475569;line-height:1.6;">Se vuoi capire quale di queste ti serve davvero e a che condizioni, rispondi a questa mail e ne parliamo. Confrontiamo le offerte del mercato per te: siamo broker, non agenti di una compagnia, e la consulenza non ha un costo per te.</p>
+      <p style="margin:0 0 8px;font-size:14px;color:#475569;line-height:1.6;">Se vuoi capire quale di queste ti serve davvero e a che condizioni, rispondi a questa mail e ne parliamo. Confrontiamo le offerte del mercato per te: siamo broker, non agenti di una compagnia. Siamo pagati con una provvigione compresa nel premio.</p>
     </div>
 
     <div style="padding:0 32px 28px;">
