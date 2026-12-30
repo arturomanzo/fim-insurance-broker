@@ -14,7 +14,8 @@ export default function VideoScuola({ video }: { video: Video }) {
     description: video.sottotitolo ?? video.titolo,
     thumbnailUrl: `${BASE_URL}${video.poster}`,
     contentUrl: `${BASE_URL}${video.src}`,
-    uploadDate: video.pubblicato,
+    // Google vuole ora e fuso orario: con la sola data segnala uploadDate non valido.
+    uploadDate: `${video.pubblicato}T00:00:00+01:00`,
     duration: video.durata,
     inLanguage: 'it-IT',
     publisher: { '@id': `${BASE_URL}/#organization` },
