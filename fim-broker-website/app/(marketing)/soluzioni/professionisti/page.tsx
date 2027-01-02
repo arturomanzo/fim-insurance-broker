@@ -227,6 +227,12 @@ export default function ProfessionistiPage() {
           <p className="text-center text-xs text-gray-500 mt-6">
             {notaPremio('categoria professionale, fatturato, massimale scelto e storico sinistri')}
           </p>
+          <p className="text-center text-gray-600 mt-6">
+            Lavori da solo, con la partita IVA?{' '}
+            <Link href="/blog/rc-professionale-freelance-partite-iva" className="text-primary font-semibold underline">
+              La RC professionale per freelance: cosa copre e quando è obbligatoria
+            </Link>
+          </p>
         </div>
       </section>
 

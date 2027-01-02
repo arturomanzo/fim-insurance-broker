@@ -288,7 +288,10 @@ export default function ArtigianiPmiPage() {
           </div>
           <p className="text-center text-gray-600 max-w-2xl mx-auto mt-8">
             Tutto il resto, cioè RC impresa, incendio e furto, infortuni integrativa e interruzione di esercizio,
-            la legge non lo chiede. È però quello che tiene in piedi l&apos;azienda il giorno dopo un sinistro.
+            la legge non lo chiede. È però quello che tiene in piedi l&apos;azienda il giorno dopo un sinistro.{' '}
+            <Link href="/risorse/guida-pmi" className="text-primary font-semibold underline">
+              La guida alle assicurazioni per PMI, con la checklist dei rischi
+            </Link>
           </p>
         </div>
       </section>

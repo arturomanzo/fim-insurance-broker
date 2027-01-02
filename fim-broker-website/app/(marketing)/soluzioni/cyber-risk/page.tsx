@@ -388,6 +388,12 @@ export default function CyberRiskPage() {
             Scenari costruiti a titolo di esempio: non raccontano casi di clienti FIM. Cosa viene pagato lo dicono le
             condizioni di polizza, con massimali, franchigie ed esclusioni.
           </p>
+          <p className="text-center text-gray-600 mt-6">
+            Stai confrontando due proposte?{' '}
+            <Link href="/blog/come-scegliere-polizza-cyber-pmi" className="text-primary font-semibold underline">
+              Come scegliere la polizza cyber per una PMI, e i cinque errori da evitare
+            </Link>
+          </p>
         </div>
       </section>
 

@@ -405,7 +405,12 @@
         },
         {
           "heading": "Come impostiamo l'analisi, concretamente",
-          "body": "Si parte dai valori: quanto vale ricostruire i fabbricati, quanto vale il parco macchine, quanto prodotto avete mediamente in magazzino a fine stagione. Poi si guardano le esposizioni del territorio, perché una pianura con reticolo idrografico vicino e una collina non pongono lo stesso problema. Solo a quel punto ha senso parlare di franchigie, scoperti e limiti di indennizzo, che sono la parte del contratto dove si decide davvero quanto riceverete."
+          "body": "Si parte dai valori: quanto vale ricostruire i fabbricati, quanto vale il parco macchine, quanto prodotto avete mediamente in magazzino a fine stagione. Poi si guardano le esposizioni del territorio, perché una pianura con reticolo idrografico vicino e una collina non pongono lo stesso problema. Solo a quel punto ha senso parlare di franchigie, scoperti e limiti di indennizzo, che sono la parte del contratto dove si decide davvero quanto riceverete.",
+          "link": {
+            "frase": "Serre, fabbricati, mezzi, RC e raccolto: qui trovi le coperture una per una per",
+            "testo": "assicurare un'azienda agricola",
+            "href": "/soluzioni/aziende-agricole"
+          }
         },
         {
           "heading": "Parliamone prima della prossima stagione",
@@ -1164,7 +1169,12 @@
             "Escluso (di norma): danni dolosi o frutto di imprudenza grave",
             "Escluso (di norma): attività agonistiche professionistiche senza estensione specifica",
             "Escluso (di norma): infortuni propri dell'assicurato (serve polizza infortuni separata)"
-          ]
+          ],
+          "link": {
+            "frase": "Caccia e pesca hanno regole proprie:",
+            "testo": "cosa copre l'assicurazione per caccia e pesca sportiva",
+            "href": "/blog/assicurazione-responsabilita-civile-caccia-pesca-sportiva-2026"
+          }
         },
         {
           "heading": "Gli Obblighi Assicurativi di ASD e SSD: Due Norme, Non Una",
@@ -2471,7 +2481,12 @@
             "Leggi la RCT/O: deve comprendere i danni causati da quei mezzi, senza rinvio alla RC auto obbligatoria",
             "Controlla massimali e franchigie della RCT/O, e la parte RCO per i danni ai dipendenti",
             "Disdici la RC auto solo dopo che la copertura alternativa è attiva e scritta"
-          ]
+          ],
+          "link": {
+            "frase": "Se il mezzo lavora in campagna, la RC va letta insieme a serre, fabbricati e personale stagionale. Qui trovi cosa guardare nella",
+            "testo": "polizza di un'azienda agricola",
+            "href": "/soluzioni/aziende-agricole"
+          }
         },
         {
           "heading": "Portaci l'elenco dei mezzi",
@@ -3032,7 +3047,12 @@
         },
         {
           "heading": "Come valutare il rischio della tua azienda",
-          "body": "Prima di acquistare una polizza, FIM effettua una valutazione gratuita del profilo di rischio informatico della tua impresa. I fattori chiave sono: il tipo di dati trattati, le misure di sicurezza già in atto, il settore di attività e il grado di dipendenza dai sistemi IT. Il premio varia molto in base a questi elementi."
+          "body": "Prima di acquistare una polizza, FIM effettua una valutazione gratuita del profilo di rischio informatico della tua impresa. I fattori chiave sono: il tipo di dati trattati, le misure di sicurezza già in atto, il settore di attività e il grado di dipendenza dai sistemi IT. Il premio varia molto in base a questi elementi.",
+          "link": {
+            "frase": "Quando hai le proposte davanti, serve un metodo per confrontarle:",
+            "testo": "come scegliere la polizza cyber per una PMI",
+            "href": "/blog/come-scegliere-polizza-cyber-pmi"
+          }
         }
       ]
     },
@@ -3178,7 +3198,12 @@
         },
         {
           "heading": "Perché anche chi non è obbligato dovrebbe stipularla",
-          "body": "Anche per i professionisti non soggetti a obbligo, la RC professionale è fortemente consigliata. Qualsiasi consulente, formatore, coach, IT specialist o libero professionista può essere chiamato a rispondere di danni economici causati ai propri clienti. Un'unica richiesta di risarcimento non coperta può essere sufficiente a mettere in crisi l'attività — o il patrimonio personale."
+          "body": "Anche per i professionisti non soggetti a obbligo, la RC professionale è fortemente consigliata. Qualsiasi consulente, formatore, coach, IT specialist o libero professionista può essere chiamato a rispondere di danni economici causati ai propri clienti. Un'unica richiesta di risarcimento non coperta può essere sufficiente a mettere in crisi l'attività — o il patrimonio personale.",
+          "link": {
+            "frase": "Se lavori da solo e senza un albo, parti da qui:",
+            "testo": "la RC professionale per freelance e partite IVA",
+            "href": "/blog/rc-professionale-freelance-partite-iva"
+          }
         },
         {
           "heading": "Come funziona: massimali, franchigie e claims made",
@@ -3227,7 +3252,12 @@
             "Alluvioni",
             "Frane",
             "Inondazioni ed esondazioni"
-          ]
+          ],
+          "link": {
+            "frase": "Beni da assicurare, scadenze e imprese escluse sono spiegati nella guida alla",
+            "testo": "polizza catastrofale obbligatoria per le imprese",
+            "href": "/blog/polizza-catastrofale-obbligatoria-imprese-2025"
+          }
         },
         {
           "heading": "RC Professionale (obbligatoria per specifiche categorie)",
