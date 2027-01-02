@@ -29,6 +29,7 @@ const soluzioniLinks = [
   { href: '/calcolatore-rischi', label: 'Calcolatore del Rischio' },
   { href: '/verifica-requisiti', label: 'Verifica requisiti di un bando' },
   { href: '/osservatorio-prezzi', label: 'Osservatorio Prezzi' },
+  { href: '/faq', label: 'Domande Frequenti' },
   { href: '/glossario', label: 'Glossario Assicurativo' },
 ]
 

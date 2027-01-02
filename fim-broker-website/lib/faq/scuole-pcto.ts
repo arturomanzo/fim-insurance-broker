@@ -4,7 +4,7 @@ import type { FaqCategory } from '.'
 // su normattiva il 28/10/2026: D.L. 48/2023 art. 18, D.L. 159/2025 art. 7
 // (tragitto casa-azienda e divieto di lavorazioni ad elevato rischio),
 // D.Lgs. 81/2008 art. 2, c. 1, lett. a). Il 6 per cento viene dall'art. 13 del
-// D.Lgs. 38/2000, già nel registro delle norme. Restano fuori da ALL_FAQS come
+// D.Lgs. 38/2000, già nel registro delle norme. Restano fuori da /faq come
 // le altre FAQ delle sottopagine scuole. Niente premi, massimali o compagnie.
 export const scuolePctoFaq: FaqCategory = {
   slug: 'scuole-pcto',
