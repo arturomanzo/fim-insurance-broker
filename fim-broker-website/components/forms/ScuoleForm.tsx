@@ -39,7 +39,9 @@ interface FormData {
  *
  * Con modulo="rc-patrimoniale" (pagina della RC patrimoniale) è il check-up
  * della polizza personale di Dirigente o D.S.G.A.: email personale, si dà del
- * tu come nella pagina, niente tipo di istituto.
+ * tu come nella pagina, niente tipo di istituto. L'iscrizione a un sindacato
+ * non si chiede mai: è un dato particolare (art. 9 GDPR) e per leggere la
+ * polizza non serve.
  */
 export default function ScuoleForm({ modulo = 'istituto' }: { modulo?: ModuloScuole } = {}) {
   const rc = modulo === 'rc-patrimoniale'
@@ -116,9 +118,12 @@ export default function ScuoleForm({ modulo = 'istituto' }: { modulo?: ModuloScu
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 text-sm text-gray-700 leading-relaxed">
             <p className="font-semibold text-primary mb-2">Per il check-up ci serve la tua polizza.</p>
             <p>
-              Rispondi alla mail di conferma allegando la scheda di polizza e le condizioni di assicurazione, e
-              l&apos;adesione al sindacato o all&apos;associazione se la polizza passa da lì. Guardiamo retroattività,
-              garanzia postuma ed esclusioni. Resta una conversazione fra te e noi.
+              Rispondi alla mail di conferma allegando la scheda di polizza e le condizioni di assicurazione. Guardiamo
+              retroattività, garanzia postuma ed esclusioni. Resta una conversazione fra te e noi.
+            </p>
+            <p className="mt-3">
+              Se sulla polizza c&apos;è il nome di un sindacato, coprilo prima di mandarcela: l&apos;iscrizione è un dato
+              tuo e a noi non serve.
             </p>
           </div>
         ) : (
@@ -275,14 +280,14 @@ export default function ScuoleForm({ modulo = 'istituto' }: { modulo?: ModuloScu
           />
         </div>
         <div>
-          <label htmlFor={`${idp}-compagnia`} className="label-field">{rc ? 'Compagnia, sindacato o associazione' : 'Compagnia attuale'}</label>
+          <label htmlFor={`${idp}-compagnia`} className="label-field">{rc ? 'Compagnia' : 'Compagnia attuale'}</label>
           <input
             id={`${idp}-compagnia`}
             type="text"
             name="compagnia"
             value={formData.compagnia}
             onChange={handleChange}
-            placeholder={rc ? 'Se lo sai' : 'Se la conoscete'}
+            placeholder={rc ? 'Se la conosci' : 'Se la conoscete'}
             className="input-field"
           />
         </div>
