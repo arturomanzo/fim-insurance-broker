@@ -14,7 +14,7 @@ export default function PrivacyLeadAdsPage() {
       <div className="container-custom">
         <Card padding="lg" className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-black text-primary mb-2">Informativa Privacy — Modulo Lead Meta</h1>
-          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: Dicembre 2026</p>
+          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: Gennaio 2027</p>
 
           <div className="prose-fim space-y-8">
             <section>
@@ -42,9 +42,9 @@ export default function PrivacyLeadAdsPage() {
             <section>
               <h2>2. Tipologie di dati raccolti</h2>
               <p>
-                Compilando il modulo &ldquo;Audit gratuito polizze PMI&rdquo; o moduli analoghi pubblicati da
-                FIM Insurance Broker sulle piattaforme Meta, l&apos;utente fornisce i seguenti dati:
+                I dati dipendono dal modulo che l&apos;utente compila.
               </p>
+              <p><strong>Modulo &ldquo;Audit gratuito polizze PMI&rdquo; e moduli analoghi per le aziende</strong></p>
               <ul>
                 <li>Nome e cognome</li>
                 <li>Indirizzo email</li>
@@ -53,6 +53,30 @@ export default function PrivacyLeadAdsPage() {
                 <li>Numero di dipendenti dell&apos;azienda</li>
                 <li>Eventuale elenco delle polizze già in essere (dato facoltativo)</li>
               </ul>
+              <p>
+                <strong>
+                  Modulo &ldquo;Check-up della tua polizza patrimoniale&rdquo; per Dirigenti scolastici e Direttori S.G.A.
+                </strong>
+              </p>
+              <ul>
+                <li>Nome e cognome</li>
+                <li>Indirizzo email personale</li>
+                <li>Ruolo</li>
+                <li>Istituto e Comune in cui si lavora</li>
+                <li>Se si ha già una polizza patrimoniale</li>
+              </ul>
+              <p>
+                Dopo l&apos;invio del modulo scriviamo all&apos;indirizzo email indicato. Chi vuole il check-up
+                risponde allegando la propria polizza, che usiamo solo per leggerla e spiegare cosa copre.
+                La richiesta riguarda la persona e non l&apos;istituto: non comunichiamo alla scuola né la
+                richiesta né il suo contenuto.
+              </p>
+              <p>
+                <strong>Iscrizione a un sindacato.</strong> Non la chiediamo e non ci serve. Se la polizza
+                riporta il nome del sindacato, chiediamo di oscurarlo prima di inviarla. Se resta visibile,
+                trattiamo quel dato solo con il consenso esplicito dell&apos;interessato (art. 9, par. 2,
+                lett. a, GDPR), che chiediamo per email.
+              </p>
               <p>
                 I dati di contatto possono essere precompilati dalla piattaforma Meta sulla base
                 delle informazioni associate al profilo dell&apos;utente.
@@ -63,7 +87,8 @@ export default function PrivacyLeadAdsPage() {
               <h2>3. Finalità e base giuridica del trattamento</h2>
               <ul>
                 <li>
-                  <strong>Riscontro alla richiesta di audit o preventivo</strong> tramite contatto telefonico ed email
+                  <strong>Riscontro alla richiesta di audit, check-up o preventivo</strong> tramite contatto telefonico
+                  o email; per il modulo dedicato a Dirigenti scolastici e Direttori S.G.A. solo via email
                   (base giuridica: esecuzione di misure precontrattuali su richiesta dell&apos;interessato, art. 6.1.b GDPR)
                 </li>
                 <li>
@@ -76,6 +101,11 @@ export default function PrivacyLeadAdsPage() {
                 </li>
               </ul>
               <p>
+                Nella lettura delle polizze possiamo usare strumenti di intelligenza artificiale, sempre con
+                la verifica di un operatore FIM: li descriviamo nella sezione 3 della{' '}
+                <a href="/privacy-policy" className="text-primary underline">Privacy Policy</a>.
+              </p>
+              <p>
                 I dati non sono utilizzati per attività di profilazione automatizzata né per processi
                 decisionali automatizzati ai sensi dell&apos;art. 22 GDPR.
               </p>
@@ -84,7 +114,10 @@ export default function PrivacyLeadAdsPage() {
             <section>
               <h2>4. Conservazione dei dati</h2>
               <ul>
-                <li>Dati per richieste di preventivo non concluse: 24 mesi dall&apos;ultimo contatto utile</li>
+                <li>
+                  Dati per richieste di preventivo o di check-up non concluse, compresa la polizza inviata per
+                  la lettura: 24 mesi dall&apos;ultimo contatto utile
+                </li>
                 <li>Dati relativi a contratti sottoscritti: 10 anni dall&apos;ultima operazione</li>
                 <li>Dati per finalità di marketing: fino a revoca del consenso</li>
               </ul>
@@ -153,8 +186,8 @@ export default function PrivacyLeadAdsPage() {
               <h2>8. Conferimento dei dati</h2>
               <p>
                 Il conferimento dei dati richiesti dal modulo è facoltativo. Il mancato conferimento
-                dei dati di contatto rende tuttavia impossibile dar seguito alla richiesta di audit
-                o preventivo formulata dall&apos;interessato.
+                dei dati di contatto rende tuttavia impossibile dar seguito alla richiesta di audit,
+                check-up o preventivo formulata dall&apos;interessato.
               </p>
             </section>
 
