@@ -402,7 +402,7 @@
         "200/2025"
       ],
       "stato": "verificata",
-      "oggetto": "Art. 1, comma 19-quinquies (conv. L. 26/2026): il comma 4-bis dell'art. 1 della L. 20/1994, introdotto dalla L. 1/2026, si applica a decorrere dal 1° gennaio 2028 (termine prima fissato al 1° gennaio 2027, spostato dall'art. 1, c. 7, D.L. 244/2026). Art. 16, comma 2: per somministrazione di alimenti e bevande e imprese turistico-ricettive, piccole e micro, il termine per la polizza catastrofale è prorogato al 31 marzo 2026.",
+      "oggetto": "Art. 1, comma 19-quinquies (conv. L. 26/2026): il comma 4-bis dell'art. 1 della L. 20/1994, introdotto dalla L. 1/2026, si applica a decorrere dal 1° gennaio 2028 (termine prima fissato al 1° gennaio 2027, spostato dall'art. 1, c. 7, D.L. 244/2026). Art. 16, comma 2: per somministrazione di alimenti e bevande e imprese turistico-ricettive, piccole e micro, il termine per la polizza catastrofale è prorogato al 31 marzo 2026. Art. 5, comma 9-bis (letto il 02/01/2027): il termine per l'obbligo ECM del triennio 2023-2025 è prorogato al 31 dicembre 2028; il triennio 2026-2028 decorre dal 1° gennaio 2026.",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2025-12-31;200~art1",
       "verificata_il": "2026-10-29"
     },
@@ -789,6 +789,28 @@
       "stato": "verificata",
       "oggetto": "Art. 1-bis, c. 2: l'obbligo catastrofale della L. 213/2023, art. 1, c. 101, riguarda i beni a qualsiasi titolo impiegati nell'attività d'impresa, esclusi quelli già assistiti da analoga copertura, anche se stipulata da soggetti diversi dall'imprenditore. Se l'imprenditore assicura beni di terzi e lo comunica al proprietario, l'indennizzo va al proprietario, che deve usarlo per il ripristino. L'obbligo nasce dalla L. 213/2023, non da questo decreto.",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-10-19;155~art1bis",
+      "verificata_il": "2027-01-02"
+    },
+    {
+      "id": "DM-232-2023",
+      "citazione": "D.M. 232/2023",
+      "chiavi": [
+        "232/2023"
+      ],
+      "stato": "verificata",
+      "oggetto": "Requisiti minimi delle polizze sanitarie, in vigore dal 16/03/2024. Art. 1, lett. o): sinistro è la richiesta di risarcimento; non lo sono richiesta di cartella clinica, querela e avviso di garanzia. Art. 4: massimali minimi del libero professionista 1.000.000 € per sinistro, 2.000.000 € con chirurgia, ortopedia, anestesia e parto, per anno almeno il triplo (c. 2); per la colpa grave gli importi dell'art. 9, c. 5 e 6, L. 24/2017 (c. 3). Art. 5: claims made, retroattività e ultrattività di dieci anni, avviso entro 30 giorni. Art. 6: niente recesso per sinistro; prima della scadenza solo per reiterata condotta gravemente colposa accertata con sentenza definitiva. Art. 18, c. 2: gli assicuratori adeguano i contratti entro 24 mesi dall'entrata in vigore.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto:2023-12-15;232",
+      "verificata_il": "2027-01-02"
+    },
+    {
+      "id": "DL-152-2021",
+      "citazione": "D.L. 152/2021",
+      "chiavi": [
+        "152/2021"
+      ],
+      "stato": "verificata",
+      "oggetto": "Art. 38-bis (conv. L. 233/2021): dal triennio formativo 2023-2025 l'efficacia delle polizze dell'art. 10 L. 24/2017 è condizionata all'assolvimento di almeno il 70 per cento dell'obbligo formativo individuale ECM dell'ultimo triennio utile.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2021-11-06;152~art38bis",
       "verificata_il": "2027-01-02"
     }
   ]
