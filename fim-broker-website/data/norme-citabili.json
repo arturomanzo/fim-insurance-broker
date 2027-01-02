@@ -754,7 +754,7 @@
         "117/2026"
       ],
       "stato": "verificata",
-      "oggetto": "Nuovo Testo unico delle imposte sui redditi, in vigore dal 4/7/2026, applicato dal 1° gennaio 2027 (art. 377), quando sostituisce il D.P.R. 917/1986 (TUIR). Art. 14, c. 1, lett. o) (ex art. 15 TUIR): detrazione del 19% per premi caso morte o invalidità permanente non inferiore al 5%, fino a 530 euro, e per la non autosufficienza fino a 1.291,14 euro.",
+      "oggetto": "Nuovo Testo unico delle imposte sui redditi, in vigore dal 4/7/2026, applicato dal 1° gennaio 2027 (art. 377), quando sostituisce il D.P.R. 917/1986 (TUIR). Art. 14, c. 1, lett. o) (ex art. 15 TUIR): detrazione del 19% per premi caso morte o invalidità permanente non inferiore al 5%, fino a 530 euro, e per la non autosufficienza fino a 1.291,14 euro. Art. 53 (ex art. 51 TUIR, letto il 02/01/2027): non sono reddito del dipendente i contributi sanitari a enti o casse iscritti all'Anagrafe dei fondi, per contratto collettivo o regolamento aziendale, fino a 3.615,20 euro (c. 2, lett. a); i premi per non autosufficienza e gravi patologie a favore della generalità o di categorie di dipendenti (c. 2, lett. i); beni e servizi fino a 1.000 euro, 2.000 con figli a carico, per il 2025, 2026 e 2027 (c. 4).",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117",
       "verificata_il": "2026-10-31"
     },
@@ -811,6 +811,17 @@
       "stato": "verificata",
       "oggetto": "Art. 38-bis (conv. L. 233/2021): dal triennio formativo 2023-2025 l'efficacia delle polizze dell'art. 10 L. 24/2017 è condizionata all'assolvimento di almeno il 70 per cento dell'obbligo formativo individuale ECM dell'ultimo triennio utile.",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2021-11-06;152~art38bis",
+      "verificata_il": "2027-01-02"
+    },
+    {
+      "id": "DL-103-1991",
+      "citazione": "D.L. 103/1991",
+      "chiavi": [
+        "103/1991"
+      ],
+      "stato": "verificata",
+      "oggetto": "Art. 9-bis: le somme versate a casse, fondi e forme assicurative previsti da contratti collettivi, accordi o regolamenti aziendali sono escluse dalla retribuzione imponibile ai fini contributivi (c. 1); su di esse il datore di lavoro versa un contributo di solidarietà del dieci per cento alle gestioni pensionistiche dei lavoratori (c. 2).",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1991-03-29;103~art9bis",
       "verificata_il": "2027-01-02"
     }
   ]

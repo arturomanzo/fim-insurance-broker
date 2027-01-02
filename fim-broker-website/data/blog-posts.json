@@ -2336,69 +2336,86 @@
     },
     {
       "slug": "welfare-aziendale-polizze-dipendenti-2026",
-      "title": "Welfare Aziendale e Polizze per i Dipendenti: Come Proteggere il Tuo Team nel 2026",
-      "excerpt": "Il welfare aziendale non è più un lusso riservato alle grandi imprese: anche le PMI possono offrire polizze assicurative ai dipendenti, con vantaggi fiscali concreti e un impatto reale sulla fidelizzazione del personale.",
+      "title": "Welfare aziendale: quali polizze dare ai dipendenti e quando sono esenti da tasse",
+      "excerpt": "Quali polizze dare ai dipendenti, quando sono esenti da tasse e cosa devi già per contratto. Le regole 2027 e due conti su un'azienda da 10 persone.",
+      "seoTitle": "Welfare aziendale: polizze per i dipendenti",
+      "seoDescription": "Polizza salute, infortuni e vita ai dipendenti: quando è esente da tasse nel 2027, cosa impone già il CCNL e quanto costa a un'azienda da 10 persone.",
       "category": "Aziendale",
       "author": "nazario-manzo",
       "date": "27 Aprile 2026",
       "updatedDate": "2 Gennaio 2027",
-      "readTime": "7 min",
+      "readTime": "5 min",
       "image": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=80&fit=crop&auto=format",
+      "aiAssisted": true,
       "sections": [
         {
-          "heading": "Cos'è il Welfare Aziendale e Perché Interessa Anche le PMI",
-          "body": "Il welfare aziendale è l'insieme di benefit non monetari che un'azienda offre ai propri dipendenti per migliorarne la qualità di vita lavorativa ed extra-lavorativa. In Italia, il quadro normativo — in particolare il Testo unico delle imposte sui redditi, che dal 1° gennaio 2027 è il D.Lgs. 117/2026 — prevede significative agevolazioni fiscali per le aziende che inseriscono polizze assicurative nei piani di welfare. Non si tratta di una prerogativa delle grandi corporation: le piccole e medie imprese possono accedere agli stessi strumenti, spesso con costi più contenuti di quanto si pensi e con ritorni immediati in termini di produttività e riduzione del turnover.",
+          "heading": "La risposta breve",
+          "body": "Un'azienda, anche con pochi dipendenti, può offrire polizze salute, infortuni, vita e non autosufficienza. Il vantaggio fiscale però non è uguale per tutte. La copertura sanitaria è esente per il dipendente se passa da un fondo o da una cassa iscritti all'Anagrafe dei fondi sanitari, entro 3.615,20 euro l'anno. Una polizza salute comprata direttamente dall'azienda non ha la stessa regola. Prima di tutto c'è da guardare il contratto collettivo che applichi: una copertura sanitaria potresti già doverla."
+        },
+        {
+          "heading": "Prima domanda: cosa prevede il tuo contratto collettivo",
+          "body": "Molti contratti nazionali hanno un fondo sanitario di categoria, pagato in tutto o in gran parte dall'azienda. I più diffusi tra le piccole imprese sono questi. L'ente bilaterale è un'altra cosa: si occupa di formazione e sostegno, non è il fondo sanitario.",
           "list": [
-            "Deducibilità dei premi versati dall'azienda dal reddito d'impresa",
-            "Esenzione contributiva per il dipendente su molte tipologie di polizza",
-            "Miglioramento del clima aziendale e riduzione dell'assenteismo",
-            "Vantaggio competitivo nel mercato del lavoro per attrarre talenti"
+            "Commercio, turismo e servizi: Fondo Est",
+            "Industria metalmeccanica e installazione di impianti: mètaSalute",
+            "Edilizia: Sanedil",
+            "Artigianato: San.Arti.",
+            "Industria chimica e farmaceutica: FASCHIM"
           ]
         },
         {
-          "heading": "Le Polizze Assicurative più Utilizzate nei Piani di Welfare",
-          "body": "Non tutte le polizze sono uguali e non tutte godono dello stesso trattamento fiscale. Conta scegliere le coperture più adatte alla propria realtà aziendale e alla composizione del team. Le soluzioni più diffuse e fiscalmente efficienti in Italia nel 2025-2026 comprendono polizze sanitarie integrative, coperture caso morte e invalidità permanente, e polizze per la non autosufficienza (Long Term Care). Ogni strumento risponde a bisogni specifici dei lavoratori e può essere modulato in base al budget aziendale.",
+          "heading": "Cosa costa dimenticarsi del fondo: un esempio",
+          "body": "Prendiamo un negozio con 10 dipendenti a tempo indeterminato che applica il CCNL Terziario Confcommercio. L'art. 104 del contratto, nel testo del 22 marzo 2024, chiede il versamento mensile a Fondo Est. Chi non versa deve dare a ogni lavoratore 16 euro lordi al mese per 14 mensilità: 224 euro a testa, 2.240 euro l'anno per dieci persone. In più i dipendenti restano senza le prestazioni del fondo. Ogni contratto ha le sue cifre, quindi la prima verifica si fa con il consulente del lavoro, busta paga alla mano."
+        },
+        {
+          "heading": "Le regole fiscali, polizza per polizza",
+          "body": "Dal 1° gennaio 2027 il riferimento è l'art. 53 del nuovo Testo unico delle imposte sui redditi (D.Lgs. 117/2026), che ha preso il posto del vecchio art. 51 del TUIR. Queste sono le voci che toccano le assicurazioni.",
           "list": [
-            "Polizza sanitaria integrativa di gruppo: rimborso spese mediche, visite specialistiche, ricoveri e indennità da ricovero",
-            "Polizza vita e infortuni collettiva: tutela i dipendenti in caso di morte o invalidità permanente da infortunio o malattia",
-            "Long Term Care (LTC): garantisce una rendita in caso di perdita dell'autosufficienza",
-            "Polizza infortuni extra-professionali: estende la copertura INAIL alle ore fuori dal lavoro",
-            "Previdenza complementare aziendale: versamento di contributi al fondo pensione del dipendente"
+            "Salute: esente fino a 3.615,20 euro l'anno se versata a un fondo o a una cassa iscritti all'Anagrafe, in base al contratto collettivo o a un regolamento aziendale. Nel conto entrano anche i contributi al fondo di categoria",
+            "Non autosufficienza e gravi patologie: premi esenti se la copertura è offerta a tutti i dipendenti o a categorie di dipendenti",
+            "Vita e infortuni fuori dal lavoro: la norma non prevede un'esenzione dedicata. Il premio può rientrare nella soglia generale dei beni e servizi, da verificare caso per caso",
+            "Soglia generale per il 2027: 1.000 euro, 2.000 euro per chi ha figli a carico. Dentro ci sono anche buoni spesa e rimborsi delle bollette. Chi la supera paga le tasse su tutto l'importo"
           ]
         },
         {
-          "heading": "Il Quadro Fiscale: Cosa Cambia per l'Azienda",
-          "body": "Uno degli aspetti più interessanti del welfare assicurativo è il trattamento fiscale. I premi delle polizze collettive sono di regola un costo deducibile per l'azienda e, entro i limiti di legge, non concorrono al reddito del dipendente: per questo un benefit in welfare può valere di più, per chi lo riceve, di un aumento in busta paga di pari costo. Quanto valga davvero dipende da come è scritto il piano (contratto, accordo o regolamento, categorie di dipendenti) e dai limiti per persona: va impostato con il commercialista prima di scegliere le polizze.",
+          "heading": "Cosa paga l'azienda",
+          "body": "Sui contributi versati a casse e fondi l'azienda deve all'INPS un contributo di solidarietà del 10 per cento, al posto dei contributi ordinari (art. 9-bis del D.L. 103/1991). Un conto con numeri inventati: 500 euro a testa per 10 dipendenti fanno 5.000 euro, più 500 euro di contributo di solidarietà. Il dipendente riceve una copertura da 500 euro senza tasse, mentre 500 euro lordi in busta paga arrivano ridotti da contributi e imposte. Per l'azienda la spesa è di regola deducibile, ma quanto dipende da come nasce il piano: un obbligo scritto in un contratto o in un regolamento non vale come una scelta volontaria. Questa parte la decide il tuo commercialista."
+        },
+        {
+          "heading": "Quale polizza scegliere",
+          "body": "Conta chi lavora da te. Con persone giovani e famiglie servono visite, dentista e maternità. Con età più alte pesano ricoveri, interventi e non autosufficienza. Se il lavoro è fisico, gli infortuni vengono prima: l'INAIL copre quelli sul lavoro, non la caduta in casa della domenica. Se il fondo di categoria c'è già, la polizza aziendale deve aggiungere quello che manca e non ripeterlo.",
           "list": [
-            "Polizze sanitarie collettive: costo deducibile per l'azienda, secondo le regole del piano",
-            "Polizze vita e infortuni: limiti specifici per dipendente",
-            "Su alcuni contributi resta un prelievo a carico dell'azienda",
-            "Per il dipendente: benefit non tassato entro i limiti di legge",
-            "Il confronto con un aumento in busta paga di pari importo dipende da aliquote e contratto: lo calcoliamo sul caso concreto"
+            "Malattie già in corso: sono coperte o escluse?",
+            "Tempi di attesa prima di poter usare la polizza",
+            "Familiari: compresi, a pagamento o esclusi",
+            "Strutture convenzionate vicine a dove vivono i dipendenti",
+            "Cosa succede a chi si dimette o va in pensione"
+          ],
+          "link": {
+            "frase": "Cosa aggiunge una polizza all'INAIL:",
+            "testo": "l'assicurazione infortuni per i dipendenti",
+            "href": "/blog/assicurazione-infortuni-dipendenti-guida-2026"
+          }
+        },
+        {
+          "heading": "Come si parte, in cinque passi",
+          "body": "Per una piccola impresa il percorso è corto, ma l'ordine conta. Se si compra la polizza prima di scrivere il regolamento, il vantaggio fiscale può saltare.",
+          "list": [
+            "Leggi il CCNL e controlla se sei in regola con il fondo di categoria",
+            "Decidi a chi spetta: a tutti o a categorie definite con un criterio oggettivo, mai a una persona scelta",
+            "Scrivi il regolamento aziendale o l'accordo con il consulente del lavoro",
+            "Confronta le coperture e scegli cassa o compagnia",
+            "Spiega ai dipendenti cosa hanno e come si usa: una polizza che nessuno conosce è solo un costo"
           ]
         },
         {
-          "heading": "Come Strutturare un Piano di Welfare Assicurativo: i Passi da Fare",
-          "body": "Costruire un piano di welfare efficace non significa semplicemente acquistare una polizza collettiva 'standard': richiede un'analisi delle esigenze dei dipendenti, una valutazione del budget disponibile e una corretta integrazione con gli eventuali CCNL di riferimento. Alcuni contratti collettivi nazionali, come quelli del settore commercio, metalmeccanico o edile, prevedono già obblighi minimi in materia di assistenza sanitaria integrativa (ad esempio, l'iscrizione a fondi come EBITER, METASALUTE o FASCHIM). Un broker assicurativo indipendente può aiutarti a capire cosa è già dovuto per legge contrattuale e cosa puoi aggiungere per differenziarti davvero come datore di lavoro.",
-          "list": [
-            "1. Analisi del CCNL applicato e delle coperture già obbligatorie per legge o contratto",
-            "2. Mappatura dei bisogni reali dei dipendenti (età media, composizione familiare, rischi specifici)",
-            "3. Definizione del budget aziendale e degli obiettivi (fidelizzazione, recruiting, benessere)",
-            "4. Selezione delle polizze più adatte tramite comparazione di più compagnie assicurative",
-            "5. Formalizzazione nel regolamento aziendale o nel contratto integrativo",
-            "6. Monitoraggio annuale e revisione del piano in base alle esigenze evolutive"
-          ]
-        },
-        {
-          "heading": "Errori Comuni da Evitare e Perché Affidarsi a un Broker",
-          "body": "Molte aziende commettono l'errore di acquistare polizze collettive 'fai da te', senza verificare che le coperture siano effettivamente aderenti ai bisogni del personale o fiscalmente ottimizzate. Un altro errore frequente è non comunicare correttamente i benefit ai dipendenti: un piano di welfare che i lavoratori non conoscono o non capiscono non produce nessun effetto sulla loro soddisfazione. FIM Insurance Broker, con sede a Cisterna di Latina, supporta imprenditori e responsabili HR nella progettazione di piani welfare su misura: dalla valutazione iniziale alla scelta delle compagnie, fino alla gestione delle pratiche e al supporto in fase di sinistro. Contattaci per una consulenza e scopri quante risorse stai lasciando sul tavolo.",
-          "list": [
-            "Non verificare i minimi obbligatori previsti dal CCNL applicato",
-            "Scegliere polizze standardizzate senza adattarle alla propria forza lavoro",
-            "Ignorare la comunicazione interna: i dipendenti devono conoscere e percepire il valore del benefit",
-            "Non aggiornare il piano welfare al variare della normativa fiscale e previdenziale",
-            "Affidarsi a un unico preventivo senza comparare più compagnie assicurative"
-          ]
+          "heading": "Come lavoriamo noi",
+          "body": "FIM Insurance Broker ha sede a Cisterna di Latina ed è iscritta al RUI, sezione B, n. B000405449. Partiamo dal tuo contratto collettivo e dalle polizze che l'azienda ha già, segniamo scoperture e doppioni con il fondo di categoria, poi chiediamo le proposte alle compagnie con cui lavoriamo. La parte fiscale la verifichiamo con il tuo commercialista o consulente del lavoro: non la decidiamo noi. Il nostro compenso è compreso nel premio della polizza che scegli. Chiama lo 06 96883381 e tieni a portata di mano il CCNL che applichi.",
+          "link": {
+            "frase": "Salute, infortuni, vita e non autosufficienza, una per una:",
+            "testo": "le polizze per il welfare aziendale",
+            "href": "/soluzioni/settori/welfare-aziendale"
+          }
         }
       ]
     },
