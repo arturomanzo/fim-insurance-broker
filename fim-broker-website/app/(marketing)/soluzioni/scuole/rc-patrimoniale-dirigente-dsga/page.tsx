@@ -12,19 +12,21 @@ import { linkWhatsApp } from '@/lib/whatsappSito'
 
 // Pagina P12 del piano SEO (marketing/seo nel gestionale). Norme lette su
 // normattiva il 28/10/2026: L. 20/1994 art. 1 nel testo dopo la L. 1/2026
-// (commi 1, 1-octies, 2, 4-bis), D.L. 200/2025 art. 1 c. 19-quinquies (il 4-bis
-// vale dal 1° gennaio 2027), L. 244/2007 art. 3 c. 59, L. 312/1980 art. 61.
+// (commi 1, 1-octies, 2, 4-bis), D.L. 200/2025 art. 1 c. 19-quinquies, L. 244/2007
+// art. 3 c. 59, L. 312/1980 art. 61. Il 02/01/2027 letto il D.L. 244/2026 art. 1
+// c. 7: il 4-bis vale dal 1° gennaio 2028, non più dal 2027. Decreto da convertire
+// entro il 1° marzo 2027: ricontrollare la data dopo la conversione.
 // Niente premi, massimali o compagnie (regole del Dipartimento Scuole).
 
 const SLUG = 'soluzioni/scuole/rc-patrimoniale-dirigente-dsga'
 const BASE_URL = 'https://www.fimbroker.it'
 const OG_IMAGE =
-  '/api/og?title=RC+patrimoniale+di+Dirigente+e+DSGA&tag=Dipartimento+Scuole&sub=Dal+1%C2%B0+gennaio+2027+la+polizza+diventa+un+obbligo'
+  '/api/og?title=RC+patrimoniale+di+Dirigente+e+DSGA&tag=Dipartimento+Scuole&sub=L%27obbligo+slitta+al+2028%2C+il+rischio+no'
 
 export const metadata: Metadata = {
-  title: 'RC patrimoniale Dirigente scolastico e DSGA: obbligatoria dal 2027',
+  title: 'RC patrimoniale Dirigente scolastico e DSGA: obbligo dal 2028',
   description:
-    'Dal 1° gennaio 2027 chi gestisce risorse pubbliche deve avere una polizza per la colpa grave (art. 1, c. 4-bis, L. 20/1994). Cosa cambia per Dirigenti e D.S.G.A., perché la paga la persona e cosa guardare nel contratto.',
+    "L'obbligo di polizza per la colpa grave slitta al 1° gennaio 2028 (D.L. 244/2026). Il rischio per Dirigenti e D.S.G.A. resta. Perché la paga la persona e cosa guardare nel contratto.",
   alternates: { canonical: `/${SLUG}` },
   openGraph: {
     ...OG_BASE,
@@ -39,12 +41,13 @@ const pageSchema = {
   '@type': 'Article',
   '@id': `${BASE_URL}/${SLUG}`,
   url: `${BASE_URL}/${SLUG}`,
-  headline: 'RC patrimoniale di Dirigente Scolastico e D.S.G.A.: dal 2027 è un obbligo',
+  headline: "RC patrimoniale di Dirigente Scolastico e D.S.G.A.: l'obbligo slitta al 2028, il rischio no",
   inLanguage: 'it-IT',
   isPartOf: { '@id': `${BASE_URL}/#website` },
   publisher: { '@id': `${BASE_URL}/#organization` },
   author: { '@id': `${BASE_URL}/#organization` },
   datePublished: '2026-10-28',
+  dateModified: '2027-01-02',
   audience: { '@type': 'Audience', audienceType: 'Dirigenti scolastici e Direttori S.G.A.' },
 }
 
@@ -53,7 +56,7 @@ const norme = [
     rif: 'Art. 1, comma 4-bis, L. 20/1994',
     testo:
       'Chi assume un incarico che comporta la gestione di risorse pubbliche, e per questo è sottoposto alla giurisdizione della Corte dei conti, deve stipulare prima dell\'incarico una polizza per i danni patrimoniali causati all\'amministrazione per colpa grave. Nel giudizio la compagnia è litisconsorte necessario.',
-    nota: 'Introdotto dalla L. 7 gennaio 2026, n. 1. Si applica dal 1° gennaio 2027 (D.L. 200/2025, convertito dalla L. 26/2026).',
+    nota: 'Introdotto dalla L. 7 gennaio 2026, n. 1. Si applica dal 1° gennaio 2028 (D.L. 200/2025, convertito dalla L. 26/2026, come modificato dal D.L. 244/2026, art. 1, comma 7).',
   },
   {
     rif: 'Art. 3, comma 59, L. 244/2007',
@@ -143,14 +146,15 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
             <span className="text-white/80">RC patrimoniale Dirigente e D.S.G.A.</span>
           </div>
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm font-semibold mb-5">
-            Dal 1° gennaio 2027
+            Obbligo dal 1° gennaio 2028
           </div>
           <h1 className="text-3xl md:text-5xl font-black leading-tight mb-6">
-            RC patrimoniale di Dirigente e D.S.G.A.: dal 2027 la polizza diventa un obbligo
+            RC patrimoniale di Dirigente e D.S.G.A.: l&apos;obbligo slitta al 2028, il rischio no
           </h1>
           <p className="text-lg md:text-xl text-white/85 leading-relaxed">
             La riforma della Corte dei conti chiede a chi gestisce risorse pubbliche di assicurarsi per la colpa grave.
-            È una polizza tua, non della scuola. Ecco cosa dice la legge e cosa guardare prima di firmare.
+            L&apos;obbligo parte dal 1° gennaio 2028. È una polizza tua, non della scuola. Ecco cosa dice la legge e cosa
+            guardare prima di firmare.
           </p>
         </div>
       </section>
@@ -160,15 +164,16 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
         <div className="container-custom max-w-3xl space-y-5 text-gray-700 leading-relaxed text-lg">
           <h2 className="text-3xl font-black text-primary">In breve</h2>
           <p>
-            Fino a oggi la RC patrimoniale era la garanzia che il Dirigente e il D.S.G.A. sapevano di dover avere e
-            rimandavano. Dal 1° gennaio 2027 non si rimanda più: la L. 20/1994, come modificata dalla L. 1/2026, chiede a
-            chi assume un incarico con gestione di risorse pubbliche di stipulare prima una polizza per i danni causati
-            all&apos;amministrazione per colpa grave.
+            L&apos;obbligo di polizza per la colpa grave è stato rinviato di un anno. Doveva partire il 1° gennaio 2027: il
+            D.L. 244/2026 (art. 1, comma 7) lo sposta al 1° gennaio 2028. Da quella data chi assume un incarico con
+            gestione di risorse pubbliche dovrà stipulare prima una polizza per i danni causati all&apos;amministrazione per
+            colpa grave (art. 1, comma 4-bis, L. 20/1994).
           </p>
           <p>
-            La nostra raccomandazione è semplice: arriva a quella data con la polizza già in mano, e con una retroattività
-            che copra gli anni in cui hai già firmato. La legge non dice altro, né massimali né regole per chi è già in
-            servizio. Le scelte che contano stanno nel contratto.
+            La responsabilità però c&apos;è già. Di un danno causato per colpa grave rispondi di persona anche oggi, con o
+            senza obbligo di polizza. La nostra raccomandazione è semplice: usa quest&apos;anno per controllare la polizza che
+            hai, o per sceglierne una con una retroattività che copra gli anni in cui hai già firmato. La legge non fissa
+            massimali né regole per chi è già in servizio. Le scelte che contano stanno nel contratto.
           </p>
           <p className="text-base">
             Hai già una polizza e vuoi sapere se regge?{' '}

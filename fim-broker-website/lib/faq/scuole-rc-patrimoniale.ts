@@ -3,14 +3,15 @@ import type { FaqCategory } from '.'
 // Domande della pagina P12 (/soluzioni/scuole/rc-patrimoniale-dirigente-dsga).
 // Norme lette su normattiva il 28/10/2026: L. 20/1994 art. 1 (commi 1, 1-octies,
 // 2, 4-bis, testo vigente dopo la L. 1/2026), D.L. 200/2025 art. 1 c. 19-quinquies
-// (4-bis dal 1° gennaio 2027), L. 244/2007 art. 3 c. 59, L. 312/1980 art. 61.
+// L. 244/2007 art. 3 c. 59, L. 312/1980 art. 61. Il 02/01/2027: D.L. 244/2026
+// art. 1 c. 7 (4-bis dal 1° gennaio 2028).
 // Restano fuori da ALL_FAQS come le altre FAQ delle sottopagine scuole.
 // Niente premi, massimali o compagnie (regole del Dipartimento Scuole).
 export const scuoleRcPatrimonialeFaq: FaqCategory = {
   slug: 'scuole-rc-patrimoniale',
   title: 'RC patrimoniale di Dirigente e D.S.G.A.',
   cta: {
-    text: 'Vuoi arrivare al 2027 con la polizza giusta?',
+    text: 'Vuoi arrivare al 2028 con la polizza giusta?',
     description:
       'Mandaci la polizza che hai, se ce l\'hai. Ti diciamo in modo riservato se regge: retroattività, postuma, cosa esclude. È una questione tua, non della scuola.',
     // Il mailto non apre niente senza un programma di posta configurato
@@ -24,9 +25,9 @@ export const scuoleRcPatrimonialeFaq: FaqCategory = {
   },
   items: [
     {
-      question: 'Dal 2027 la RC patrimoniale è obbligatoria per Dirigenti e D.S.G.A.?',
+      question: 'Da quando la RC patrimoniale è obbligatoria per Dirigenti e D.S.G.A.?',
       answer:
-        "La riforma della Corte dei conti (L. 7 gennaio 2026, n. 1) ha aggiunto all'art. 1 della L. 20/1994 il comma 4-bis: chi assume un incarico che comporta la gestione di risorse pubbliche, e per questo risponde davanti alla Corte dei conti, deve stipulare prima dell'incarico una polizza per i danni patrimoniali causati all'amministrazione per colpa grave. Il D.L. 200/2025 ne ha spostato l'applicazione al 1° gennaio 2027. Dirigente e D.S.G.A. gestiscono risorse pubbliche: la nostra raccomandazione è arrivare a quella data con la polizza già in mano.",
+        "Dal 1° gennaio 2028. La L. 7 gennaio 2026, n. 1 ha aggiunto all'art. 1 della L. 20/1994 il comma 4-bis: chi assume un incarico che comporta la gestione di risorse pubbliche, e per questo risponde davanti alla Corte dei conti, deve stipulare prima dell'incarico una polizza per i danni patrimoniali causati all'amministrazione per colpa grave. Il D.L. 200/2025 ne aveva fissato l'applicazione al 1° gennaio 2027, il D.L. 244/2026 l'ha spostata al 1° gennaio 2028. Il decreto deve essere convertito in legge: se cambia qualcosa, aggiorniamo questa pagina. La responsabilità per colpa grave vale già oggi.",
     },
     {
       question: 'Può pagarla la scuola?',
