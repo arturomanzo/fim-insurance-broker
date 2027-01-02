@@ -273,7 +273,10 @@ export default function CatastrofaleLatinaPage() {
             </p>
             <p>
               Il terremoto qui non c&apos;è, perché IdroGEO non lo misura: la zona sismica di ogni comune la stabilisce la Regione Lazio.
-              Non vuol dire che si possa saltare. Per le imprese è dentro l&apos;obbligo, per la casa è una garanzia da chiedere.
+              Non vuol dire che si possa saltare. Per le imprese è dentro l&apos;obbligo, per la casa è una garanzia da chiedere.{' '}
+              <Link href="/blog/polizza-casa-alluvioni" className="text-primary underline">
+                Cosa copre la polizza casa in caso di alluvione
+              </Link>.
             </p>
           </div>
         </div>

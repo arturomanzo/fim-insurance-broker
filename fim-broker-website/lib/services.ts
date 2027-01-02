@@ -276,6 +276,13 @@ export const services: Service[] = [
       ],
       note: 'Per immobili in zone a rischio sismico o idrogeologico la garanzia catastrofale va aggiunta: per le imprese è obbligatoria (L. 213/2023, scadenze a scaglioni dal 2025), per le famiglie resta una scelta.',
     },
+    approfondimenti: [
+      {
+        titolo: 'Polizza casa e rischio alluvioni',
+        href: '/blog/polizza-casa-alluvioni',
+        descrizione: 'Cosa copre e cosa non copre la polizza casa quando entra l\'acqua da fuori, e come verificarlo sul tuo contratto.',
+      },
+    ],
   },
   {
     slug: 'assicurazione-salute',
@@ -424,6 +431,13 @@ export const services: Service[] = [
       ],
       note: 'Le polizze aziendali si modellano sulla struttura specifica dell\'impresa (settore, fatturato, asset, personale). FIM costruisce il pacchetto su misura analizzando l\'intero profilo di rischio.',
     },
+    approfondimenti: [
+      {
+        titolo: 'Guida alle assicurazioni per PMI',
+        href: '/risorse/guida-pmi',
+        descrizione: 'Le polizze obbligatorie, come si scelgono i massimali, cosa fa variare il premio e la checklist dei rischi.',
+      },
+    ],
   },
   {
     slug: 'assicurazione-viaggio',

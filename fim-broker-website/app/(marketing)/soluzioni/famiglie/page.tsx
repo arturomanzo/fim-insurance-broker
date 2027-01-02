@@ -219,6 +219,15 @@ export default function FamigliePage() {
           <p className="text-center text-xs text-gray-500 mt-6">
             {notaPremio('età, valori assicurati e profilo di rischio')}
           </p>
+          <p className="text-center text-gray-600 mt-6">
+            In casa c&apos;è chi va a caccia o a pesca?{' '}
+            <Link
+              href="/blog/assicurazione-responsabilita-civile-caccia-pesca-sportiva-2026"
+              className="text-primary font-semibold underline"
+            >
+              L&apos;assicurazione per caccia e pesca sportiva: cosa chiede la legge e cosa copre
+            </Link>
+          </p>
         </div>
       </section>
 

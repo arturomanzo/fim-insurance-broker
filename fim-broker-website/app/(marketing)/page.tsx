@@ -29,19 +29,19 @@ import {
 } from '@/lib/icone'
 
 export const metadata: Metadata = {
-  // Title scelto da Arturo il 31/10/2026 dopo i dati di Search Console: su
-  // "assicurazione cisterna di latina" la home era 4ª con quasi zero clic e il
-  // vecchio titolo ("Chiarezza in Azione | In tutta Italia") non diceva né
-  // broker né territorio. 72 caratteri: oltre i ~60 Google tronca solo la coda
-  // del brand, le parole che contano restano visibili. Il motto resta nello
-  // slogan del JSON-LD e sulla pagina.
+  // Title rivisto il 02/01/2027 sui dati di Search Console: su "assicurazione
+  // cisterna di latina" posizione media 3,5 e 2 clic su 153 impressioni
+  // (04/04-31/12/2026). Parte dalla parola cercata e sta nei ~60 caratteri di
+  // Google; "broker" resta nel nome e nella landing di Cisterna. Il titolo
+  // precedente, del 31/10/2026, era "Broker Assicurativo a Cisterna di Latina e
+  // Latina". Il motto resta nello slogan del JSON-LD e sulla pagina.
   title: {
-    absolute: 'Broker Assicurativo a Cisterna di Latina e Latina | FIM Insurance Broker',
+    absolute: 'Assicurazioni a Cisterna di Latina | FIM Insurance Broker',
   },
   // Description: entro la soglia ~160 di Google.
-  // USP "indipendente" + territorio + numero compagnie + CTA "analisi gratuita".
+  // Territorio, metodo (prima si leggono le polizze in corso), rami e telefono.
   description:
-    'Broker assicurativo indipendente a Cisterna di Latina, al lavoro in tutta Italia: confrontiamo più compagnie per trovare la polizza giusta. Analisi gratuita.',
+    'Broker indipendente a Cisterna di Latina. Leggiamo le polizze che hai già e confrontiamo più compagnie: auto, casa, salute, impresa. Tel. 06 96883381.',
   alternates: { canonical: '/' },
   openGraph: {
     ...OG_BASE,
@@ -175,6 +175,12 @@ export default function HomePage() {
                     {item}
                   </li>
                 ))}
+                <li className="flex items-center gap-2 text-sm text-gray-700">
+                  <span className="w-5 h-5 bg-accent/10 text-accent-cta rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"><Icona forma={SPUNTA} size={12} /></span>
+                  <Link href="/soluzioni/aziende-agricole" className="text-primary underline">
+                    Aziende agricole: serre, mezzi e RC
+                  </Link>
+                </li>
               </ul>
               <Link href="/preventivo?tipo=azienda" className="inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
                 Preventivo per aziende

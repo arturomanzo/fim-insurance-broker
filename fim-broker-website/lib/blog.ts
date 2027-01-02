@@ -4,6 +4,8 @@ export interface BlogSection {
   heading?: string
   body: string
   list?: string[]
+  /** Rimando a un'altra pagina del sito, in coda alla sezione: «frase testo.», con `testo` cliccabile. */
+  link?: { frase: string; testo: string; href: string }
 }
 
 export interface BlogPost {

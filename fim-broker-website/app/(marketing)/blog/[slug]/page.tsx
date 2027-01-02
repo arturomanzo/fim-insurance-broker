@@ -16,6 +16,7 @@ import { RICONTATTO } from '@/lib/tempi'
 import { Icona } from '@/components/icons/TettoIcons'
 import { ALLERTA, CROCE, TELEFONO } from '@/lib/icone'
 import { MAX_SOTTOTITOLO_OG, tagliaTesto } from '@/lib/ogTesto'
+import { articoliVicini } from '@/lib/articoliVicini'
 
 const BASE_URL = 'https://www.fimbroker.it'
 
@@ -82,7 +83,7 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
   const post = getPostBySlug(slug)
   if (!post) notFound()
-  const allPosts = getAllPosts()
+  const vicini = articoliVicini(getAllPosts(), slug, 4)
 
   const { title, category, date, readTime } = post
   const author = getAuthor(post.author)
@@ -213,6 +214,14 @@ export default async function BlogPostPage({ params }: Props) {
                             })}
                           </ul>
                         )}
+                        {section.link && (
+                          <p className="mt-3 text-gray-700 leading-relaxed">
+                            {section.link.frase}{' '}
+                            <Link href={section.link.href} className="text-primary font-semibold underline">
+                              {section.link.testo}
+                            </Link>.
+                          </p>
+                        )}
                       </div>
                     ))
                   ) : (
@@ -276,16 +285,13 @@ export default async function BlogPostPage({ params }: Props) {
               <Card>
                 <h3 className="font-bold text-primary mb-4">Altri articoli</h3>
                 <div className="space-y-3">
-                  {allPosts
-                    .filter((p) => p.slug !== slug)
-                    .slice(0, 4)
-                    .map((p) => (
-                      <Link key={p.slug} href={`/blog/${p.slug}`} className="block group">
-                        <span className="text-sm text-gray-700 group-hover:text-primary transition-colors leading-snug line-clamp-2">
-                          → {p.title}
-                        </span>
-                      </Link>
-                    ))}
+                  {vicini.map((p) => (
+                    <Link key={p.slug} href={`/blog/${p.slug}`} className="block group">
+                      <span className="text-sm text-gray-700 group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                        → {p.title}
+                      </span>
+                    </Link>
+                  ))}
                   <Link href="/blog" className="block text-sm text-primary underline mt-2">
                     Tutti gli articoli →
                   </Link>

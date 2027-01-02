@@ -192,6 +192,12 @@ export default function CatastrofiNaturaliPage() {
               Il rischio di alluvioni e frane comune per comune, sui dati ISPRA
             </Link>
           </p>
+          <p className="text-center text-gray-600 mt-3">
+            Hai un&apos;impresa?{' '}
+            <Link href="/blog/polizza-catastrofale-obbligatoria-imprese-2025" className="text-primary font-semibold underline">
+              La polizza catastrofale obbligatoria: chi deve averla, per quali beni e chi è escluso
+            </Link>
+          </p>
         </div>
       </section>
 
