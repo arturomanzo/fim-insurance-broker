@@ -3,7 +3,7 @@ import { BENI_DA_ASSICURARE, CHI_E_OBBLIGATO, EVENTI_CATASTROFALI, NORMA_CATASTR
 
 // Domande della pagina P13 (/soluzioni/scuole/paritarie-asili-nido). Norme lette
 // su normattiva il 28/10/2026: D.L. 48/2023 art. 18 (commi 2 e 4-bis), L. 62/2000
-// art. 1, D.Lgs. 65/2017 art. 2. Restano fuori da ALL_FAQS come le altre FAQ
+// art. 1, D.Lgs. 65/2017 art. 2. Restano fuori da /faq come le altre FAQ
 // delle sottopagine scuole. Niente premi, massimali o compagnie.
 export const scuoleParitarieNidiFaq: FaqCategory = {
   slug: 'scuole-paritarie-nidi',

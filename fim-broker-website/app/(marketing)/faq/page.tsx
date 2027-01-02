@@ -1,25 +1,24 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import FaqSection from '@/components/ui/FaqSection'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
-import { ALL_FAQS, buildFaqSchema } from '@/lib/faq'
+import { buildFaqSchema } from '@/lib/faq'
+import { FAQ_BREVI } from '@/lib/faq/brevi'
 import { OG_BASE } from '@/lib/seo'
 import { Icona } from '@/components/icons/TettoIcons'
 import { TELEFONO } from '@/lib/icone'
 
 export const metadata: Metadata = {
   // Title corto + template-suffix "| FIM Insurance Broker" applicato dal root layout
-  title: 'FAQ Assicurazioni — Tutte le risposte chiare',
-  // Description: 156 caratteri — entro la soglia di Google.
+  title: 'FAQ assicurazioni: risposte brevi',
   description:
-    'Domande frequenti sulle polizze: casa, auto, vita, RC professionale, PMI, condomini, sinistri. Risposte chiare e concrete dal broker indipendente FIM.',
+    'Domande frequenti su polizza casa, vita, RC professionale, imprese, condomini, scuole e sinistri. Risposte brevi, con il link alla pagina completa.',
   alternates: { canonical: '/faq' },
   openGraph: {
     ...OG_BASE,
     url: '/faq',
     title: 'Domande frequenti — FIM Insurance Broker',
     description:
-      'Tutte le risposte sulle polizze assicurative italiane: famiglie, PMI, professionisti, condomini, sinistri.',
+      'Risposte brevi su famiglie, professionisti, imprese, condomini, scuole e sinistri, con il link alla pagina completa.',
     images: [
       {
         url: '/api/og?title=Domande+frequenti&tag=FAQ&sub=Risposte+chiare+sulle+polizze+assicurative+italiane.',
@@ -35,7 +34,7 @@ export const metadata: Metadata = {
   },
 }
 
-const allItems = ALL_FAQS.flatMap((c) => c.items)
+const allItems = FAQ_BREVI.flatMap((c) => c.items)
 
 export default function FaqIndexPage() {
   return (
@@ -55,8 +54,8 @@ export default function FaqIndexPage() {
             Domande frequenti sulle assicurazioni
           </h1>
           <p className="text-white/80 text-lg md:text-xl leading-relaxed mb-8">
-            Tutte le risposte alle domande più comuni sulle polizze: famiglie, professionisti, PMI,
-            condomini, sinistri e settori specifici. Se non trovi quello che cerchi,{' '}
+            Risposte brevi. Per i dettagli, ogni argomento ha il link alla sua pagina. Se non
+            trovi quello che cerchi,{' '}
             <Link href="/contatti" className="underline hover:no-underline">
               scrivici
             </Link>
@@ -69,7 +68,7 @@ export default function FaqIndexPage() {
         <div className="container-custom max-w-4xl">
           <h2 className="text-2xl font-bold text-primary mb-6">Indice categorie</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {ALL_FAQS.map((cat) => (
+            {FAQ_BREVI.map((cat) => (
               <li key={cat.slug}>
                 <a
                   href={`#${cat.slug}`}
@@ -84,16 +83,29 @@ export default function FaqIndexPage() {
         </div>
       </section>
 
-      {ALL_FAQS.map((cat, idx) => (
-        <FaqSection
+      {FAQ_BREVI.map((cat, idx) => (
+        <section
           key={cat.slug}
           id={cat.slug}
-          title={cat.title}
-          items={cat.items}
-          cta={cat.cta}
-          background={idx % 2 === 0 ? 'gray' : 'white'}
-          withSchema={false}
-        />
+          className={`scroll-mt-24 py-12 md:py-16 ${idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}
+        >
+          <div className="container-custom max-w-3xl">
+            <h2 className="text-2xl md:text-3xl font-black text-primary mb-8">{cat.title}</h2>
+            <div className="space-y-6">
+              {cat.items.map((item) => (
+                <div key={item.question}>
+                  <h3 className="font-bold text-primary mb-1">{item.question}</h3>
+                  <p className="text-gray-600 leading-relaxed">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8">
+              <Link href={cat.href} className="font-semibold text-accent hover:underline">
+                Leggi la pagina completa: {cat.pagina}
+              </Link>
+            </p>
+          </div>
+        </section>
       ))}
 
       <section className="gradient-primary py-16">

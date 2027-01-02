@@ -5,7 +5,7 @@ import type { FaqCategory } from '.'
 // 2, 4-bis, testo vigente dopo la L. 1/2026), D.L. 200/2025 art. 1 c. 19-quinquies
 // L. 244/2007 art. 3 c. 59, L. 312/1980 art. 61. Il 02/01/2027: D.L. 244/2026
 // art. 1 c. 7 (4-bis dal 1° gennaio 2028).
-// Restano fuori da ALL_FAQS come le altre FAQ delle sottopagine scuole.
+// Restano fuori da /faq come le altre FAQ delle sottopagine scuole.
 // Niente premi, massimali o compagnie (regole del Dipartimento Scuole).
 export const scuoleRcPatrimonialeFaq: FaqCategory = {
   slug: 'scuole-rc-patrimoniale',

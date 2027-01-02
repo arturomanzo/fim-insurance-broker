@@ -1,4 +1,5 @@
 import type { FaqCategory } from '.'
+import { OBBLIGO_CATASTROFALE } from '@/lib/catastrofale'
 
 export const manifatturieroFaq: FaqCategory = {
   slug: 'manifatturiero',
@@ -22,8 +23,7 @@ export const manifatturieroFaq: FaqCategory = {
     },
     {
       question: "L'obbligo catastrofi naturali del 2025 si applica anche alle PMI?",
-      answer:
-        "Sì. La L. 213/2023 (Legge di Bilancio 2024), art. 1 comma 101, ha introdotto per tutte le imprese iscritte al Registro Imprese — dalle ditte individuali alle grandi società — l'obbligo di stipulare entro il 31/03/2025 (poi prorogato) una copertura assicurativa contro i danni causati da terremoti, alluvioni, frane, inondazioni ed esondazioni su immobili, terreni, impianti e attrezzature. La mancata adesione comporta sanzioni e l'esclusione da contributi e agevolazioni statali. Per le micro e piccole imprese sono previste tempistiche e modalità adattate.",
+      answer: OBBLIGO_CATASTROFALE,
     },
     {
       question: 'Come si valutano i massimali su una polizza All Risk industriale?',

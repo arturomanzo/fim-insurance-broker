@@ -6,8 +6,8 @@ import { OBBLIGO_CATASTROFALE } from '@/lib/catastrofale'
  *
  * Fino al 31/10/2026 stavano solo nel JSON-LD, invisibili sulla pagina: Google
  * vuole che il markup FAQ corrisponda a testo che il visitatore vede. Ora le
- * mostra FaqSection, che genera anche lo schema. Non è registrata in ALL_FAQS
- * per non cambiare la pagina /faq.
+ * mostra FaqSection, che genera anche lo schema. Non è tra le
+ * risposte brevi della pagina /faq.
  */
 export const calcolatoreRischiFaq: FaqCategory = {
   slug: 'calcolatore-rischi',

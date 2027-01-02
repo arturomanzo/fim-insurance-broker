@@ -2,7 +2,7 @@ import type { FaqCategory } from '.'
 
 // Le domande della guida all'affidamento del brokeraggio
 // (/soluzioni/scuole/affidamento-diretto-brokeraggio). Restano fuori da
-// ALL_FAQS: le domande generali sulle scuole stanno già in scuoleFaq.
+// /faq: le domande generali sulle scuole stanno già in scuoleFaq.
 export const scuoleAffidamentoFaq: FaqCategory = {
   slug: 'scuole-affidamento-brokeraggio',
   title: 'Affidamento del servizio di brokeraggio',

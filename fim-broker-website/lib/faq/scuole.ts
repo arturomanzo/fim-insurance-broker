@@ -14,7 +14,7 @@ export const scuoleFaq: FaqCategory = {
     {
       question: "La copertura INAIL non basta per gli alunni?",
       answer:
-        "No. L'assicurazione INAIL gestita per conto dello Stato interviene per il personale e per gli alunni solo in attività specifiche (laboratori, educazione fisica, esperienze tecnico-scientifiche) e entro prestazioni delimitate: non rimborsa le spese mediche e non copre la responsabilità civile verso terzi, cioè la culpa in vigilando dell'art. 2048 c.c. Restano scoperti gran parte degli infortuni della vita scolastica: ricreazione, mensa, cortile, uscite. È il motivo per cui quasi tutte le scuole sottoscrivono una polizza integrativa.",
+        "No. L'INAIL copre gli alunni e il personale durante le attività didattiche, nei luoghi dove si svolgono e nelle loro pertinenze, e nelle attività del Piano triennale dell'offerta formativa (D.L. 48/2023, art. 18; tutela strutturale dall'anno scolastico 2025/2026 con il D.L. 90/2025). Restano però dei buchi: non indennizza le invalidità permanenti sotto il 6%, di regola non rimborsa le cure private, per gli alunni non copre il tragitto casa-scuola salvo i percorsi di formazione scuola-lavoro, e non copre la responsabilità civile verso terzi, cioè la culpa in vigilando dell'art. 2048 c.c. È il motivo per cui quasi tutte le scuole sottoscrivono una polizza integrativa.",
     },
     {
       question: 'Chi paga la polizza integrativa della scuola?',
