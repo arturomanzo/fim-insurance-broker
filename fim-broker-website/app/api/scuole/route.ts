@@ -182,9 +182,12 @@ function buildConfirmHtml(d: ScuoleData): string {
       </p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 16px;">
         Per leggere la copertura ci servono i documenti della polizza: può rispondere a questa mail allegando la scheda
-        di polizza e le condizioni di assicurazione, e l'eventuale adesione tramite sindacato o associazione. Guardiamo
-        soprattutto retroattività, garanzia postuma ed esclusioni. La lettura è riservata, resta fra Lei e noi
-        e non costituisce proposta contrattuale.
+        di polizza e le condizioni di assicurazione. Guardiamo soprattutto retroattività, garanzia postuma ed esclusioni.
+        La lettura è riservata, resta fra Lei e noi e non costituisce proposta contrattuale.
+      </p>
+      <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 16px;">
+        Se sulla polizza compare il nome di un sindacato, La preghiamo di coprirlo prima dell'invio: l'iscrizione è un
+        dato Suo e per la lettura non ci serve.
       </p>` : `
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 16px;">
         la richiesta di check-up assicurativo per il Suo istituto è stata ricevuta dal Dipartimento Scuole
