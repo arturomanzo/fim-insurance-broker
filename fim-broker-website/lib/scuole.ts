@@ -99,7 +99,7 @@ export const VIDEO_RC_PATRIMONIALE_ATTO_1: VideoScuola = {
   id: 'video-colpa-grave-2027',
   parte: 'Parte 1 di 2',
   titolo:
-    'COLPA GRAVE, DAL 1° GENNAIO 2027: DS E DSGA SONO DAVVERO PROTETTI O LE LORO POLIZZE NASCONDONO NUOVE INSIDIE?',
+    'COLPA GRAVE: DS E DSGA SONO DAVVERO PROTETTI O LE LORO POLIZZE NASCONDONO INSIDIE?',
   sottotitolo:
     'Polizze patrimoniali a confronto: quali offrono una tutela realmente efficace e quali clausole rischiano di trasformare una garanzia assicurativa in una falsa sicurezza?',
   src: '/videos/scuole-colpa-grave-2027-atto-1.mp4',
