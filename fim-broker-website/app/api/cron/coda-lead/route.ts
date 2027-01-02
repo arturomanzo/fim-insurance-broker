@@ -9,6 +9,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { svuotaCodaLead } from '@/lib/codaLead'
+import { cronAutorizzato } from '@/lib/secrets'
 
 const CRON_SECRET = process.env.CRON_SECRET
 
@@ -19,7 +20,7 @@ export async function GET(req: NextRequest) {
     console.error('[cron coda-lead] CRON_SECRET non configurato — endpoint disabilitato')
     return NextResponse.json({ error: 'Cron non configurato' }, { status: 503 })
   }
-  if ((req.headers.get('authorization') ?? '') !== `Bearer ${CRON_SECRET}`) {
+  if (!cronAutorizzato(req.headers.get('authorization'), CRON_SECRET)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

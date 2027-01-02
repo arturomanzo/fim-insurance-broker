@@ -69,7 +69,7 @@ const TRUST_POINTS = [
   { label: 'Gratuito', desc: 'Nessun costo, nessun impegno di acquisto' },
   { label: 'Indipendente', desc: 'Non rappresentiamo compagnie, solo i tuoi interessi' },
   { label: '1 giorno', desc: `Ricontatto ${RICONTATTO}` },
-  { label: '20 compagnie', desc: 'Confronto tra le compagnie con cui lavoriamo' },
+  { label: 'Più compagnie', desc: 'Confronto tra quelle con cui lavoriamo' },
 ]
 
 export default function SecondaOpinionePage() {
@@ -116,7 +116,7 @@ export default function SecondaOpinionePage() {
                   {item.step}
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-800 mb-1">{item.title}</h3>
+                  <h2 className="font-bold text-gray-800 mb-1">{item.title}</h2>
                   <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
                 </div>
               </div>
@@ -176,14 +176,14 @@ export default function SecondaOpinionePage() {
                   <th className="text-left p-3 font-semibold text-gray-600 border border-gray-200"></th>
                   <th className="text-center p-3 font-semibold text-primary border border-gray-200">Second Opinion</th>
                   <th className="text-center p-3 font-semibold text-gray-600 border border-gray-200">
-                    <a href="/analizza-polizza" className="hover:underline">Analisi AI istantanea</a>
+                    <a href="/analizza-polizza" className="hover:underline">Analisi AI in circa un minuto</a>
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {[
                   ['Chi analizza', 'Consulente umano FIM', 'Intelligenza artificiale'],
-                  ['Tempi', `Ricontatto ${RICONTATTO}`, '30 secondi'],
+                  ['Tempi', `Ricontatto ${RICONTATTO}`, 'Circa un minuto'],
                   ['N° polizze', 'Tutte le tue polizze insieme', '1 polizza alla volta'],
                   ['Output', 'Gap Analysis + chiamata', 'Report sullo schermo'],
                   ['Target ideale', 'PMI, professionisti, portafoglio complesso', 'Tutti (anche privati)'],
@@ -209,7 +209,7 @@ export default function SecondaOpinionePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a href="/prenota-consulenza" className="btn-primary">
-              Prenota consulenza gratuita
+              Prenota una consulenza
             </a>
             <a href="tel:+390696883381" className="btn-outline-white">
               Chiama ora: 06 96883381

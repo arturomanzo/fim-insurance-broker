@@ -6,18 +6,27 @@ import FaqSection from '@/components/ui/FaqSection'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import ScuoleForm from '@/components/forms/ScuoleForm'
 import { scuoleFaq } from '@/lib/faq/scuole'
-import { SCUOLE_DOCS, SCUOLE_EMAIL, SCUOLE_PEC } from '@/lib/scuole'
+import {
+  SCUOLE_DOCS,
+  SCUOLE_EMAIL,
+  SCUOLE_PEC,
+  VIDEO_POLIZZE_SCOLASTICHE,
+  VIDEO_RC_PATRIMONIALE_ATTO_1 as videoRc,
+} from '@/lib/scuole'
+import VideoScuola from '@/components/scuole/VideoScuola'
 import { OG_BASE } from '@/lib/seo'
+import { Icona } from '@/components/icons/TettoIcons'
+import { SPUNTA } from '@/lib/icone'
 
 const SLUG = 'soluzioni/scuole'
 const BASE_URL = 'https://www.fimbroker.it'
 const OG_IMAGE =
-  '/api/og?title=Dipartimento+Scuole&tag=Istituti+scolastici&sub=Check-up+gratuito+delle+polizze%2C+capitolato+e+confronto+delle+offerte.+Il+broker+della+scuola.'
+  '/api/og?title=Dipartimento+Scuole&tag=Istituti+scolastici&sub=Check-up+delle+polizze%2C+capitolato+e+confronto+delle+offerte.+Il+broker+della+scuola.'
 
 export const metadata: Metadata = {
   title: 'Assicurazione Scuola e Broker per Istituti Scolastici — Dipartimento Scuole',
   description:
-    'Check-up gratuito delle polizze in essere, capitolato tecnico, confronto delle offerte e assistenza sui sinistri per istituti statali e paritari. FIM è il broker della scuola: nessun onere per l\'istituto.',
+    'Check-up delle polizze in essere, capitolato tecnico, confronto delle offerte e assistenza sui sinistri per istituti statali e paritari. FIM è il broker della scuola: nessun onere aggiuntivo per l\'istituto.',
   alternates: { canonical: `/${SLUG}` },
   openGraph: {
     ...OG_BASE,
@@ -49,7 +58,7 @@ const pageSchema = {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'EUR',
-      description: 'Il broker è remunerato dalla provvigione compresa nel premio, dichiarata al contraente. Nessun onere per l\'istituto.',
+      description: 'Il broker è remunerato dalla provvigione compresa nel premio, dichiarata al contraente. Nessun onere aggiuntivo per l\'istituto.',
     },
   },
 }
@@ -122,15 +131,15 @@ const sinistro = [
 const passaggi = [
   {
     n: '01',
-    titolo: 'Check-up delle polizze in essere',
-    chi: 'FIM, gratis e senza impegno',
+    titolo: 'Analisi delle polizze in essere',
+    chi: 'FIM',
     testo: 'Leggiamo per intero i contratti attivi, condizioni generali comprese: garanzie, esclusioni, franchigie, scoperti, limiti di indennizzo. Consegniamo un documento scritto, non un parere a voce.',
   },
   {
     n: '02',
     titolo: 'Incarico di brokeraggio',
     chi: 'L\'istituto, con atto proprio',
-    testo: 'Se l\'istituto decide di andare avanti, conferisce l\'incarico con un atto suo. Da quel momento FIM agisce per conto della scuola. Nessun costo: il broker è remunerato dalla provvigione compresa nel premio.',
+    testo: 'Se l\'istituto decide di andare avanti, conferisce l\'incarico con un atto suo. Da quel momento FIM agisce per conto della scuola. Il broker è remunerato dalla provvigione compresa nel premio.',
   },
   {
     n: '03',
@@ -205,7 +214,7 @@ export default function ScuolePage() {
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
               Il broker della scuola,{' '}
-              <span className="text-accent">senza oneri per l&apos;istituto</span>
+              <span className="text-accent">senza oneri aggiuntivi</span>
             </h1>
             <p className="text-xl text-white/80 leading-relaxed mb-8">
               Ogni istituto ha già delle polizze. Quasi nessuno le ha mai lette tutte insieme.
@@ -214,14 +223,14 @@ export default function ScuolePage() {
             </p>
             <div className="bg-white/10 border border-white/20 rounded-xl p-5 mb-8 max-w-2xl">
               <p className="text-white/90 text-sm leading-relaxed">
-                <strong className="text-accent">Quanto costa alla scuola: nulla.</strong> Il broker è remunerato dalla
+                <strong className="text-accent">Come è pagato il broker.</strong> Il broker è remunerato dalla
                 provvigione riconosciuta dalla compagnia, già compresa nel premio e dichiarata al contraente.
                 Se dall&apos;analisi esce che le coperture vanno bene così, ve lo diciamo e finisce lì.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
               <Link href="#check-up" className="btn-primary text-lg px-8 py-4">
-                Richiedi il check-up gratuito
+                Richiedi il check-up
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
@@ -265,12 +274,39 @@ export default function ScuolePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {figure.map((f) => (
               <Card key={f.ruolo} padding="lg" className="h-full">
-                <p className="text-xs font-bold text-accent uppercase tracking-widest mb-2">{f.ruolo}</p>
+                <p className="text-xs font-bold text-accent-cta uppercase tracking-widest mb-2">{f.ruolo}</p>
                 <h3 className="text-xl font-black text-primary mb-3">{f.titolo}</h3>
                 <p className="text-gray-600 leading-relaxed">{f.testo}</p>
               </Card>
             ))}
           </div>
+          <Link
+            href={`${videoRc.pagina}#${videoRc.id}`}
+            className="group mt-10 grid grid-cols-1 md:grid-cols-5 gap-6 items-center rounded-2xl border border-gray-100 bg-gray-50 p-4 md:p-6 hover:border-primary/30 transition-colors"
+          >
+            <div className="md:col-span-2 relative rounded-xl overflow-hidden aspect-video bg-black">
+              <Image
+                src={videoRc.poster}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+              />
+              <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                <span className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+                  <svg viewBox="0 0 24 24" className="w-6 h-6 text-primary ml-1" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </span>
+            </div>
+            <div className="md:col-span-3">
+              <p className="text-xs font-bold text-accent-cta uppercase tracking-widest mb-2">Video in due parti · Dirigenti e D.S.G.A.</p>
+              <h3 className="text-lg md:text-xl font-black text-primary leading-snug mb-2">{videoRc.titolo}</h3>
+              <p className="text-gray-600 leading-relaxed text-sm md:text-base">{videoRc.sottotitolo}</p>
+              <span className="inline-block mt-3 text-primary font-semibold underline underline-offset-2">Guarda i due video</span>
+            </div>
+          </Link>
         </div>
       </section>
 
@@ -299,13 +335,29 @@ export default function ScuolePage() {
             ))}
           </div>
           <div className="mt-8 bg-primary/5 border border-primary/10 rounded-2xl p-6 md:p-8 max-w-4xl mx-auto">
-            <p className="text-xs font-bold text-accent uppercase tracking-widest mb-2">Un chiarimento che fa risparmiare discussioni</p>
+            <p className="text-xs font-bold text-accent-cta uppercase tracking-widest mb-2">Un chiarimento che fa risparmiare discussioni</p>
             <p className="text-gray-700 leading-relaxed">
               L&apos;edificio scolastico appartiene all&apos;ente locale: il Comune per infanzia, primaria e secondaria di
               primo grado, la Provincia o la Città metropolitana per la secondaria di secondo grado. L&apos;istituto non
               deve assicurare il fabbricato, ma è responsabile del contenuto e delle dotazioni affidate. Confondere i
               due piani porta a pagare per un rischio che non è proprio e a lasciare scoperto quello che lo è.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Video sulle polizze scolastiche */}
+      <section id="video-polizze-scolastiche" className="section-padding bg-white scroll-mt-24">
+        <div className="container-custom max-w-4xl">
+          <div className="text-center mb-12">
+            <span className="inline-block bg-primary/10 text-primary text-sm font-semibold px-4 py-1.5 rounded-full">
+              Video · Polizze scolastiche
+            </span>
+          </div>
+          <div className="space-y-16">
+            {VIDEO_POLIZZE_SCOLASTICHE.map((v) => (
+              <VideoScuola key={v.id} video={v} />
+            ))}
           </div>
         </div>
       </section>
@@ -340,11 +392,8 @@ export default function ScuolePage() {
             ))}
           </ol>
           <p className="text-center text-sm text-white/60 mt-12 max-w-2xl mx-auto">
-            Ognuno di questi passaggi sta già scritto nelle condizioni di polizza che l&apos;istituto ha firmato.{' '}
-            <Link href="#check-up" className="text-white underline underline-offset-2 hover:text-accent transition-colors">
-              Il check-up gratuito
-            </Link>{' '}
-            serve a sapere come andrebbe a finire prima che succeda.
+            Ognuno di questi passaggi sta già scritto nelle condizioni di polizza che l&apos;istituto ha firmato.
+            Leggerle per tempo serve a sapere come andrebbe a finire.
           </p>
         </div>
       </section>
@@ -372,7 +421,7 @@ export default function ScuolePage() {
                     </span>
                     <div>
                       <h3 className="font-bold text-primary">{p.titolo}</h3>
-                      <p className="text-xs font-semibold text-accent mb-1">{p.chi}</p>
+                      <p className="text-xs font-semibold text-accent-cta mb-1">{p.chi}</p>
                       <p className="text-gray-600 text-sm leading-relaxed">{p.testo}</p>
                     </div>
                   </li>
@@ -423,14 +472,14 @@ export default function ScuolePage() {
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             <div>
-              <span className="inline-block bg-accent/10 text-accent text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
+              <span className="inline-block bg-accent/10 text-accent-cta text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
                 Che cosa consegniamo
               </span>
               <h2 className="text-3xl font-black text-primary mb-6">Documenti scritti, non pareri a voce</h2>
               <ul className="space-y-3 mb-8">
                 {consegne.map((c) => (
                   <li key={c} className="flex items-start gap-3 text-gray-700">
-                    <span className="w-6 h-6 bg-accent/10 text-accent rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+                    <span className="w-6 h-6 bg-accent/10 text-accent-cta rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5"><Icona forma={SPUNTA} size={12} /></span>
                     <span className="leading-relaxed">{c}</span>
                   </li>
                 ))}
@@ -484,7 +533,7 @@ export default function ScuolePage() {
               <div className="space-y-4">
                 {calendario.map((c) => (
                   <Card key={c.quando} className="flex items-start gap-4">
-                    <span className="text-sm font-black text-accent w-36 flex-shrink-0 leading-snug">{c.quando}</span>
+                    <span className="text-sm font-black text-accent-cta w-36 flex-shrink-0 leading-snug">{c.quando}</span>
                     <p className="text-gray-600 text-sm leading-relaxed">{c.cosa}</p>
                   </Card>
                 ))}
@@ -505,8 +554,8 @@ export default function ScuolePage() {
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
             <div className="lg:col-span-2">
-              <span className="inline-block bg-accent/10 text-accent text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
-                Check-up gratuito
+              <span className="inline-block bg-accent/10 text-accent-cta text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
+                Check-up delle polizze
               </span>
               <h2 className="text-3xl font-black text-primary mb-4">Mandateci le polizze, ve le leggiamo</h2>
               <p className="text-gray-600 leading-relaxed mb-6">
@@ -519,7 +568,7 @@ export default function ScuolePage() {
                 <ul className="space-y-2">
                   {documentiCheckup.map((d) => (
                     <li key={d} className="flex items-start gap-3 text-sm text-gray-700">
-                      <span className="w-5 h-5 bg-accent/10 text-accent rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+                      <span className="w-5 h-5 bg-accent/10 text-accent-cta rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5"><Icona forma={SPUNTA} size={12} /></span>
                       {d}
                     </li>
                   ))}

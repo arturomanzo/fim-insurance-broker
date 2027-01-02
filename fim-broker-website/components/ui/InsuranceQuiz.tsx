@@ -3,8 +3,27 @@
 import { useState } from 'react'
 import { SCADENZE_CATASTROFALE } from '@/lib/catastrofale'
 import Link from 'next/link'
+import { Icona } from '@/components/icons/TettoIcons'
+import {
+  AUTO,
+  BILANCIA,
+  BORSA,
+  CASA,
+  CEROTTO,
+  CUORE,
+  FABBRICA,
+  FAMIGLIA,
+  LIVELLO_0,
+  LIVELLO_1,
+  LIVELLO_2,
+  LIVELLO_3,
+  LUCCHETTO,
+  MONETE,
+  PALAZZO,
+  type Forma,
+} from '@/lib/icone'
 
-type Option = { value: string; label: string; icon: string }
+type Option = { value: string; label: string; icon: Forma }
 type Step = {
   id: string
   question: string
@@ -18,10 +37,10 @@ const steps: Step[] = [
     question: 'Chi sei?',
     subtitle: 'Seleziona il tuo profilo per ricevere consigli personalizzati.',
     options: [
-      { value: 'privato', label: 'Privato / Famiglia', icon: '👨‍👩‍👧' },
-      { value: 'professionista', label: 'Libero Professionista', icon: '💼' },
-      { value: 'pmi', label: 'PMI / Imprenditore', icon: '🏭' },
-      { value: 'grande-impresa', label: 'Grande Impresa', icon: '🏢' },
+      { value: 'privato', label: 'Privato / Famiglia', icon: FAMIGLIA },
+      { value: 'professionista', label: 'Libero Professionista', icon: BORSA },
+      { value: 'pmi', label: 'PMI / Imprenditore', icon: FABBRICA },
+      { value: 'grande-impresa', label: 'Grande Impresa', icon: PALAZZO },
     ],
   },
   {
@@ -29,30 +48,30 @@ const steps: Step[] = [
     question: 'Qual è la tua priorità principale?',
     subtitle: 'Cosa vuoi proteggere prima di tutto?',
     options: [
-      { value: 'patrimonio', label: 'Patrimonio e beni', icon: '🏠' },
-      { value: 'reddito', label: 'Reddito e lavoro', icon: '💰' },
-      { value: 'salute', label: 'Salute e famiglia', icon: '❤️' },
-      { value: 'responsabilita', label: 'Responsabilità civile', icon: '⚖️' },
+      { value: 'patrimonio', label: 'Patrimonio e beni', icon: CASA },
+      { value: 'reddito', label: 'Reddito e lavoro', icon: MONETE },
+      { value: 'salute', label: 'Salute e famiglia', icon: CUORE },
+      { value: 'responsabilita', label: 'Responsabilità civile', icon: BILANCIA },
     ],
   },
   {
     id: 'concern',
     question: 'Qual è la tua preoccupazione maggiore?',
     options: [
-      { value: 'incidente', label: 'Incidenti stradali', icon: '🚗' },
-      { value: 'furto', label: 'Furto o danni alla proprietà', icon: '🔐' },
-      { value: 'malattia', label: 'Malattia o infortuni', icon: '🏥' },
-      { value: 'causa-legale', label: 'Cause legali o sanzioni', icon: '📋' },
+      { value: 'incidente', label: 'Incidenti stradali', icon: AUTO },
+      { value: 'furto', label: 'Furto o danni alla proprietà', icon: LUCCHETTO },
+      { value: 'malattia', label: 'Malattia o infortuni', icon: CEROTTO },
+      { value: 'causa-legale', label: 'Cause legali o sanzioni', icon: BILANCIA },
     ],
   },
   {
     id: 'current',
     question: 'Hai già una copertura assicurativa?',
     options: [
-      { value: 'no', label: 'No, parto da zero', icon: '🆕' },
-      { value: 'parziale', label: 'Solo RC Auto obbligatoria', icon: '🟡' },
-      { value: 'alcune', label: 'Ho alcune polizze', icon: '🟢' },
-      { value: 'completa', label: 'Credo di essere ben coperto', icon: '✅' },
+      { value: 'no', label: 'No, parto da zero', icon: LIVELLO_0 },
+      { value: 'parziale', label: 'Solo RC Auto obbligatoria', icon: LIVELLO_1 },
+      { value: 'alcune', label: 'Ho alcune polizze', icon: LIVELLO_2 },
+      { value: 'completa', label: 'Credo di essere ben coperto', icon: LIVELLO_3 },
     ],
   },
 ]
@@ -108,7 +127,7 @@ function getResult(answers: Answers): Result {
 
   // Professional income protection
   if (isProfessionista && priority === 'reddito') {
-    polizze.push({ name: 'Previdenza Complementare', urgency: 'media', reason: 'Integra la pensione pubblica e protegge il reddito futuro.' })
+    polizze.push({ name: 'Infortuni e Invalidità', urgency: 'media', reason: 'Se un infortunio ti ferma, un capitale o una diaria sostituisce parte del reddito.' })
   }
 
   // If coverage is incomplete
@@ -223,7 +242,7 @@ export default function InsuranceQuiz() {
           </button>
         </div>
 
-        <p className="text-xs text-gray-400 text-center mt-4">
+        <p className="text-xs text-gray-500 text-center mt-4">
           Risultato indicativo — un consulente FIM verificherà la tua situazione specifica gratuitamente.
         </p>
       </div>
@@ -234,7 +253,7 @@ export default function InsuranceQuiz() {
     <div>
       {/* Progress */}
       <div className="mb-6">
-        <div className="flex justify-between text-xs text-gray-400 mb-2">
+        <div className="flex justify-between text-xs text-gray-500 mb-2">
           <span>Domanda {currentStep + 1} di {steps.length}</span>
           <span>{Math.round(progress)}% completato</span>
         </div>
@@ -264,7 +283,7 @@ export default function InsuranceQuiz() {
                 isSelected ? 'border-primary bg-primary/10' : 'border-gray-200'
               }`}
             >
-              <span className="text-3xl flex-shrink-0">{opt.icon}</span>
+              <Icona forma={opt.icon} size={48} className="text-primary" />
               <span className="font-semibold text-gray-700 text-sm leading-tight">{opt.label}</span>
             </button>
           )
@@ -275,7 +294,7 @@ export default function InsuranceQuiz() {
       {currentStep > 0 && (
         <button
           onClick={() => setCurrentStep((s) => s - 1)}
-          className="mt-6 text-sm text-gray-400 hover:text-gray-600 transition-colors flex items-center gap-1"
+          className="mt-6 text-sm text-gray-500 hover:text-gray-600 transition-colors flex items-center gap-1"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />

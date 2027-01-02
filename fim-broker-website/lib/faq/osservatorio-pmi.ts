@@ -7,7 +7,7 @@ export const osservatorioPmiFaq: FaqCategory = {
   cta: {
     text: 'Vuoi sapere quali coperture servono alla tua impresa?',
     description: 'Calcolatore di rischio gratuito basato su settore, dimensione ed esposizione reale.',
-    primary: { label: '📊 Calcola rischio', href: '/calcolatore-rischi' },
+    primary: { label: 'Calcola rischio', href: '/calcolatore-rischi' },
     secondary: { label: 'Richiedi preventivo', href: '/preventivo?profilo=pmi' },
   },
   items: [
@@ -33,7 +33,7 @@ export const osservatorioPmiFaq: FaqCategory = {
     {
       question: "Come si calcola il premio di un'assicurazione aziendale?",
       answer:
-        'I fattori principali sono: settore di attività (codice ATECO), fatturato annuo, numero di dipendenti, presenza di impianti/macchinari, storico sinistri, e coperture richieste. Un broker indipendente come FIM può confrontare le offerte di 20 compagnie per trovare il miglior rapporto qualità-prezzo.',
+        'I fattori principali sono: settore di attività (codice ATECO), fatturato annuo, numero di dipendenti, presenza di impianti/macchinari, storico sinistri, e coperture richieste. Un broker indipendente come FIM può confrontare le offerte di più compagnie e spiegarti dove cambiano garanzie, esclusioni e premio.',
     },
   ],
 }

@@ -5,6 +5,10 @@ import Button from '@/components/ui/Button'
 import AiNotice from '@/components/ui/AiNotice'
 import { AI_DISCLOSURE } from '@/lib/ai-disclosure'
 import { RICONTATTO } from '@/lib/tempi'
+import { campagnaPerInvio } from '@/lib/campagnaBrowser'
+import { trackAnalisiPolizzaSubmit } from '@/lib/analytics'
+import { Icona } from '@/components/icons/TettoIcons'
+import { ALLERTA, CROCE, SPUNTA } from '@/lib/icone'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -82,12 +86,12 @@ function scoreBg(score: number) {
 }
 
 const LOADING_MESSAGES = [
-  'Caricamento del documento...',
-  'Identifico il tipo di polizza...',
-  'Estraggo coperture e massimali...',
-  'Ricerco lacune e rischi scoperti...',
-  'Confronto con il mercato italiano...',
-  'Preparo il report personalizzato...',
+  'Caricamento del documento…',
+  'Identifico il tipo di polizza…',
+  'Estraggo coperture e massimali…',
+  'Ricerco lacune e rischi scoperti…',
+  'Confronto con il mercato italiano…',
+  'Preparo il report personalizzato…',
 ]
 
 // ── Sub-components ────────────────────────────────────────────────────────────
@@ -185,7 +189,7 @@ export default function PolicyAnalyzer() {
     e.preventDefault()
     if (!file) { setFileError('Seleziona la tua polizza in formato PDF.'); return }
     if (!formData.nome || !formData.email || !formData.privacy) {
-      setFormError('Compila tutti i campi obbligatori e accetta la privacy.')
+      setFormError('Compila tutti i campi obbligatori e conferma di aver letto l\'informativa privacy.')
       return
     }
 
@@ -210,6 +214,7 @@ export default function PolicyAnalyzer() {
           email: formData.email,
           pdfBase64,
           website: formData.website,
+          campagna: campagnaPerInvio(),
         }),
       })
 
@@ -222,6 +227,7 @@ export default function PolicyAnalyzer() {
         return
       }
 
+      trackAnalisiPolizzaSubmit(data.analysis?.tipoPolizza ?? '')
       setResult(data.analysis)
       setNome(data.nome)
       setStep('result')
@@ -247,14 +253,14 @@ export default function PolicyAnalyzer() {
           </div>
         </div>
         <div>
-          <p className="text-lg font-semibold text-primary mb-1">Analisi in corso...</p>
+          <p className="text-lg font-semibold text-primary mb-1">Analisi in corso…</p>
           <p className="text-gray-500 text-sm animate-pulse">{loadingMsg}</p>
         </div>
         <div className="w-64 bg-gray-200 rounded-full h-2">
           <div className="bg-accent h-2 rounded-full animate-pulse" style={{ width: '70%' }}></div>
         </div>
-        <p className="text-xs text-gray-400 max-w-xs">
-          Il nostro agente AI sta leggendo ogni clausola della tua polizza. Ci vogliono circa 30 secondi.
+        <p className="text-xs text-gray-500 max-w-xs">
+          Il nostro agente AI sta leggendo ogni clausola della tua polizza. Ci vuole circa un minuto.
         </p>
       </div>
     )
@@ -307,7 +313,7 @@ export default function PolicyAnalyzer() {
               <p className="text-gray-600 leading-relaxed">{result.valutazioneGlobale?.sintesi}</p>
               {lacuneAlte.length > 0 && (
                 <p className="mt-3 text-red-600 text-sm font-medium">
-                  ⚠ {lacuneAlte.length} lacuna{lacuneAlte.length > 1 ? 'e' : ''} critica{lacuneAlte.length > 1 ? 'e' : ''} rilevata{lacuneAlte.length > 1 ? 'e' : ''}
+                  <Icona forma={ALLERTA} size={16} className="inline-block align-[-0.15em] mr-2" />{lacuneAlte.length} lacuna{lacuneAlte.length > 1 ? 'e' : ''} critica{lacuneAlte.length > 1 ? 'e' : ''} rilevata{lacuneAlte.length > 1 ? 'e' : ''}
                 </p>
               )}
             </div>
@@ -321,7 +327,7 @@ export default function PolicyAnalyzer() {
         {result.coperture?.length > 0 && (
           <section>
             <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-              <span className="w-6 h-6 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-xs">✓</span>
+              <span className="w-6 h-6 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-xs"><Icona forma={SPUNTA} size={12} /></span>
               Coperture incluse
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -366,20 +372,15 @@ export default function PolicyAnalyzer() {
           <section>
             <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
               <span className="w-6 h-6 bg-yellow-100 text-yellow-700 rounded-full flex items-center justify-center text-xs">€</span>
-              Dove potresti risparmiare
+              Da cosa dipende il premio
             </h3>
             <div className="space-y-3">
               {result.costiEccessivi.map((c, i) => (
                 <div key={i} className="border border-yellow-200 bg-yellow-50 rounded-xl p-4">
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h4 className="font-semibold text-gray-800">{c.voce}</h4>
-                    {c.risparmioStimato && (
-                      <span className="text-xs font-bold text-yellow-700 bg-yellow-100 px-2 py-0.5 rounded-full whitespace-nowrap">
-                        {c.risparmioStimato}
-                      </span>
-                    )}
-                  </div>
+                  <h4 className="font-semibold text-gray-800 mb-2">{c.voce}</h4>
                   <p className="text-gray-600 text-sm">{c.suggerimento}</p>
+                  {/* È una frase («da cosa dipende il prezzo»), non una cifra: deve andare a capo */}
+                  {c.risparmioStimato && <p className="mt-2 text-xs text-yellow-800">{c.risparmioStimato}</p>}
                 </div>
               ))}
             </div>
@@ -476,9 +477,18 @@ export default function PolicyAnalyzer() {
 
       {/* File upload area */}
       <div>
-        <label className="label-field">La tua polizza (PDF) *</label>
+        <label id="pa-file-label" className="label-field">La tua polizza (PDF) *</label>
         <div
+          role="button"
+          tabIndex={0}
+          aria-labelledby="pa-file-label"
           onClick={() => fileInputRef.current?.click()}
+          onKeyDown={(e) => {
+            // Solo se il tasto è premuto sull'area stessa, non sul pulsante «Rimuovi» al suo interno
+            if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return
+            e.preventDefault()
+            fileInputRef.current?.click()
+          }}
           onDrop={handleDrop}
           onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
           onDragLeave={() => setIsDragging(false)}
@@ -510,7 +520,7 @@ export default function PolicyAnalyzer() {
                 className="ml-2 text-gray-400 hover:text-red-500"
                 aria-label="Rimuovi file"
               >
-                ✕
+                <Icona forma={CROCE} size={14} className="inline-block align-[-0.1em]" />
               </button>
             </div>
           ) : (
@@ -519,8 +529,8 @@ export default function PolicyAnalyzer() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
               </svg>
               <p className="text-gray-700 font-medium mb-1">Trascina qui il PDF della polizza</p>
-              <p className="text-gray-400 text-sm">oppure clicca per selezionare il file</p>
-              <p className="text-gray-400 text-xs mt-2">PDF · max 3 MB</p>
+              <p className="text-gray-500 text-sm">oppure clicca per selezionare il file</p>
+              <p className="text-gray-500 text-xs mt-2">PDF · max 3 MB</p>
             </div>
           )}
         </div>
@@ -533,6 +543,7 @@ export default function PolicyAnalyzer() {
           <label htmlFor="pa-nome" className="label-field">Nome e Cognome *</label>
           <input
             id="pa-nome"
+            autoComplete="name"
             type="text"
             value={formData.nome}
             onChange={(e) => setFormData((p) => ({ ...p, nome: e.target.value }))}
@@ -545,7 +556,8 @@ export default function PolicyAnalyzer() {
           <label htmlFor="pa-email" className="label-field">Email *</label>
           <input
             id="pa-email"
-            type="email"
+            autoComplete="email"
+            type="email" spellCheck={false}
             value={formData.email}
             onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
             required
@@ -565,11 +577,10 @@ export default function PolicyAnalyzer() {
           className="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
         />
         <span className="text-sm text-gray-600">
-          Accetto la{' '}
-          <a href="/privacy-policy" className="text-primary hover:underline" target="_blank">
-            Privacy Policy
-          </a>{' '}
-          e il trattamento dei miei dati per l&apos;analisi della polizza. Il documento PDF non viene salvato. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline" target="_blank">
+            informativa privacy
+          </a>.{' '}
+          I dati servono per l&apos;analisi della polizza e per ricontattarti sui risultati. Il documento PDF non viene salvato. *
         </span>
       </label>
 
@@ -583,7 +594,7 @@ export default function PolicyAnalyzer() {
         Analizza la mia polizza gratis
       </Button>
 
-      <p className="text-xs text-gray-400 text-center">
+      <p className="text-xs text-gray-500 text-center">
         Il documento viene analizzato e poi scartato. Non viene salvato sui nostri server.
       </p>
     </form>

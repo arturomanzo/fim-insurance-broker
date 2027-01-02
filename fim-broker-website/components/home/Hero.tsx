@@ -2,6 +2,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { linkWhatsApp } from '@/lib/whatsappSito'
 import { RICONTATTO } from '@/lib/tempi'
+import { Icona } from '@/components/icons/TettoIcons'
+import { SPUNTA } from '@/lib/icone'
 
 export default function Hero() {
   return (
@@ -20,7 +22,7 @@ export default function Hero() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm mb-6 backdrop-blur-sm">
               <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-              Broker autorizzato IVASS — RUI B000405449
+              Broker iscritto al RUI, Sez. B n. B000405449 — vigilanza IVASS
             </div>
 
             {/* Headline */}
@@ -72,13 +74,13 @@ export default function Hero() {
             {/* Trust badges */}
             <div className="flex flex-wrap gap-5 text-white/70 text-sm">
               {[
-                { icon: '✓', label: 'Analisi oggettiva e trasparente' },
-                { icon: '✓', label: 'Guida esperta nella complessità' },
-                { icon: '✓', label: 'Nel mestiere dal 1993' },
-                { icon: '✓', label: '20 compagnie confrontate' },
+                { label: 'Analisi oggettiva e trasparente' },
+                { label: 'Guida esperta nella complessità' },
+                { label: 'Nel mestiere dal 1993' },
+                { label: 'Più compagnie a confronto' },
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-2">
-                  <span className="text-accent font-bold">{item.icon}</span>
+                  <Icona forma={SPUNTA} size={14} className="text-accent" />
                   {item.label}
                 </div>
               ))}
@@ -99,19 +101,6 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent" />
             </div>
 
-            {/* Floating badge — polizze attive */}
-            <div className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-lg px-5 py-3 flex items-center gap-3">
-              <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs text-gray-500 font-medium">Polizze attive</p>
-                <p className="text-primary font-black text-lg leading-none">+1.200</p>
-              </div>
-            </div>
-
             {/* Floating badge — Google rating */}
             <div className="absolute -top-4 -right-4 bg-white rounded-xl shadow-lg px-4 py-3 flex items-center gap-2">
               <svg className="w-5 h-5 text-[#4285F4]" viewBox="0 0 24 24" fill="currentColor">
@@ -129,6 +118,7 @@ export default function Hero() {
                   ))}
                 </div>
                 <p className="text-xs text-gray-600 font-semibold">4.9/5 Google</p>
+                <p className="text-[11px] text-gray-500">Recensioni non verificate da FIM</p>
               </div>
             </div>
           </div>

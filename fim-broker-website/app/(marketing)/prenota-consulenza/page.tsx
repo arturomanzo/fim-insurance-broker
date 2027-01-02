@@ -4,40 +4,42 @@ import Link from 'next/link'
 import Card from '@/components/ui/Card'
 import PrenotazioneForm from '@/components/forms/PrenotazioneForm'
 import { OG_BASE } from '@/lib/seo'
+import { Icona } from '@/components/icons/TettoIcons'
+import { ANALISI, IDEA, LUCCHETTO_APERTO, SEGNAPOSTO } from '@/lib/icone'
 
 export const metadata: Metadata = {
-  title: 'Prenota una Consulenza Gratuita',
+  title: 'Prenota una consulenza',
   description:
-    'Prenota un appuntamento con un consulente FIM. Consulenza assicurativa gratuita e senza impegno, in ufficio o in videochiamata. Risposta entro poche ore.',
+    'Prenota un appuntamento con un consulente FIM. Consulenza assicurativa senza impegno, in ufficio o in videochiamata. Risposta entro poche ore.',
   alternates: { canonical: '/prenota-consulenza' },
   openGraph: {
     ...OG_BASE,
     url: '/prenota-consulenza',
-    images: [{ url: '/api/og?title=Prenota+Consulenza&tag=FIM+Insurance+Broker&sub=Consulenza+gratuita+e+senza+impegno.+In+ufficio+o+in+videochiamata.', width: 1200, height: 630 }],
+    images: [{ url: '/api/og?title=Prenota+Consulenza&tag=FIM+Insurance+Broker&sub=Consulenza+senza+impegno.+In+ufficio+o+in+videochiamata.', width: 1200, height: 630 }],
   },
   twitter: {
-    images: ['/api/og?title=Prenota+Consulenza&tag=FIM+Insurance+Broker&sub=Consulenza+gratuita+e+senza+impegno.+In+ufficio+o+in+videochiamata.'],
+    images: ['/api/og?title=Prenota+Consulenza&tag=FIM+Insurance+Broker&sub=Consulenza+senza+impegno.+In+ufficio+o+in+videochiamata.'],
   },
 }
 
 const VANTAGGI = [
   {
-    icon: '🎯',
+    icon: ANALISI,
     title: 'Analisi personalizzata',
     desc: 'Studiamo la tua situazione e ti proponiamo solo le coperture di cui hai davvero bisogno.',
   },
   {
-    icon: '💡',
+    icon: IDEA,
     title: 'Confronto tra compagnie',
-    desc: 'Lavoriamo con 20 compagnie partner e ti mostriamo le alternative a confronto, garanzie e prezzo.',
+    desc: 'Lavoriamo con più compagnie e ti mostriamo le alternative a confronto, garanzie e prezzo.',
   },
   {
-    icon: '🤝',
+    icon: LUCCHETTO_APERTO,
     title: 'Nessun impegno',
-    desc: 'La consulenza è completamente gratuita. Decidi tu se e quando procedere.',
+    desc: 'Decidi tu se e quando procedere.',
   },
   {
-    icon: '📍',
+    icon: SEGNAPOSTO,
     title: 'In ufficio o online',
     desc: 'Vieni da noi a Cisterna di Latina oppure organizziamo una videochiamata.',
   },
@@ -60,7 +62,7 @@ export default function PrenotaConsulenzaPage() {
               Disponibile Lun – Ven, 9:30 – 13:00 / 15:30 – 18:30
             </div>
             <h1 className="text-4xl md:text-5xl font-black mb-4 leading-tight">
-              Consulenza gratuita<br />senza impegno
+              Una consulenza<br />senza impegno
             </h1>
             <p className="text-xl text-white/80 leading-relaxed">
               Prenota un appuntamento con un nostro consulente esperto.
@@ -103,7 +105,7 @@ export default function PrenotaConsulenzaPage() {
                 <div className="space-y-4">
                   {VANTAGGI.map((v) => (
                     <div key={v.title} className="flex items-start gap-3">
-                      <span className="text-2xl mt-0.5">{v.icon}</span>
+                      <Icona forma={v.icon} size={40} className="mt-0.5 text-primary" />
                       <div>
                         <p className="font-semibold text-gray-800 text-sm">{v.title}</p>
                         <p className="text-gray-500 text-xs leading-relaxed mt-0.5">{v.desc}</p>
@@ -153,7 +155,7 @@ export default function PrenotaConsulenzaPage() {
                   </div>
                   <div className="flex justify-between border-t border-gray-200 pt-2 mt-2">
                     <span className="text-gray-500">Sabato – Domenica</span>
-                    <span className="text-gray-400">Chiuso</span>
+                    <span className="text-gray-500">Chiuso</span>
                   </div>
                 </div>
               </div>

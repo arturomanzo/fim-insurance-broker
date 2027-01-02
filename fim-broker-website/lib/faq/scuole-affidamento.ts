@@ -1,5 +1,4 @@
 import type { FaqCategory } from '.'
-import { SCUOLE_EMAIL } from '@/lib/scuole'
 
 // Le domande della guida all'affidamento del brokeraggio
 // (/soluzioni/scuole/affidamento-diretto-brokeraggio). Restano fuori da
@@ -11,8 +10,8 @@ export const scuoleAffidamentoFaq: FaqCategory = {
     text: 'Volete sapere come lavoriamo prima di decidere?',
     description:
       "Vi mandiamo per iscritto chi siamo, l'iscrizione al RUI, la polizza di responsabilità professionale e come siamo remunerati. Gli atti dell'affidamento restano vostri.",
-    primary: { label: 'Scrivi al Dipartimento Scuole', href: `mailto:${SCUOLE_EMAIL}` },
-    secondary: { label: 'Il check-up delle polizze', href: '/soluzioni/scuole#check-up' },
+    primary: { label: 'Scrivi al Dipartimento Scuole', href: '/soluzioni/scuole#check-up' },
+    secondary: { label: '06 96883381', href: 'tel:+390696883381' },
   },
   items: [
     {

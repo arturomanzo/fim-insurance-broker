@@ -4,7 +4,9 @@ import Card from '@/components/ui/Card'
 import FaqSection from '@/components/ui/FaqSection'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { scuoleRcPatrimonialeFaq } from '@/lib/faq/scuole-rc-patrimoniale'
-import { SCUOLE_EMAIL } from '@/lib/scuole'
+import { SCUOLE_EMAIL, VIDEO_RC_PATRIMONIALE } from '@/lib/scuole'
+import VideoScuola from '@/components/scuole/VideoScuola'
+import ScuoleForm from '@/components/forms/ScuoleForm'
 import { OG_BASE } from '@/lib/seo'
 import { linkWhatsApp } from '@/lib/whatsappSito'
 
@@ -187,8 +189,17 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
         </div>
       </section>
 
-      {/* Le norme */}
+      {/* Video */}
       <section className="section-padding bg-gray-50">
+        <div className="container-custom max-w-4xl space-y-16">
+          {VIDEO_RC_PATRIMONIALE.map((v) => (
+            <VideoScuola key={v.id} video={v} />
+          ))}
+        </div>
+      </section>
+
+      {/* Le norme */}
+      <section className="section-padding bg-white">
         <div className="container-custom max-w-4xl">
           <h2 className="text-3xl font-black text-primary mb-8">Le norme che contano</h2>
           <div className="space-y-4">
@@ -204,7 +215,7 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
       </section>
 
       {/* Dove nasce il danno */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-gray-50">
         <div className="container-custom max-w-4xl">
           <h2 className="text-3xl font-black text-primary mb-4">Dove nasce, di solito, un danno erariale a scuola</h2>
           <p className="text-gray-600 mb-8 max-w-3xl leading-relaxed">
@@ -222,7 +233,7 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
       </section>
 
       {/* Cosa guardare */}
-      <section className="section-padding bg-gray-50">
+      <section className="section-padding bg-white">
         <div className="container-custom max-w-4xl">
           <h2 className="text-3xl font-black text-primary mb-4">Cosa guardare nel contratto</h2>
           <p className="text-gray-600 mb-8 max-w-3xl leading-relaxed">
@@ -257,6 +268,33 @@ export default function RcPatrimonialeDirigenteDsgaPage() {
       </section>
 
       <FaqSection items={scuoleRcPatrimonialeFaq.items} cta={scuoleRcPatrimonialeFaq.cta} background="gray" />
+
+      {/* Modulo check-up: il tasto verde delle domande frequenti porta qui */}
+      <section id="check-up" className="section-padding bg-white scroll-mt-24">
+        <div className="container-custom">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
+            <div className="lg:col-span-2">
+              <span className="inline-block bg-accent/10 text-accent-cta text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
+                Check-up riservato
+              </span>
+              <h2 className="text-3xl font-black text-primary mb-4">Facciamo il check-up della tua polizza patrimoniale</h2>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                Compila il modulo: la richiesta arriva al Dipartimento Scuole e ti scriviamo all&apos;indirizzo personale che
+                indichi, non a quello della scuola. Poi rispondi alla mail di conferma allegando la polizza.
+              </p>
+              <p className="text-gray-600 leading-relaxed">
+                Ti diciamo per iscritto se regge: retroattività, postuma, cosa esclude, se più polizze sullo stesso rischio
+                si escludono a vicenda. Non contiene offerte e non impegna a niente.
+              </p>
+            </div>
+            <div className="lg:col-span-3">
+              <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8">
+                <ScuoleForm modulo="rc-patrimoniale" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Informativa */}
       <section className="py-8 bg-white border-t border-gray-100">

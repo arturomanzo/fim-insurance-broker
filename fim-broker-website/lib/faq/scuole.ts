@@ -1,5 +1,4 @@
 import type { FaqCategory } from '.'
-import { SCUOLE_EMAIL } from '@/lib/scuole'
 
 export const scuoleFaq: FaqCategory = {
   slug: 'scuole',
@@ -7,9 +6,9 @@ export const scuoleFaq: FaqCategory = {
   cta: {
     text: 'Volete sapere che cosa copre davvero la polizza della vostra scuola?',
     description:
-      'Mandateci le polizze in corso. Le leggiamo per intero, condizioni generali comprese, e vi consegniamo un documento scritto. Nessun costo, nessun impegno.',
-    primary: { label: 'Richiedi il check-up gratuito', href: '/soluzioni/scuole#check-up' },
-    secondary: { label: 'Scrivi al Dipartimento Scuole', href: `mailto:${SCUOLE_EMAIL}` },
+      'Mandateci le polizze in corso. Le leggiamo per intero, condizioni generali comprese, e vi consegniamo un documento scritto. Nessun impegno.',
+    primary: { label: 'Richiedi il check-up', href: '/soluzioni/scuole#check-up' },
+    secondary: { label: '06 96883381', href: 'tel:+390696883381' },
   },
   items: [
     {
@@ -25,7 +24,7 @@ export const scuoleFaq: FaqCategory = {
     {
       question: 'Quanto costa alla scuola il servizio di brokeraggio?',
       answer:
-        "Nulla. Il broker è remunerato dalla provvigione riconosciuta dall'impresa di assicurazione, già compresa nel premio e dichiarata al contraente. L'istituto non sostiene alcun onere per l'analisi delle polizze, per il capitolato, per il confronto delle offerte o per l'assistenza sui sinistri. Se dall'analisi emerge che le coperture in essere vanno bene così, ve lo diciamo e finisce lì.",
+        "Il broker è remunerato dalla provvigione riconosciuta dall'impresa di assicurazione, già compresa nel premio e dichiarata al contraente. L'istituto non sostiene oneri aggiuntivi per l'analisi delle polizze, per il capitolato, per il confronto delle offerte o per l'assistenza sui sinistri. Se dall'analisi emerge che le coperture in essere vanno bene così, ve lo diciamo e finisce lì.",
     },
     {
       question: 'Serve una gara per nominare un broker?',

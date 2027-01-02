@@ -3,6 +3,8 @@
  * Chiama sempre gtag() in modo safe (undefined se non caricato).
  */
 
+import { hasAnalyticsConsent, hasMarketingConsent } from '@/lib/consent'
+
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function gtag(...args: any[]): void
@@ -26,11 +28,8 @@ declare global {
 // array di argomenti, che i trigger "Evento personalizzato" di GTM non leggono
 // in modo pulito. Quindi ogni lead spinge anche un evento nominato.
 //
-// GDPR: qui non serve nessun gate. Il push in sé non scrive cookie e non parla
-// con Google; è il tag dentro GTM a farlo, ed è governato dal Consent Mode v2
-// impostato in app/layout.tsx (`ad_storage` / `ad_user_data` su 'denied' finché
-// l'utente non dà il consenso MARKETING). Il Pixel Meta invece è caricato solo
-// col consenso perché Meta il Consent Mode non lo supporta.
+// GDPR: il push si fa solo col consenso MARKETING, e GTM stesso si carica solo
+// dopo il consenso (components/analytics/GoogleTagLoader.tsx), come il Pixel Meta.
 const ADS_LEAD_EVENT = 'fim_lead'
 
 /**
@@ -65,6 +64,12 @@ const LEAD_VALUES: Record<string, number> = {
   preventivo: 11,
   preventivo_auto_documenti: 11,
   second_opinion: 11,
+  // Chi carica la sua polizza e lascia l'email chiede la stessa cosa della
+  // seconda opinione, solo per una polizza (01/11/2026, scelta di Arturo).
+  analizza_polizza: 11,
+  // Chi carica un bando o un contratto ha già una gara o un incarico davanti:
+  // 10 € (06/11/2026, scelta di Arturo).
+  verifica_requisiti: 10,
   prenotazione: 11,
   // Intento più debole degli altri form: chiede informazioni, non un preventivo.
   contact: 6,
@@ -77,6 +82,10 @@ const DEFAULT_LEAD_VALUE = 6
 /**
  * Tipi di lead che contano come CONVERSIONE COMMERCIALE per Google Ads.
  *
+ * `guida_pmi` è fuori per lo stesso motivo (scelta di Arturo del 01/11/2026):
+ * chi scarica una guida si sta informando, e contarlo insegnerebbe ad Ads a
+ * portare lettori invece di clienti. Resta su GA4 e Meta.
+ *
  * `collabora` è volutamente fuori: è una candidatura, non una richiesta di
  * polizza. Includerla insegnerebbe all'algoritmo a portare curriculum invece
  * di clienti — lo stesso errore per cui oggi la campagna insegue le "azioni
@@ -86,6 +95,8 @@ const COMMERCIAL_LEAD_TYPES = new Set([
   'preventivo',
   'preventivo_auto_documenti',
   'second_opinion',
+  'analizza_polizza',
+  'verifica_requisiti',
   'prenotazione',
   'contact',
   'scuole',
@@ -107,6 +118,7 @@ function pushAdsLead(
 ) {
   if (typeof window === 'undefined') return
   if (!COMMERCIAL_LEAD_TYPES.has(leadType)) return
+  if (!hasMarketingConsent()) return
 
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({
@@ -133,7 +145,10 @@ function track(
       ? { ...params, value: leadValue(leadType), currency: 'EUR' }
       : params
 
-  if (typeof gtag !== 'undefined') gtag('event', eventName, gaParams)
+  // Senza consenso l'evento non va nemmeno in coda: se l'utente accettasse dopo,
+  // Google riceverebbe anche quello che ha fatto prima della scelta.
+  const consenso = hasAnalyticsConsent() || hasMarketingConsent()
+  if (consenso && typeof gtag !== 'undefined') gtag('event', eventName, gaParams)
 
   if (eventName === 'generate_lead') pushAdsLead(leadType, params, options.eventId)
 
@@ -274,6 +289,37 @@ export function trackSecondOpinionSubmit(settore: string, utmSource?: string, ev
     },
     { eventId },
   )
+}
+
+// ── Guida PMI (lead magnet) ──────────────────────────────────────────────────
+
+/** Guida PMI richiesta: dal 01/11/2026 il contatto arriva al gestionale come lead. */
+export function trackGuidaPmiSubmit(attivita: string) {
+  track('generate_lead', {
+    event_category: 'guida_pmi',
+    attivita: attivita || '(non indicata)',
+  })
+}
+
+// ── Analizza la tua polizza ──────────────────────────────────────────────────
+
+/** Analisi AI riuscita: nome ed email arrivano al gestionale come lead. Conta su Google Ads (11 €). */
+export function trackAnalisiPolizzaSubmit(tipoPolizza: string) {
+  track('generate_lead', {
+    event_category: 'analizza_polizza',
+    tipo_polizza: tipoPolizza || '(non rilevato)',
+  })
+}
+
+// ── Verifica i requisiti assicurativi ────────────────────────────────────────
+
+/** Verifica AI riuscita: il lead arriva al gestionale. `tipo` è quello del lead (cauzioni, CAR…). Conta su Google Ads (10 €). */
+export function trackVerificaRequisitiSubmit(tipo: string, conPolizza: boolean) {
+  track('generate_lead', {
+    event_category: 'verifica_requisiti',
+    tipo_requisiti: tipo || '(nessuno)',
+    con_polizza: conPolizza ? 'si' : 'no',
+  })
 }
 
 // ── Funnel scuole (Dipartimento Scuole) ──────────────────────────────────────

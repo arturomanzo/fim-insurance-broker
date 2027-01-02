@@ -48,11 +48,11 @@ export default function MagicLinkForm({ nextPath }: Props) {
           Controlla la tua casella <strong>{email}</strong>.<br />
           Il link è valido per <strong>1 ora</strong>.
         </p>
-        <p className="text-gray-400 text-xs mt-4">
+        <p className="text-gray-500 text-xs mt-4">
           Non trovi l&apos;email? Controlla lo spam o{' '}
           <button
             onClick={() => setStatus('idle')}
-            className="text-primary hover:underline"
+            className="text-primary underline"
           >
             riprova
           </button>.
@@ -64,9 +64,11 @@ export default function MagicLinkForm({ nextPath }: Props) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label className="label-field">Email associata alle tue polizze</label>
+        <label htmlFor="area-cliente-email" className="label-field">Email associata alle tue polizze</label>
         <input
-          type="email"
+          id="area-cliente-email"
+          type="email" spellCheck={false}
+          autoComplete="email"
           value={email}
           onChange={(e) => { setEmail(e.target.value); setErrorMsg('') }}
           placeholder="mario@esempio.it"
@@ -78,16 +80,16 @@ export default function MagicLinkForm({ nextPath }: Props) {
         />
       </div>
       {status === 'error' && (
-        <p className="text-red-500 text-sm">{errorMsg}</p>
+        <p role="alert" className="text-red-600 text-sm">{errorMsg}</p>
       )}
       <button
         type="submit"
-        disabled={status === 'loading' || !email.trim()}
+        disabled={status === 'loading'}
         className="w-full btn-primary py-3 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {status === 'loading' ? 'Invio in corso…' : 'Invia link di accesso'}
       </button>
-      <p className="text-center text-xs text-gray-400">
+      <p className="text-center text-xs text-gray-500">
         Riceverai un link sicuro valido 1 ora — nessuna password richiesta
       </p>
     </form>

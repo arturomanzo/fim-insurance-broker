@@ -2,16 +2,18 @@ import type { Metadata } from 'next'
 import PolicyAnalyzer from '@/components/forms/PolicyAnalyzer'
 import { OG_BASE } from '@/lib/seo'
 import { RICONTATTO } from '@/lib/tempi'
+import { Icona } from '@/components/icons/TettoIcons'
+import { ALLERTA, ANALISI, EURO, FRECCIA, STELLA } from '@/lib/icone'
 
 export const metadata: Metadata = {
   title: 'Analizza la tua Polizza Gratis',
   description:
-    'Carica il PDF della tua polizza e scopri in 30 secondi cosa ti manca, dove ci sono doppioni e come migliorare la tua copertura. Gratis, senza impegno.',
+    'Carica il PDF della tua polizza e scopri in circa un minuto cosa copre davvero, dove sono le lacune e cosa conviene rivedere. Gratis, senza impegno.',
   alternates: { canonical: '/analizza-polizza' },
   openGraph: {
     ...OG_BASE,
     url: '/analizza-polizza',
-    title: 'Analizza la tua Polizza Gratis — Report AI in 30 secondi',
+    title: 'Analizza la tua Polizza Gratis — Report AI in circa un minuto',
     description:
       'Scopri le lacune della tua polizza e le voci che pesano di più sul premio. Analisi gratuita con intelligenza artificiale.',
     images: [{ url: '/api/og?title=Analizza+la+tua+Polizza+Gratis', width: 1200, height: 630 }],
@@ -32,7 +34,7 @@ const HOW_IT_WORKS = [
   {
     step: '2',
     title: 'L\'AI analizza tutto',
-    desc: 'Il nostro agente AI legge ogni clausola, identifica le coperture, rileva le lacune e confronta con il mercato.',
+    desc: 'Il nostro agente AI legge ogni clausola, identifica le coperture e rileva le lacune rispetto alle coperture standard del mercato italiano.',
     icon: (
       <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
@@ -54,7 +56,7 @@ const HOW_IT_WORKS = [
 const TRUST_POINTS = [
   { label: 'Gratuito', desc: 'Nessun costo, nessun impegno' },
   { label: 'Sicuro', desc: 'Il PDF non viene salvato' },
-  { label: 'Veloce', desc: 'Report pronto in 30 secondi' },
+  { label: 'Veloce', desc: 'Report pronto in circa un minuto' },
   { label: 'Esperto', desc: 'Confronto con le coperture standard' },
 ]
 
@@ -87,12 +89,12 @@ export default function AnalizzaPolizzaPage() {
             Gratis · Senza impegno
           </span>
           <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
-            Scopri se la tua polizza<br />
-            <span className="text-accent">ti sta costando troppo</span>
+            Scopri cosa copre davvero<br />
+            <span className="text-accent">la tua polizza</span>
           </h1>
           <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-8">
-            Carica il PDF della tua polizza attuale. In 30 secondi il nostro agente AI analizza
-            coperture, lacune e prezzi — e ti dice esattamente cosa cambiare.
+            Carica il PDF della tua polizza attuale. In circa un minuto il nostro agente AI legge
+            coperture, esclusioni e lacune, e ti dice cosa conviene rivedere e da cosa dipende il premio.
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             {TRUST_POINTS.map((t) => (
@@ -119,10 +121,10 @@ export default function AnalizzaPolizzaPage() {
                   {item.icon}
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-accent uppercase tracking-wide mb-1">
+                  <p className="text-xs font-bold text-accent-cta uppercase tracking-wide mb-1">
                     Step {item.step}
                   </p>
-                  <h3 className="font-bold text-gray-800 mb-1">{item.title}</h3>
+                  <h2 className="font-bold text-gray-800 mb-1">{item.title}</h2>
                   <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
                 </div>
               </div>
@@ -142,7 +144,7 @@ export default function AnalizzaPolizzaPage() {
                 </svg>
               </div>
               <h2 className="text-2xl font-bold text-primary">Analizza la tua polizza</h2>
-              <p className="text-gray-500 text-sm mt-1">Carica il PDF e ottieni il report gratuito in 30 secondi</p>
+              <p className="text-gray-500 text-sm mt-1">Carica il PDF e ottieni il report gratuito in circa un minuto</p>
             </div>
             <PolicyAnalyzer />
           </div>
@@ -158,15 +160,15 @@ export default function AnalizzaPolizzaPage() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { icon: '🔍', title: 'Coperture trovate', desc: 'Elenco completo di tutte le garanzie con massimali e franchigie' },
-              { icon: '⚠️', title: 'Lacune critiche', desc: 'Rischi che non sei coperto e le conseguenze concrete in caso di sinistro' },
-              { icon: '💶', title: 'Dove guardare', desc: 'Le voci che pesano sul premio e cosa le farebbe scendere' },
-              { icon: '📋', title: 'Esclusioni nascoste', desc: 'Le clausole limitanti che spesso vengono tralasciate' },
-              { icon: '⭐', title: 'Punteggio polizza', desc: 'Un voto da 1 a 10 che sintetizza la qualità della tua copertura' },
-              { icon: '→', title: 'Raccomandazioni', desc: 'Azioni concrete e prioritarie per migliorare la tua protezione' },
+              { icon: ANALISI, title: 'Coperture trovate', desc: 'Elenco completo di tutte le garanzie con massimali e franchigie' },
+              { icon: ALLERTA, title: 'Lacune critiche', desc: 'Rischi che non sei coperto e le conseguenze concrete in caso di sinistro' },
+              { icon: EURO, title: 'Dove guardare', desc: 'Le voci che pesano sul premio e cosa le farebbe scendere' },
+              { icon: ALLERTA, title: 'Esclusioni nascoste', desc: 'Le clausole limitanti che spesso vengono tralasciate' },
+              { icon: STELLA, title: 'Punteggio polizza', desc: 'Un voto da 1 a 10 che sintetizza la qualità della tua copertura' },
+              { icon: FRECCIA, title: 'Raccomandazioni', desc: 'Azioni concrete e prioritarie per migliorare la tua protezione' },
             ].map((item) => (
               <div key={item.title} className="bg-white rounded-xl border border-gray-100 p-5 text-left">
-                <span className="text-2xl">{item.icon}</span>
+                <Icona forma={item.icon} size={40} className="text-primary" />
                 <h3 className="font-bold text-gray-800 mt-2 mb-1">{item.title}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
               </div>
@@ -211,11 +213,11 @@ export default function AnalizzaPolizzaPage() {
         <div className="container-custom max-w-xl">
           <h2 className="text-2xl font-bold mb-3">Preferisci parlare con un esperto?</h2>
           <p className="opacity-80 mb-6">
-            I nostri consulenti analizzano la tua situazione gratuitamente e trovano la soluzione migliore tra le compagnie del mercato.
+            I nostri consulenti analizzano la tua situazione e trovano la soluzione migliore tra le compagnie del mercato.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a href="/prenota-consulenza" className="btn-primary">
-              Prenota consulenza gratuita
+              Prenota una consulenza
             </a>
             <a href="tel:+390696883381" className="btn-outline-white">
               Chiama ora: 06 96883381

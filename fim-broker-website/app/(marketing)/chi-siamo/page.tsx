@@ -3,10 +3,13 @@ import Image from 'next/image'
 import Card from '@/components/ui/Card'
 import Link from 'next/link'
 import { AUTHORS, buildPersonSchema } from '@/lib/authors'
-import { COMPAGNIE_NOMI } from '@/lib/compagnie'
+import { COMPAGNIE_NOMI, COMPAGNIE_NUMERO } from '@/lib/compagnie'
 import { OG_BASE } from '@/lib/seo'
 import { linkWhatsApp } from '@/lib/whatsappSito'
 import { RICONTATTO } from '@/lib/tempi'
+import { RUI_NUMERO } from '@/lib/compliance'
+import { CappelloTetto, Icona } from '@/components/icons/TettoIcons'
+import { ANALISI, BANDIERA, BILANCIA, BORSA, BUSSOLA, LUCCHETTO, REGOLE, SCARICA } from '@/lib/icone'
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.fimbroker.it'
 
@@ -77,26 +80,20 @@ const team = [
 
 const certifications = [
   {
-    icon: '🏛️',
-    title: 'Iscrizione RUI IVASS',
-    desc: 'Regolarmente iscritti nel Registro Unico degli Intermediari Assicurativi (RUI) tenuto dall\'IVASS.',
-    badge: 'Sezione B',
-  },
-  {
-    icon: '🔒',
+    icon: BORSA,
     title: 'Garanzia RC Professionale',
     desc: 'Copertura assicurativa per responsabilità civile professionale come previsto dalla normativa vigente.',
     badge: 'D.Lgs 209/2005',
   },
   {
-    icon: '🛡️',
+    icon: LUCCHETTO,
     title: 'Conformità GDPR',
     desc: 'Trattamento dei dati personali nel pieno rispetto del Regolamento UE 2016/679 e del Codice Privacy.',
     badge: 'Reg. UE 2016/679',
   },
   {
-    icon: '📋',
-    title: 'Codice di Condotta IDD',
+    icon: REGOLE,
+    title: 'Regole di comportamento IDD',
     desc: 'Distribuzione assicurativa conforme alla Direttiva IDD recepita in Italia con il D.Lgs. 68/2018.',
     badge: 'D.Lgs 68/2018',
   },
@@ -179,7 +176,7 @@ export default function ChiSiamoPage() {
               <div className="grid grid-cols-2 gap-4">
                 {[
                   { value: '30+', label: 'Anni di mestiere' },
-                  { value: '20', label: 'Compagnie partner' },
+                  { value: COMPAGNIE_NUMERO, label: 'Compagnie e partner' },
                 ].map((stat) => (
                   <div key={stat.label} className="text-center p-4 bg-gray-50 rounded-xl">
                     <div className="text-2xl font-black text-primary">{stat.value}</div>
@@ -189,13 +186,13 @@ export default function ChiSiamoPage() {
               </div>
               <div className="space-y-3 mt-6">
                 {[
-                  { icon: '🔍', title: 'Analisi oggettiva', desc: 'Dati concreti, non opinioni. Cerchiamo la verità nei numeri per consigliarti senza conflitti di interesse.' },
-                  { icon: '🧭', title: 'Guida nella complessità', desc: 'Prendiamo il timone nei momenti critici: sinistri, contenziosi, rinnovi strategici.' },
-                  { icon: '🎯', title: 'Visione strategica', desc: 'L\'assicurazione non è un costo: è un investimento. Ti aiutiamo a pianificare per crescere.' },
-                  { icon: '🤝', title: 'Indipendenza assoluta', desc: 'Non rappresentiamo compagnie. Le offerte di 20 partner confrontate con un solo obiettivo: il tuo.' },
+                  { icon: ANALISI, title: 'Analisi oggettiva', desc: 'Dati concreti, non opinioni. Cerchiamo la verità nei numeri e prima della firma ti diciamo come siamo remunerati.' },
+                  { icon: BUSSOLA, title: 'Guida nella complessità', desc: 'Prendiamo il timone nei momenti critici: sinistri, contenziosi, rinnovi strategici.' },
+                  { icon: BANDIERA, title: 'Visione strategica', desc: 'L\'assicurazione non è un costo: è un investimento. Ti aiutiamo a pianificare per crescere.' },
+                  { icon: BILANCIA, title: 'Indipendenza assoluta', desc: 'Non rappresentiamo compagnie. Le offerte dei nostri partner confrontate con un solo obiettivo: il tuo.' },
                 ].map((val) => (
                   <Card key={val.title} className="flex items-start gap-4">
-                    <span className="text-2xl flex-shrink-0">{val.icon}</span>
+                    <Icona forma={val.icon} size={44} className="text-primary" />
                     <div>
                       <h3 className="font-bold text-primary mb-0.5">{val.title}</h3>
                       <p className="text-gray-600 text-sm">{val.desc}</p>
@@ -212,7 +209,7 @@ export default function ChiSiamoPage() {
       <section className="section-padding bg-gray-50">
         <div className="container-custom">
           <div className="text-center mb-14">
-            <span className="inline-block bg-accent/10 text-accent text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
+            <span className="inline-block bg-accent/10 text-accent-cta text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
               Il nostro team
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-primary mb-4">
@@ -241,7 +238,7 @@ export default function ChiSiamoPage() {
                   {/* Name overlay */}
                   <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
                     <div className="font-black text-lg leading-tight">{member.name}</div>
-                    <div className="text-accent text-sm font-semibold">{member.role}</div>
+                    <div className="text-accent-cta text-sm font-semibold">{member.role}</div>
                   </div>
                 </div>
                 {/* Bio */}
@@ -264,7 +261,7 @@ export default function ChiSiamoPage() {
           <div className="mt-14 bg-white rounded-2xl border border-gray-100 p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
             <div>
               <h3 className="text-xl font-black text-primary mb-2">Vuoi parlare direttamente con noi?</h3>
-              <p className="text-gray-600">Prenota una consulenza gratuita: ti ricontattiamo {RICONTATTO}.</p>
+              <p className="text-gray-600">Prenota una consulenza: ti ricontattiamo {RICONTATTO}.</p>
             </div>
             <div className="flex flex-wrap gap-3 flex-shrink-0">
               <Link href="/prenota-consulenza" className="btn-primary px-6 py-3">
@@ -287,7 +284,8 @@ export default function ChiSiamoPage() {
                 download
                 className="btn-secondary px-6 py-3"
               >
-                📄 Scarica la brochure
+                <Icona forma={SCARICA} size={24} />
+                Scarica la brochure
               </a>
             </div>
           </div>
@@ -328,41 +326,50 @@ export default function ChiSiamoPage() {
               Autorizzazioni & Conformità
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-primary mb-4">
-              Professionisti certificati e regolamentati
+              Non crederci sulla parola. Controlla.
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
               Operiamo nel pieno rispetto della normativa italiana ed europea in materia di intermediazione assicurativa.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {certifications.map((cert) => (
-              <Card key={cert.title} className="text-center">
-                <div className="text-4xl mb-4">{cert.icon}</div>
-                <span className="inline-block bg-accent/10 text-accent text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide">
-                  {cert.badge}
-                </span>
-                <h3 className="font-bold text-primary mb-2">{cert.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{cert.desc}</p>
-              </Card>
-            ))}
-          </div>
-          {/* IVASS verification note */}
-          <div className="mt-8 p-5 bg-blue-50 border border-blue-100 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center gap-4 max-w-3xl mx-auto">
-            <span className="text-3xl flex-shrink-0">ℹ️</span>
-            <div>
-              <p className="text-sm text-gray-700 leading-relaxed">
-                <strong className="text-primary">Verifica la nostra iscrizione:</strong> Puoi controllare i dati di FIM Insurance Broker S.a.s. sul sito ufficiale IVASS all&apos;indirizzo{' '}
+          <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[22rem_1fr] lg:gap-20">
+            {/* La prova: il numero RUI sotto il tetto del logo */}
+            <div className="mx-auto w-full max-w-[22rem]">
+              <CappelloTetto />
+              <div className="-mt-px rounded-b-2xl bg-primary px-5 pb-8 pt-1 text-center text-white sm:px-8">
+                <h3 className="font-bold">Iscrizione RUI IVASS</h3>
+                <p className="mt-1 text-xs font-bold uppercase tracking-widest text-white/80">Sezione B</p>
+                <p className="my-5 text-3xl font-black tabular-nums tracking-wide text-gold sm:text-4xl">{RUI_NUMERO}</p>
+                <p className="text-sm leading-relaxed text-white/80">
+                  Regolarmente iscritti nel Registro Unico degli Intermediari Assicurativi (RUI) tenuto dall&apos;IVASS.
+                </p>
                 <a
-                  href="https://www.ivass.it/consumatori/rui/"
+                  href="https://ruipubblico.ivass.it/rui-pubblica/ng/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent underline underline-offset-2 hover:text-primary transition-colors"
+                  className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-accent-cta px-5 py-3 font-semibold text-white transition-colors hover:bg-accent-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  ivass.it/consumatori/rui
+                  Cercaci nel RUI
                 </a>
-                {' '}— P.IVA 02637640596.
-              </p>
+                <p className="mt-4 text-xs leading-relaxed text-white/80">
+                  FIM Insurance Broker S.a.s.
+                  <br />
+                  P.IVA 02637640596
+                </p>
+              </div>
             </div>
+            <ul className="divide-y divide-gray-200">
+              {certifications.map((cert) => (
+                <li key={cert.title} className="flex items-start gap-5 py-7 sm:gap-7">
+                  <Icona forma={cert.icon} size={64} className="text-primary" />
+                  <div>
+                    <h3 className="text-lg font-bold text-primary">{cert.title}</h3>
+                    <p className="mt-1 text-xs font-bold uppercase tracking-wide text-accent-cta">{cert.badge}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-600">{cert.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -375,10 +382,10 @@ export default function ChiSiamoPage() {
               Le Nostre Compagnie Partner
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-primary mb-4">
-              Accesso a 20 compagnie partner
+              Le compagnie con cui lavoriamo
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Come broker indipendente, siamo convenzionati con le principali compagnie assicurative italiane e internazionali. Confrontiamo le offerte per trovare la soluzione più adatta a te.
+              Come broker indipendente, lavoriamo con compagnie italiane e internazionali, direttamente o tramite altri intermediari. Confrontiamo le offerte per trovare la soluzione più adatta a te.
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -392,7 +399,8 @@ export default function ChiSiamoPage() {
             ))}
           </div>
           <p className="text-center text-gray-500 text-sm mt-6">
-            + molte altre compagnie a seconda del prodotto assicurativo richiesto
+            L&apos;elenco completo, con il tipo di rapporto, è nella pagina{' '}
+            <Link href="/trasparenza#imprese" className="text-primary underline">Trasparenza</Link>.
           </p>
         </div>
       </section>
@@ -400,7 +408,7 @@ export default function ChiSiamoPage() {
       {/* CTA */}
       <section className="gradient-primary py-16">
         <div className="container-custom text-center">
-          <h2 className="text-3xl font-black text-white mb-4">Inizia con una consulenza gratuita</h2>
+          <h2 className="text-3xl font-black text-white mb-4">Inizia con una consulenza</h2>
           <p className="text-white/80 mb-8">Parla con il nostro team e scopri come possiamo proteggerti.</p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/preventivo" className="btn-primary text-lg px-8 py-4">

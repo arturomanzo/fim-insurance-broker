@@ -64,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/soluzioni/cyber-risk`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/soluzioni/flotta-aziendale`, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/soluzioni/stabilimenti-balneari`, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${BASE_URL}/soluzioni/aziende-agricole`, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/soluzioni/affitti-brevi-litorale-pontino`, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/soluzioni/scuole`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/soluzioni/scuole/affidamento-diretto-brokeraggio`, changeFrequency: 'yearly', priority: 0.7 },
@@ -93,6 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/trasparenza`, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${BASE_URL}/reclami`, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${BASE_URL}/analizza-polizza`, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${BASE_URL}/verifica-requisiti`, changeFrequency: 'monthly', priority: 0.85 },
   ]
 
   const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
@@ -103,7 +105,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPages: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
-    ...(lastModifiedOf(post.date) ?? {}),
+    // L'ultima modifica vera, se l'articolo è stato corretto dopo l'uscita.
+    ...(lastModifiedOf(post.updatedDate ?? post.date) ?? {}),
     changeFrequency: 'monthly',
     priority: 0.6,
   }))

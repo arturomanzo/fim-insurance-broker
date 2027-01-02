@@ -80,11 +80,14 @@ export function hasAdminTokenFormat(token: string): boolean {
 export function verifyAdminPassword(input: string): boolean {
   const password = process.env.ADMIN_PASSWORD || ''
   if (!password) return false
-  // Constant-time comparison to prevent timing attacks
-  if (input.length !== password.length) return false
-  let diff = 0
-  for (let i = 0; i < input.length; i++) {
-    diff |= input.charCodeAt(i) ^ password.charCodeAt(i)
+  // Confronto a tempo costante. Niente uscita anticipata sulla lunghezza: diceva
+  // quanto è lunga la password (revisione di sicurezza del 07/12/2026). Si scorre
+  // sempre la stringa più lunga e la differenza di lunghezza entra nel risultato.
+  // Niente node:crypto: questo file lo importa anche il middleware (runtime edge).
+  const len = Math.max(input.length, password.length)
+  let diff = input.length ^ password.length
+  for (let i = 0; i < len; i++) {
+    diff |= (input.charCodeAt(i) || 0) ^ (password.charCodeAt(i) || 0)
   }
   return diff === 0
 }

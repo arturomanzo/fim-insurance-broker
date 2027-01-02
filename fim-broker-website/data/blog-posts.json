@@ -1,6 +1,419 @@
 {
   "posts": [
     {
+      "slug": "rc-professionale-agenti-immobiliari-mediatori-2026",
+      "title": "RC professionale per agenti immobiliari: l'obbligo, le sanzioni e cosa guardare davvero in polizza",
+      "excerpt": "Chi esercita la mediazione deve avere una garanzia assicurativa per i rischi professionali: senza, la sanzione è prevista dalla legge. Vediamo come è fatta una polizza che regge davvero quando arriva la richiesta di risarcimento.",
+      "category": "Professionisti",
+      "date": "28 Dicembre 2026",
+      "readTime": "7 min",
+      "image": "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "L'obbligo nasce dalla legge sulla mediazione, non dal contratto con l'agenzia",
+          "body": "L'art. 3, comma 5-bis della L. 39/1989 stabilisce che per esercitare l'attività di mediazione serve idonea garanzia assicurativa per i rischi professionali, e che chi media senza è punito con una sanzione da 3.000 a 5.000 euro. È un requisito di esercizio: riguarda chi è iscritto e opera, a prescindere dalla forma con cui lavora, da solo o dentro una struttura più grande. Chi collabora in affiliazione farebbe bene a verificare per iscritto se è nominativamente incluso nella polizza della casa madre o se deve avere la propria."
+        },
+        {
+          "heading": "Il rischio vero del mediatore è l'informazione sbagliata, non l'incidente",
+          "body": "Nella mediazione immobiliare il danno quasi mai è materiale: è patrimoniale. Una difformità urbanistica non segnalata, una visura catastale letta male, un'ipoteca o un pignoramento non rilevati, una metratura riportata in modo errato nella proposta, una caparra incassata e gestita male. Il cliente che scopre il problema dopo il rogito chiede i danni al venditore, al notaio e all'agente, e la provvigione già incassata diventa il primo importo contestato. La polizza di RC professionale serve a rispondere di questo, non del cliente che scivola in ufficio: quella è un'altra garanzia.",
+          "list": [
+            "Omessa verifica di conformità urbanistica e catastale",
+            "Errori o omissioni nella visura ipotecaria e nei vincoli sull'immobile",
+            "Dati errati in annunci, proposte di acquisto e preliminari",
+            "Gestione di caparre e somme ricevute dai clienti",
+            "Richieste di restituzione o riduzione della provvigione a titolo di danno"
+          ]
+        },
+        {
+          "heading": "Claims made, retroattività e postuma: qui si decide se la polizza serve o no",
+          "body": "Quasi tutte le RC professionali operano a richiesta fatta: contano la data in cui il danneggiato presenta la richiesta di risarcimento e la validità della polizza in quel momento, non la data in cui hai commesso l'errore. Per questo pesano due clausole. La retroattività, che stabilisce da quando indietro sono coperti i comportamenti professionali, e la garanzia postuma, che tiene aperta la copertura per le richieste che arrivano dopo la cessazione dell'attività. Se cambi compagnia e la nuova polizza ha retroattività limitata, resta scoperto il periodo in mezzo: va verificato prima di firmare, non dopo."
+        },
+        {
+          "heading": "Massimale, franchigia e perimetro delle attività",
+          "body": "Il massimale va calibrato sul valore medio degli immobili che tratti, perché il danno patrimoniale contestato tende a seguire il prezzo dell'operazione, non il tuo fatturato. Controlla poi la franchigia per sinistro, se è fissa o in percentuale, e se esiste un limite di indennizzo per anno assicurativo che si consuma con il primo sinistro. Attenzione al perimetro delle attività dichiarate: se affianchi alla mediazione la gestione di locazioni, l'amministrazione di immobili per conto terzi o consulenze tecniche, devono essere scritte nella descrizione del rischio, altrimenti la compagnia può contestare che quell'attività non era assicurata. Dolo e atti volontariamente contrari alla legge restano sempre fuori, in qualsiasi contratto."
+        },
+        {
+          "heading": "Quando ti arriva una lettera di contestazione",
+          "body": "L'avviso di sinistro va dato alla compagnia nei termini previsti dal contratto: l'art. 1913 del Codice Civile indica tre giorni da quando l'assicurato ne ha conoscenza, ma non è una norma inderogabile e le polizze professionali fissano spesso un termine diverso. Conta la data in cui ricevi la prima richiesta, anche solo una PEC dell'avvocato di controparte, non quella in cui ricevi la citazione. Non rispondere nel merito e non riconoscere responsabilità prima di aver avvisato: l'ammissione fatta per buona fede può complicare la gestione. Conserva tutto il fascicolo dell'operazione, perché la tua difesa si costruisce sui documenti che hai consegnato e fatto firmare."
+        },
+        {
+          "heading": "Parlane con FIM prima del prossimo rinnovo",
+          "body": "FIM Insurance Broker ha sede a Cisterna di Latina ed è iscritta al RUI Sez. B n. B000405449. Lavoriamo come broker: leggiamo la polizza che hai già, verifichiamo retroattività, postuma, massimale e attività dichiarate, e confrontiamo le soluzioni delle compagnie con cui lavoriamo sulla base delle tue reali esigenze. Se gestisci compravendite, locazioni o immobili per conto terzi, portaci il contratto in corso e il tipo di operazioni che tratti: da lì si capisce se la copertura regge."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "slug": "assicurazione-eventi-sagre-manifestazioni-pubbliche-2026",
+      "title": "Assicurare una sagra, una festa patronale o un evento pubblico: chi risponde e come ci si copre",
+      "excerpt": "Chi organizza una manifestazione aperta al pubblico risponde dei danni a partecipanti, volontari e terzi. Vediamo quali responsabilità nascono davvero e quali coperture servono prima di montare il primo gazebo.",
+      "category": "Aziendale",
+      "date": "15 Dicembre 2026",
+      "readTime": "7 min",
+      "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "Chi risponde quando, durante l'evento, qualcuno si fa male",
+          "body": "L'organizzatore ha in custodia l'area, le strutture montate, i palchi, le transenne, i cavi stesi a terra. L'articolo 2051 del Codice Civile dice che ciascuno è responsabile del danno cagionato dalle cose che ha in custodia, salvo che provi il caso fortuito: tradotto, se una persona inciampa in una prolunga o viene colpita da un pannello che cede, tocca all'organizzatore dimostrare che si è trattato di un evento imprevedibile e inevitabile. Non basta dire che l'area era stata affittata o che il montaggio era stato affidato a una ditta esterna. La responsabilità verso il danneggiato resta in capo a chi l'evento lo ha organizzato, poi semmai si discute di rivalsa."
+        },
+        {
+          "heading": "Il punto che molti comitati scoprono tardi: l'articolo 38 del Codice Civile",
+          "body": "Gran parte delle sagre e delle feste in Italia è organizzata da comitati, pro loco e associazioni non riconosciute. Per queste realtà l'articolo 38 del Codice Civile stabilisce che i terzi possono rivalersi sul fondo comune, ma che delle obbligazioni rispondono anche personalmente e solidalmente le persone che hanno agito in nome e per conto dell'associazione. Significa che il presidente del comitato e chi ha firmato i contratti possono essere chiamati a rispondere con il proprio patrimonio. È la ragione per cui la polizza di responsabilità civile dell'ente, con massimali coerenti con l'affluenza attesa, non è un adempimento formale ma la difesa economica di chi firma."
+        },
+        {
+          "heading": "I volontari non sono terzi qualunque",
+          "body": "Chi presta servizio ai banchi, in cucina o al parcheggio è un volontario, e il Codice del Terzo settore (D.Lgs. 117/2017, art. 18) impone agli enti che se ne avvalgono di assicurarli contro gli infortuni, le malattie connesse all'attività e per la responsabilità civile verso terzi. Il comma 2 dello stesso articolo apre ai meccanismi assicurativi semplificati, cioè alle polizze anche numeriche, che per una manifestazione di pochi giorni sono spesso la forma più gestibile. Attenzione a due dettagli: l'elenco dei volontari va tenuto aggiornato e la copertura infortuni va distinta dalla RC, perché rispondono a due bisogni diversi. Se l'evento ospita attività sportive dilettantistiche con tesserati, resta poi l'obbligo assicurativo previsto dall'art. 51 della Legge 289/2002 per morte e invalidità permanente, che è cosa a sé.",
+          "list": [
+            "Elenco nominativo o numerico dei volontari impiegati, con le giornate di servizio",
+            "Copertura infortuni per chi opera ai banchi, in cucina, al montaggio e allo smontaggio",
+            "Responsabilità civile verso terzi per i danni che il volontario causa durante l'attività",
+            "Verifica separata degli obblighi per eventuali tesserati sportivi coinvolti"
+          ]
+        },
+        {
+          "heading": "Le coperture che si affiancano alla RC organizzatore",
+          "body": "La responsabilità civile è il perno, ma raramente basta da sola. Se si somministrano alimenti e bevande entra in gioco il rischio di intossicazione, che va espressamente richiamato in polizza perché il danno si manifesta dopo l'evento. Se si noleggiano palchi, tensostrutture, luminarie o attrezzature, va valutata una copertura sui beni di terzi in consegna o custodia, perché il contratto di noleggio di solito scarica su chi li riceve danni e furti. Chi monta su un edificio esistente, poi, tenga presente che il proprietario risponde ai sensi dell'articolo 2053 del Codice Civile per i danni da rovina della costruzione: è una responsabilità diversa, che va chiarita per iscritto prima di iniziare.",
+          "list": [
+            "Somministrazione di alimenti e bevande, con estensione ai danni che si manifestano dopo la manifestazione",
+            "Beni di terzi noleggiati o ricevuti in consegna: palchi, impianti audio, gazebo, giochi gonfiabili",
+            "Danni a cose di terzi sulle quali si lavora, tipicamente pavimentazioni, facciate e impianti",
+            "Incendio e danni all'area o ai locali concessi dal Comune o da un privato",
+            "Annullamento o rinvio della manifestazione, valutato caso per caso in base alle spese già sostenute"
+          ]
+        },
+        {
+          "heading": "Quello che il Comune chiede e quello che serve davvero",
+          "body": "Per ottenere l'autorizzazione il Comune richiede quasi sempre un certificato di assicurazione con massimale minimo e, spesso, l'indicazione dell'ente come assicurato aggiuntivo o la rinuncia alla rivalsa nei suoi confronti. Rispettare il massimale richiesto dal bando non significa aver dimensionato bene la copertura: una manifestazione con migliaia di presenze, fuochi d'artificio o attività per bambini espone a sinistri che un massimale da bando copre solo in parte. Il massimale va ragionato sull'affluenza, sul tipo di attività e sul numero di postazioni, non sul modulo da allegare alla pratica. Vale anche il contrario: pagare per garanzie che l'evento non attiva è denaro speso male."
+        },
+        {
+          "heading": "Parliamone prima di aprire le iscrizioni",
+          "body": "FIM Insurance Broker, con sede a Cisterna di Latina e iscrizione al RUI Sez. B n. B000405449, lavora accanto a comitati, pro loco, associazioni e imprese che organizzano eventi aperti al pubblico. Portaci il programma della manifestazione, l'affluenza stimata, l'elenco delle attività e le richieste assicurative del Comune: ricostruiamo chi risponde di cosa e costruiamo la copertura su quel perimetro, verificando anche i contratti con fornitori e concedenti dell'area. Il momento giusto per farlo è quando il programma è ancora modificabile, non la settimana prima."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "slug": "assicurazione-flotte-aziendali-parco-veicoli-2026",
+      "title": "Assicurazione flotte aziendali: come gestire il parco veicoli senza buchi di copertura",
+      "excerpt": "Dalla scelta fra polizze singole e contratto di flotta alla gestione delle classi di merito quando un mezzo si vende o si sostituisce: quello che un'impresa con più veicoli deve tenere sotto controllo.",
+      "category": "Aziendale",
+      "date": "7 Dicembre 2026",
+      "readTime": "7 min",
+      "image": "https://images.unsplash.com/photo-1552581234-26160f608093?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "Quando ha senso parlare di flotta e non di singole polizze",
+          "body": "Non esiste una soglia di legge che trasformi un gruppo di veicoli in una flotta: è una scelta contrattuale. Le compagnie applicano condizioni di flotta quando i mezzi intestati alla stessa impresa superano un certo numero, che varia da compagnia a compagnia, e in cambio chiedono una gestione unitaria delle scadenze e della sinistrosità. Il vantaggio pratico sta nel governo amministrativo: una sola scadenza, un solo interlocutore, un solo conteggio dei sinistri. Il rovescio è che la sinistrosità viene valutata sull'insieme, quindi un paio di annate pesanti si riflettono su tutti i mezzi al rinnovo."
+        },
+        {
+          "heading": "L'RC auto resta obbligatoria, ma non su tutto",
+          "body": "L'obbligo di assicurazione per la responsabilità civile dei veicoli è disciplinato dal titolo X del Codice delle Assicurazioni Private (D.Lgs. 209/2005). Dopo il D.Lgs. 184/2023, che ha recepito la Direttiva (UE) 2021/2118, l'art. 122 CAP lega l'obbligo al veicolo a prescindere dal terreno su cui si trova e dal fatto che sia fermo o in movimento, comprese le zone ad accesso ristretto. La Legge 34/2026 ha poi inserito nell'art. 122-bis alcune deroghe: carrelli non immatricolati che lavorano in aree aziendali, veicoli usati solo in zone non accessibili al pubblico di aree ferroviarie, portuali e aeroportuali, macchine agricole non immatricolate o prive di certificato di idoneità che operano solo in fondi agricoli o spazi non accessibili al pubblico. In tutti questi casi la deroga vale a condizione che esista comunque una copertura di responsabilità civile verso terzi diversa da quella obbligatoria: toglierla e basta significa restare scoperti sul danno, che è l'esatto contrario dell'obiettivo."
+        },
+        {
+          "heading": "Le garanzie che decidono quanto ti costa fermare un mezzo",
+          "body": "Sull'RC auto si discute poco perché è obbligatoria; il vero perimetro di una flotta si gioca sulle garanzie accessorie, che vanno dimensionate sul ruolo che il veicolo ha nel ciclo produttivo. Un furgone attrezzato fermo per un furto non è un problema di valore del mezzo, è un problema di lavori che slittano. Leggi sempre le franchigie, gli scoperti e i limiti di indennizzo garanzia per garanzia, perché è lì che si decide se un sinistro medio lo paga la compagnia o l'impresa.",
+          "list": [
+            "Incendio e furto, con attenzione a come vengono trattati gli allestimenti e le attrezzature fisse",
+            "Kasko o collisione, da valutare in base all'età e al valore commerciale dei mezzi",
+            "Cristalli ed eventi atmosferici, le voci che generano il maggior numero di aperture sinistro",
+            "Infortuni del conducente, che copre chi guida anche quando la responsabilità è sua",
+            "Assistenza stradale e veicolo sostitutivo, da calibrare sui tempi di fermo che l'attività può sopportare",
+            "Tutela legale circolazione, disciplinata dagli artt. 164 e 173 del Codice delle Assicurazioni Private"
+          ]
+        },
+        {
+          "heading": "Classi di merito, vendite e sostituzioni: dove si perde valore",
+          "body": "L'art. 134, comma 3, del Codice delle Assicurazioni Private stabilisce che la classe di merito si riferisce al proprietario del veicolo: per un'impresa questo significa che il merito maturato resta patrimonio aziendale e va gestito. Il Regolamento IVASS 58/2026, all'art. 10 lett. e), consente di mantenere la stessa classe sul nuovo veicolo dimostrando vendita, demolizione, furto denunciato, cessazione della circolazione, esportazione o conto vendita del precedente. In caso di cessazione documentata del rischio, l'art. 8 prevede che l'ultimo attestato valga cinque anni dalla scadenza del contratto, con dichiarazione di mancato utilizzo se passano più di quindici giorni dalla scadenza. Quando vendi un mezzo, poi, l'art. 171 CAP ti lascia tre strade a scelta irrevocabile: risoluzione con rimborso del rateo, cessione del contratto all'acquirente o sostituzione con un altro veicolo. Scegliere senza sapere cosa comporta è il modo più rapido per buttare via anni di buona sinistrosità."
+        },
+        {
+          "heading": "La gestione ordinaria vale quanto il contratto",
+          "body": "Una flotta richiede procedure, non solo polizze. L'art. 143 CAP prevede la denuncia di sinistro con il modulo di constatazione amichevole, e l'art. 1913 del Codice Civile fissa l'avviso entro tre giorni da quando l'assicurato ha avuto conoscenza del fatto, salvo termine diverso previsto in contratto: vale la pena verificare cosa dice la tua polizza e istruire gli autisti di conseguenza. Tieni aggiornato l'elenco dei mezzi, con targhe, allestimenti e valori, perché una variazione non comunicata si scopre al momento peggiore. Se nella flotta ci sono veicoli elettrici o mezzi speciali, controlla come vengono trattate batterie, cavi di ricarica e attrezzature installate."
+        },
+        {
+          "heading": "Parliamone prima del rinnovo, non dopo",
+          "body": "FIM Insurance Broker, con sede a Cisterna di Latina e iscritta al RUI Sez. B n. B000405449, segue imprese con parchi veicoli di dimensioni diverse: analizziamo l'elenco dei mezzi, lo storico dei sinistri e le condizioni in corso prima di proporre qualsiasi soluzione, come prevede l'art. 119-ter del Codice delle Assicurazioni Private sulla raccolta di richieste ed esigenze. Come broker lavoriamo dalla parte tua, non della compagnia, e la differenza si vede soprattutto quando c'è un sinistro aperto da gestire. Portaci libretti, scadenze e attestati: da lì si capisce se la copertura attuale regge o dove va corretta."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "slug": "rc-professionale-amministratore-condominio-2026",
+      "title": "RC professionale dell'amministratore di condominio: cosa copre davvero la polizza",
+      "excerpt": "La polizza dell'amministratore non è un dettaglio burocratico da esibire in assemblea: definisce chi paga quando un errore di gestione si trasforma in una richiesta di risarcimento. Vediamo come funziona e dove si inceppa.",
+      "category": "Professionisti",
+      "date": "30 Novembre 2026",
+      "readTime": "7 min",
+      "image": "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "Da dove nasce la richiesta di polizza",
+          "body": "L'articolo 1129 del Codice Civile stabilisce che l'assemblea può subordinare la nomina dell'amministratore alla presentazione di una polizza individuale di responsabilità civile per gli atti compiuti nell'esercizio del mandato. La stessa norma aggiunge che, in caso di lavori straordinari deliberati dal condominio, il massimale va adeguato. Non è quindi un obbligo che scatta in automatico per tutti: diventa vincolante quando l'assemblea lo chiede, ed è una richiesta che oggi viene posta con crescente frequenza. In pratica, chi amministra senza copertura rischia di trovarsi escluso dal rinnovo e, soprattutto, di rispondere con il proprio patrimonio."
+        },
+        {
+          "heading": "Quali errori generano una richiesta di risarcimento",
+          "body": "La responsabilità dell'amministratore nasce quasi sempre da una condotta gestionale, non da un evento fisico. Un termine processuale lasciato scadere, una delibera attuata male, un'omessa manutenzione segnalata e mai girata all'assemblea, un pagamento effettuato senza copertura in cassa: sono tutte situazioni in cui il condominio o un singolo condomino può chiedere conto del danno. La polizza di RC professionale interviene su questo terreno, cioè sui danni patrimoniali cagionati a terzi per colpa nell'esecuzione dell'incarico.",
+          "list": [
+            "Errori nella gestione contabile e nella rendicontazione",
+            "Omessa o tardiva esecuzione di delibere assembleari",
+            "Mancata convocazione nei termini o vizi procedurali",
+            "Ritardi nella denuncia di un sinistro alla compagnia del condominio",
+            "Omessa vigilanza su adempimenti amministrativi e fiscali del condominio"
+          ]
+        },
+        {
+          "heading": "La polizza dell'amministratore non è quella del condominio",
+          "body": "Sono due contratti distinti e coprono rischi diversi. La polizza globale fabbricati risponde dei danni che il condominio, come custode e proprietario, causa a terzi: il cornicione che si stacca rientra nell'articolo 2051 del Codice Civile sul danno da cosa in custodia e, quando si tratta di rovina dell'edificio, nell'articolo 2053. La RC professionale dell'amministratore risponde invece dell'errore di chi gestisce, ed è lui il soggetto assicurato. Confondere le due coperture significa scoprire tardi che per una certa richiesta non c'è nessuna garanzia attivabile."
+        },
+        {
+          "heading": "Le clausole che decidono se sarai coperto",
+          "body": "Quasi tutte le polizze di responsabilità professionale operano in regime claims made: conta la richiesta di risarcimento ricevuta durante la vigenza del contratto, non solo la data dell'errore. Vanno quindi lette con attenzione la retroattività, cioè fino a quando indietro nel tempo risalgono i fatti coperti, e la postuma, che protegge le richieste che arrivano dopo la cessazione dell'incarico. Un amministratore che cambia compagnia senza verificare la retroattività può restare scoperto proprio sugli anni di gestione più esposti.",
+          "list": [
+            "Data di retroattività e continuità con la polizza precedente",
+            "Copertura postuma in caso di cessazione dell'attività",
+            "Massimale per sinistro e per anno assicurativo",
+            "Franchigie e scoperti sui danni patrimoniali",
+            "Estensione ai collaboratori e ai dipendenti dello studio",
+            "Inclusione o meno delle sanzioni e degli oneri di difesa"
+          ]
+        },
+        {
+          "heading": "Massimale e lavori straordinari",
+          "body": "Il massimale va rapportato al numero di condomini amministrati, al valore degli immobili e soprattutto agli importi dei cantieri in corso. Un intervento di rifacimento della facciata o di adeguamento dell'impianto termico sposta l'esposizione in modo sensibile, ed è per questo che la norma chiede l'adeguamento del massimale quando l'assemblea delibera lavori straordinari. L'adeguamento va documentato e portato in assemblea: serve all'amministratore quanto al condominio. Verificare il massimale solo alla scadenza annuale, quando il cantiere è già aperto, è un errore che costa caro."
+        },
+        {
+          "heading": "Prima di firmare, fatti leggere il contratto",
+          "body": "Il premio di una RC professionale dipende dal numero di condomini gestiti, dalla struttura dello studio, dal massimale scelto, dalla retroattività richiesta e dall'eventuale sinistrosità pregressa. Sono variabili che si valutano insieme, non su un preventivo scaricato online. FIM Insurance Broker, con sede a Cisterna di Latina e iscrizione al RUI sezione B n. B000405449, lavora come intermediario indipendente: analizziamo l'incarico, confrontiamo le condizioni disponibili sul mercato e ti spieghiamo cosa resta fuori prima della firma. Scrivici o fissa un appuntamento: portaci la polizza che hai oggi e il verbale dell'ultima assemblea, partiamo da lì."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "slug": "assicurazione-infortuni-artigiani-autonomi-2026",
+      "title": "Infortuni dell'artigiano e dell'autonomo: dove arriva l'INAIL e dove serve una polizza",
+      "excerpt": "L'artigiano titolare è assicurato all'INAIL, ma l'indennità parte dopo i primi giorni e copre solo una parte del reddito. Vediamo cosa resta scoperto e come si costruisce una polizza infortuni su misura per chi lavora in proprio.",
+      "category": "Professionisti",
+      "date": "23 Novembre 2026",
+      "readTime": "7 min",
+      "image": "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "L'artigiano titolare è già assicurato, ma non come pensa",
+          "body": "Il Testo unico infortuni, il D.P.R. 1124/1965, all'art. 4, primo comma, n. 3, mette fra le persone assicurate «gli artigiani, che prestano abitualmente opera manuale nelle rispettive imprese». Quindi il titolare che lavora in bottega o in cantiere è dentro la tutela pubblica, non solo i suoi dipendenti. Il punto è un altro: quella tutela è costruita sul reddito perso e sul danno permanente, non sul fatturato di un'impresa che si ferma quando si ferma chi la manda avanti."
+        },
+        {
+          "heading": "I primi giorni e la percentuale: due buchi che si sentono",
+          "body": "L'art. 68 del D.P.R. 1124/1965 dice che l'indennità per inabilità temporanea assoluta decorre dal quarto giorno successivo a quello dell'infortunio ed è pari al 60% della retribuzione giornaliera, che sale al 75% dal novantunesimo giorno. Tradotto: i primi giorni restano a carico di chi si è fatto male, e anche dopo l'indennizzo non copre l'intero reddito. Per un autonomo che non ha un sostituto in grado di tenere aperta l'attività, quella differenza pesa su rate, affitto del laboratorio, leasing del mezzo e fornitori, che nel frattempo non si fermano."
+        },
+        {
+          "heading": "Il danno permanente sotto una certa soglia non viene indennizzato",
+          "body": "Sul permanente la regola è nell'art. 13 del D.Lgs. 38/2000: le menomazioni di grado pari o superiore al 6% e inferiore al 16% sono indennizzate in capitale, dal 16% in rendita. Sotto il 6% il danno biologico non viene indennizzato. Per un falegname o un elettricista, una lesione a una mano che resta sotto quella soglia può comunque cambiare il modo di lavorare per sempre, senza dare diritto a nulla."
+        },
+        {
+          "heading": "Cosa guardo quando costruisco una polizza infortuni per chi lavora in proprio",
+          "body": "Una polizza infortuni individuale interviene con capitali propri, indipendenti dall'INAIL, e si può tarare sull'attività reale. Le voci su cui si decide davvero sono poche, ma vanno lette una per una sulle condizioni, non sul depliant.",
+          "list": [
+            "Capitale per invalidità permanente e tabella usata per calcolarla",
+            "Franchigia sull'invalidità permanente e presenza di eventuali scoperti",
+            "Diaria giornaliera da ricovero, da gesso o da inabilità temporanea, con il numero di giorni massimo",
+            "Estensione o meno agli infortuni avvenuti in ambito extraprofessionale e nel tragitto",
+            "Rimborso delle spese di cura conseguenti all'infortunio",
+            "Descrizione esatta della professione dichiarata, perché da lì dipende la valutazione del rischio"
+          ]
+        },
+        {
+          "heading": "Attenzione a cosa non è un infortunio",
+          "body": "La polizza infortuni risponde a eventi fortuiti, violenti ed esterni: la malattia, il mal di schiena che arriva negli anni, l'ernia che si manifesta senza un evento traumatico di regola seguono logiche diverse e vanno verificate caso per caso nelle condizioni. Chi lavora in proprio e vuole protezione anche sul fermo da malattia deve valutare una copertura distinta o una garanzia aggiuntiva, quando disponibile. È la parte che genera più contestazioni al momento del sinistro, e si risolve solo leggendo prima il testo, non dopo."
+        },
+        {
+          "heading": "Parliamone prima, non dopo l'infortunio",
+          "body": "FIM Insurance Broker, con sede a Cisterna di Latina e iscritta al RUI Sez. B n. B000405449, lavora come intermediario indipendente: raccogliamo le sue esigenze, confrontiamo le soluzioni disponibili sui nostri mandati e le spieghiamo per iscritto cosa è coperto e cosa no. Se è artigiano, commerciante o lavoratore autonomo, ci porti la sua posizione INAIL e una descrizione concreta di come lavora: da lì si costruisce la copertura. Ci contatti per una consulenza senza impegno."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "slug": "assicurazione-interruzione-attivita-business-interruption-2026",
+      "title": "Interruzione di attività: la perdita che la polizza incendio non ti paga",
+      "excerpt": "Dopo un incendio o un allagamento la compagnia ricostruisce il capannone e sostituisce i macchinari, ma i mesi di fermo restano a carico tuo. La garanzia di interruzione di attività serve esattamente a coprire quel buco.",
+      "category": "Aziendale",
+      "date": "16 Novembre 2026",
+      "readTime": "7 min",
+      "image": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "Il danno materiale è solo metà del conto",
+          "body": "Quando brucia un reparto produttivo o un temporale allaga il magazzino, l'imprenditore pensa subito al valore di quello che ha perso: muri, impianti, macchinari, merce. Quella parte la gestisce la polizza incendio, che indennizza il bene secondo le somme e le condizioni pattuite. Il problema arriva dopo, nei mesi in cui l'azienda è ferma o lavora a metà regime: gli stipendi vanno pagati lo stesso, i canoni di locazione e di leasing scadono comunque, i costi fissi non si fermano insieme alla produzione. Se in polizza non hai una garanzia dedicata, quella perdita resta integralmente tua."
+        },
+        {
+          "heading": "Come è costruita la garanzia",
+          "body": "L'interruzione di attività, o business interruption, interviene quando un danno materiale indennizzabile ai sensi della polizza blocca o riduce l'attività. Le compagnie la propongono in due forme principali e la differenza non è di dettaglio, perché cambia come si calcola l'indennizzo e quanto serve dimostrare dopo il sinistro.",
+          "list": [
+            "Diaria giornaliera: un importo fisso per ogni giorno di fermo, entro un numero massimo di giorni. Semplice da liquidare, ma copre solo se l'importo pattuito è vicino alla perdita reale.",
+            "Margine di contribuzione: si indennizza la perdita di margine lordo più i costi fissi che continuano a maturare, entro il periodo di indennizzo scelto. Richiede documentazione contabile, ma segue l'andamento vero dell'azienda.",
+            "Maggiori costi di esercizio: le spese sostenute per limitare il fermo, come l'affitto di un capannone provvisorio o il ricorso a terzisti."
+          ]
+        },
+        {
+          "heading": "Il periodo di indennizzo è la scelta che pesa di più",
+          "body": "Il periodo di indennizzo è il numero di mesi durante i quali la compagnia riconosce la perdita. Va stimato sul tempo reale di rientro alla normalità, non su quello di ricostruzione dell'immobile: dopo un incendio serve la perizia, poi la rimozione delle macerie, i permessi, la ricostruzione, la rimessa in funzione degli impianti e infine il recupero della clientela andata altrove. Un'impresa con macchinari su misura, con tempi di consegna lunghi, può avere bisogno di un orizzonte ben più ampio di sei mesi. Scegliere un periodo troppo corto significa trovarsi scoperti proprio nella fase in cui i costi continuano e i ricavi non sono ancora tornati."
+        },
+        {
+          "heading": "Fermi senza incendio: il punto da chiarire in fase di trattativa",
+          "body": "Molte interruzioni nascono fuori dalle mura aziendali: il fornitore chiave che si blocca, il cliente strategico che non può ricevere, un blackout prolungato, un attacco informatico che ferma gestionale e linea di produzione. Queste ipotesi non rientrano automaticamente nella business interruption classica, che quasi sempre presuppone un danno materiale diretto ai beni assicurati. Esistono estensioni specifiche, come la contingent business interruption sui fornitori, e la business interruption da evento cyber, che normalmente vive dentro una polizza cyber e non dentro l'incendio. Vanno chieste, lette e quantificate una per una."
+        },
+        {
+          "heading": "Il rapporto con l'obbligo catastrofale",
+          "body": "L'art. 1, commi 101 e seguenti della L. 213/2023 impone alle imprese iscritte al registro delle imprese di assicurare terreni, fabbricati, impianti, macchinari e attrezzature contro sismi, alluvioni, frane, inondazioni ed esondazioni, al valore di ricostruzione a nuovo o costo di rimpiazzo. L'obbligo riguarda i beni, non la perdita di reddito: aver adempiuto non significa aver coperto il fermo che segue un'alluvione. Le imprese agricole dell'art. 2135 c.c. restano fuori dall'obbligo per effetto del comma 111, con rinvio al Fondo mutualistico istituito dall'art. 1, c. 515 della L. 234/2021. Chi vuole tutelare anche i mesi di inattività dopo un evento catastrofale deve verificare se e come la garanzia di interruzione segue gli stessi eventi."
+        },
+        {
+          "heading": "Gli errori che si pagano al momento della liquidazione",
+          "body": "Il primo è sottostimare la somma assicurata: se il margine lordo dichiarato è inferiore a quello reale, in molti contratti scatta la proporzionale e l'indennizzo si riduce. Il secondo è non aggiornare i valori dopo una crescita del fatturato o un nuovo investimento produttivo. Il terzo riguarda la denuncia: l'art. 1913 c.c. fissa il termine di tre giorni da quando il sinistro è avvenuto o l'assicurato ne ha avuto conoscenza, e poiché non è una norma inderogabile il contratto può prevedere un termine diverso, quindi va letto. Conservare contabilità, ordini e documenti di trasporto dei mesi precedenti è ciò che rende dimostrabile la perdita davanti al perito."
+        },
+        {
+          "heading": "Parliamone sui tuoi numeri",
+          "body": "Dimensionare una garanzia di interruzione di attività significa partire dal bilancio, dai costi fissi e dai tempi tecnici di ripartenza della tua azienda, non da un modello standard. FIM Insurance Broker, con sede a Cisterna di Latina e iscritta al RUI Sez. B n. B000405449, lavora come broker: analizza il rischio, confronta le soluzioni di mercato disponibili e ti spiega per iscritto cosa è coperto e cosa no. Portaci la polizza che hai già e il bilancio dell'ultimo esercizio: da lì si capisce in mezz'ora dove sei esposto."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "slug": "classe-di-merito-attestato-rischio-regolamento-ivass-58-2026",
+      "title": "Classe di merito e attestato di rischio: cosa cambia con il Regolamento IVASS 58/2026",
+      "excerpt": "La classe di merito segue il proprietario del veicolo, non l'automobilista in generale. Il Regolamento IVASS n. 58 del 10 febbraio 2026 ha riordinato attestato di sinistralità, passaggi in famiglia e conservazione della classe: ecco come usarli bene.",
+      "category": "Auto",
+      "date": "9 Novembre 2026",
+      "readTime": "6 min",
+      "image": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "La classe di merito è legata al proprietario, non al guidatore",
+          "body": "È il punto che genera più discussioni al momento del preventivo. L'art. 134, comma 3, del Codice delle Assicurazioni Private (D.Lgs. 209/2005) stabilisce che la classe di merito si riferisce al proprietario del veicolo. Chi guida abitualmente l'auto può incidere sul premio, perché le compagnie applicano parametri sul conducente, ma la storia assicurativa maturata resta attaccata a chi il veicolo lo possiede. Capirlo prima di intestare una vettura a un figlio o a un familiare evita scelte difficili da correggere dopo."
+        },
+        {
+          "heading": "Cosa ha messo in ordine il Regolamento IVASS 58/2026",
+          "body": "Il Regolamento IVASS n. 58 del 10 febbraio 2026 disciplina le informazioni aggiuntive dell'attestazione di sinistralità pregressa previste dal Regolamento (UE) 2024/1855 e introduce la classe di merito di conversione universale. Due regole operative vanno conosciute: l'art. 8 prevede che, in caso di cessazione documentata del rischio, l'ultimo attestato resti utilizzabile per cinque anni dalla scadenza del contratto; se però sono trascorsi più di quindici giorni dalla scadenza, serve la dichiarazione di mancato utilizzo del veicolo. Sono adempimenti formali, ma senza di essi la compagnia non può riconoscere la classe maturata.",
+          "list": [
+            "Attestato valido cinque anni dalla scadenza del contratto, con cessazione del rischio documentata",
+            "Oltre quindici giorni dalla scadenza: necessaria la dichiarazione di mancato utilizzo",
+            "Informazioni aggiuntive sull'attestazione secondo il Regolamento (UE) 2024/1855",
+            "Classe di merito di conversione universale per confrontare le posizioni"
+          ]
+        },
+        {
+          "heading": "Passaggi in famiglia e nuovo veicolo",
+          "body": "L'art. 10 del Regolamento 58/2026 elenca i casi in cui la classe può essere trasferita o conservata. La lettera c) riguarda il passaggio fra coniugi, uniti civilmente e conviventi. La lettera e) consente di mantenere la stessa classe sul nuovo veicolo se si dimostra che il precedente è stato venduto, demolito, rubato con denuncia, esportato, dato in conto vendita o ne è cessata la circolazione. Il filo conduttore è sempre lo stesso: la documentazione. Senza il documento che prova la cessazione del rischio, la classe non si sposta."
+        },
+        {
+          "heading": "Quando vendi l'auto: le tre strade dell'art. 171 CAP",
+          "body": "La vendita del veicolo non fa sparire da sola il contratto. L'art. 171 del Codice delle Assicurazioni Private riconosce al venditore una scelta irrevocabile fra tre opzioni: risolvere il contratto con rimborso del rateo, cedere la polizza all'acquirente o sostituire il veicolo assicurato con un altro. Resta l'obbligo di avvisare, e sul nuovo veicolo la copertura decorre dal nuovo certificato. Se si sceglie la cessione del contratto, l'art. 10 lett. k) del Regolamento 58/2026 prevede che il cessionario mantenga la classe fino alla scadenza e poi passi alla CU 14, mentre il cedente la conserva per la validità dell'attestato."
+        },
+        {
+          "heading": "Gli errori che si pagano al rinnovo",
+          "body": "Il danno tipico non nasce da un sinistro, ma da un documento mancante o da una scelta fatta in fretta allo sportello della motorizzazione. Un veicolo venduto senza regolarizzare la posizione assicurativa, un attestato lasciato scadere oltre i termini, un'intestazione decisa solo per ragioni fiscali: tutte situazioni che possono costringere a ripartire da una classe meno favorevole. Prima di firmare un passaggio di proprietà o disdire una polizza, vale la pena verificare che effetto avrà sulla storia assicurativa."
+        },
+        {
+          "heading": "Parliamone prima, non dopo",
+          "body": "FIM Insurance Broker, con sede a Cisterna di Latina e iscritta al RUI Sez. B n. B000405449, affianca privati e piccole imprese nella gestione delle posizioni RC auto, dalla singola vettura alle flotte aziendali. Prima di vendere, intestare o rottamare un veicolo, portaci i documenti e vediamo insieme come conservare la classe e quale assetto contrattuale regge meglio. Scrivici o fissa un appuntamento: l'analisi delle tue esigenze precede sempre la proposta, come richiede l'art. 119-ter del Codice delle Assicurazioni Private."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
+      "slug": "colpa-grave-docenti-personale-ata-polizza",
+      "title": "Colpa grave di docenti e personale ATA: quando paghi di tasca tua",
+      "excerpt": "L'obbligo di polizza del 2027 riguarda chi gestisce soldi pubblici. Docenti e collaboratori scolastici però rispondono già oggi per colpa grave nella vigilanza.",
+      "seoTitle": "Colpa grave docenti e ATA: serve una polizza?",
+      "seoDescription": "Chi vigila sugli alunni risponde verso l'amministrazione per colpa grave. Come funziona la rivalsa, quanto si rischia e cosa guardare in una polizza.",
+      "category": "Guide",
+      "date": "7 Novembre 2026",
+      "readTime": "4 min",
+      "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&q=80&fit=crop&auto=format",
+      "aiAssisted": true,
+      "sections": [
+        {
+          "heading": "L'obbligo del 2027 non è per te. Il rischio sì",
+          "body": "Dal 1° gennaio 2027 chi gestisce risorse pubbliche deve avere una polizza per la colpa grave: lo prevede il comma 4-bis dell'art. 1 della L. 20/1994, che il D.L. 200/2025 fa partire da quella data. Nelle scuole la regola pesa soprattutto su Dirigente e DSGA, che firmano spese e contratti, e a loro abbiamo dedicato una guida a parte. Un docente o un collaboratore scolastico che non gestisce soldi, per come è scritta la legge, quell'obbligo non ce l'ha. Il rischio di pagare di tasca propria però c'era prima del 2027 e resta dopo. Ha un nome preciso, colpa grave, e quasi sempre nasce dalla stessa cosa: la vigilanza sugli alunni. Vediamo come funziona, quanto si rischia e cosa controllare prima di decidere se assicurarsi."
+        },
+        {
+          "heading": "Come un infortunio in cortile diventa un conto personale",
+          "body": "Si parte dall'art. 2048 c.c.: chi insegna risponde del danno che l'allievo causa mentre è sotto la sua vigilanza, e se ne libera solo provando di non aver potuto impedire il fatto. Nella scuola statale, però, di regola la famiglia fa causa all'amministrazione e non all'insegnante. L'art. 61 della L. 312/1980 stabilisce che l'amministrazione prende il posto del personale nelle cause promosse dai terzi. La stessa norma dice che il personale direttivo, docente, educativo e non docente risponde verso l'amministrazione solo per dolo o colpa grave nella vigilanza. I collaboratori scolastici, quindi, ci sono dentro quanto i docenti. Il percorso tipico è questo: la famiglia ottiene il risarcimento dall'amministrazione, poi la Procura della Corte dei conti valuta se chi doveva vigilare ha commesso una colpa grave. Se la risposta è sì, apre un'azione di responsabilità contro la persona."
+        },
+        {
+          "heading": "Dalla ricreazione alla gita",
+          "body": "I momenti in cui la vigilanza si allenta sono quasi sempre gli stessi, e chi lavora a scuola li conosce bene. Non tutti finiscono davanti alla Corte dei conti: perché succeda servono un danno che l'amministrazione ha pagato e un comportamento che il giudice considera gravemente negligente, non una distrazione qualsiasi. Se hai un incarico che comporta di gestire risorse, come una commissione acquisti, leggi anche la guida per Dirigente e DSGA: lì le regole cambiano.",
+          "list": [
+            "Cambio d'ora, ricreazione e uscita, quando la classe resta qualche minuto senza un adulto",
+            "Uscite didattiche e viaggi d'istruzione, dove la vigilanza dura tutto il giorno",
+            "Palestra e laboratori, con attrezzi, macchine e sostanze da maneggiare",
+            "Corridoi, bagni e ingressi affidati ai collaboratori scolastici",
+            "Beni e attrezzature avuti in consegna e poi danneggiati o persi"
+          ]
+        },
+        {
+          "heading": "Quanto si rischia davvero",
+          "body": "Davanti alla Corte dei conti si risponde personalmente e solo per dolo o colpa grave (art. 1, comma 1, L. 20/1994). Dopo la riforma del 2026 la legge fissa anche un tetto: per la colpa grave il responsabile paga al massimo il 30 per cento del danno accertato, e comunque non più del doppio della sua retribuzione lorda annua. Il tetto non vale per il dolo, che nessuna polizza copre. Il diritto al risarcimento si prescrive in cinque anni dal fatto, quindi la richiesta può arrivare quando la gita è un ricordo lontano. Un esempio, costruito per spiegare il meccanismo e non preso da un caso reale: un alunno si fa male seriamente durante un'uscita didattica, l'amministrazione risarcisce la famiglia e la Procura contesta all'insegnante accompagnatore di aver lasciato il gruppo senza sorveglianza. Se la Corte riconosce la colpa grave, il conto resta a lui, entro quei limiti. In più ci sono avvocato e consulenti, che servono dall'invito a dedurre in poi anche quando alla fine la colpa grave non viene riconosciuta."
+        },
+        {
+          "heading": "La polizza della scuola non basta",
+          "body": "Quasi ogni istituto ha una polizza integrativa, che di solito protegge gli alunni e la responsabilità civile della scuola verso i terzi. È utile, ma copre un'altra cosa. La colpa grave che ti contesta la Corte dei conti è una responsabilità tua verso l'amministrazione, e si copre con una polizza intestata a te. Molti sindacati della scuola includono una copertura nella tessera: prima di comprarne un'altra, leggi quella, perché a volte basta e a volte copre solo le spese legali. Queste sono le righe che guardiamo per prime.",
+          "list": [
+            "Che cosa è assicurato: la responsabilità amministrativa per colpa grave verso l'amministrazione, non soltanto la RC verso terzi",
+            "Il ruolo: docente, educatore o collaboratore scolastico, più gli incarichi aggiuntivi, dichiarati per iscritto",
+            "Retroattività: con cinque anni di prescrizione, una polizza che parte da oggi lascia scoperti i fatti degli anni scorsi",
+            "Garanzia postuma, per la pensione o il passaggio a un'altra amministrazione",
+            "Spese di difesa davanti alla Corte dei conti, con il loro limite",
+            "Esclusioni: dolo, fatti già noti al momento della firma, attività fuori dal servizio"
+          ]
+        },
+        {
+          "heading": "Mandaci la polizza che hai",
+          "body": "Se lavori in una scuola, come docente, educatore o collaboratore scolastico, mandaci la polizza che hai già, anche quella compresa nella tessera sindacale. FIM Insurance Broker, iscritta al RUI Sez. B n. B000405449, la legge per intero e ti dice per iscritto che cosa copre, che cosa no e se ha senso cercare un'alternativa sul mercato. La lettura non ti costa nulla. Se hai incarichi con deleghe di spesa, le regole che valgono dal 2027 le trovi nella guida per Dirigente e DSGA, nella sezione Istituti scolastici di fimbroker.it. Scrivici a info@fimbroker.it o chiamaci al +39 06 96883381."
+        }
+      ]
+    },
+    {
+      "slug": "imprese-agricole-rischi-catastrofali-coperture-2026",
+      "title": "Imprese agricole e rischi catastrofali: fuori dall'obbligo, non fuori dal rischio",
+      "excerpt": "Le imprese agricole sono escluse dall'obbligo di polizza catastrofale previsto per le altre imprese iscritte al registro delle imprese. Questo non significa che gelate, alluvioni e grandine non le riguardino: cambia solo chi deve decidere come proteggersi.",
+      "category": "Aziendale",
+      "date": "2 Novembre 2026",
+      "readTime": "7 min",
+      "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1200&q=80&fit=crop&auto=format",
+      "sections": [
+        {
+          "heading": "L'obbligo catastrofale c'è, ma l'agricoltura ne è fuori",
+          "body": "L'art. 1, commi 101 e seguenti della L. 213/2023 impone alle imprese iscritte al registro delle imprese di assicurare terreni, fabbricati, impianti, macchinari e attrezzature contro sismi, alluvioni, frane, inondazioni ed esondazioni. Il comma 111 esclude però le imprese agricole come definite dall'art. 2135 c.c., e rinvia al Fondo mutualistico nazionale istituito dall'art. 1, c. 515 della L. 234/2021, gestito da ISMEA. Il punto che vedo trascurato in azienda è un altro: esclusione dall'obbligo non vuol dire che il danno, quando arriva, lo paghi qualcun altro."
+        },
+        {
+          "heading": "Il Fondo mutualistico copre le produzioni, non il resto",
+          "body": "Il Fondo istituito dalla legge di bilancio 2022 riguarda i danni catastrofali meteoclimatici alle produzioni agricole causati da alluvione, gelo o brina e siccità. Sono tre eventi e un oggetto preciso: la produzione. Il capannone, la serra, il magazzino, la cella frigorifera, il trattore, l'impianto fotovoltaico sul tetto della stalla restano fuori da quel perimetro e vanno protetti con contratti separati, se si vuole che siano protetti.",
+          "list": [
+            "produzioni in campo: perimetro del Fondo mutualistico",
+            "fabbricati rurali e serre: da valutare con una polizza property",
+            "macchine e attrezzature agricole: coperture incendio, furto, danni accidentali",
+            "scorte e prodotto stoccato: capitolo a sé, spesso dimenticato in polizza"
+          ]
+        },
+        {
+          "heading": "Attenzione a chi è davvero impresa agricola",
+          "body": "Il comma 111 rinvia all'art. 2135 c.c.: coltivazione del fondo, selvicoltura, allevamento e attività connesse. Molte realtà oggi hanno una parte di attività che agricola non è, o lavorano attraverso una società diversa dall'azienda agricola: una società che trasforma e commercializza, una immobiliare che possiede i capannoni, una srl di servizi conto terzi. In quei casi l'esclusione va verificata soggetto per soggetto, perché l'obbligo segue l'impresa iscritta al registro, e il comma 102 prevede che dell'inadempimento si tenga conto nell'assegnazione di contributi pubblici."
+        },
+        {
+          "heading": "I rischi che l'obbligo non nomina",
+          "body": "L'obbligo parla di sismi, alluvioni, frane, inondazioni ed esondazioni. In un'azienda agricola ci sono altri eventi che l'elenco non nomina e che vanno guardati comunque: la grandine su serre e colture protette, il vento forte che scoperchia, l'incendio di un mezzo o di un deposito. Poi c'è la responsabilità civile, che in agricoltura ha due fronti specifici: il danno causato dagli animali, che l'art. 2052 c.c. mette a carico del proprietario o di chi se ne serve salvo il caso fortuito, e il danno da cose in custodia dell'art. 2051 c.c., che tocca recinzioni, cancelli, fossi e strade poderali. La Legge 34/2026 ha poi inserito nell'art. 122-bis del Codice delle Assicurazioni Private una deroga all'RC auto per le macchine agricole non immatricolate o prive di certificato di idoneità che operano solo in fondi agricoli o spazi non accessibili al pubblico, ma a condizione che esista una responsabilità civile verso terzi diversa da quella obbligatoria: se quella copertura in azienda non c'è, la deroga non vi serve a niente."
+        },
+        {
+          "heading": "Come impostiamo l'analisi, concretamente",
+          "body": "Si parte dai valori: quanto vale ricostruire i fabbricati, quanto vale il parco macchine, quanto prodotto avete mediamente in magazzino a fine stagione. Poi si guardano le esposizioni del territorio, perché una pianura con reticolo idrografico vicino e una collina non pongono lo stesso problema. Solo a quel punto ha senso parlare di franchigie, scoperti e limiti di indennizzo, che sono la parte del contratto dove si decide davvero quanto riceverete."
+        },
+        {
+          "heading": "Parliamone prima della prossima stagione",
+          "body": "FIM Insurance Broker ha sede a Cisterna di Latina ed è iscritta al RUI alla Sez. B con il n. B000405449: lavoriamo come broker, quindi dalla parte di chi si assicura, confrontando le soluzioni disponibili sul mercato e leggendo le esclusioni insieme a voi prima della firma. Se gestite un'azienda agricola o una società collegata e non avete chiaro cosa sia coperto e cosa no, portateci le polizze in essere e la visura: ne ricaviamo una mappa delle scoperture in un incontro. Scriveteci o chiamateci per fissare un appuntamento."
+        }
+      ],
+      "aiAssisted": true
+    },
+    {
       "slug": "rc-patrimoniale-obbligatoria-2027-dipendenti-pubblici",
       "title": "RC patrimoniale obbligatoria dal 2027: cosa cambia per chi gestisce soldi pubblici",
       "excerpt": "Dal 1° gennaio 2027 chi gestisce risorse pubbliche deve avere una polizza per la colpa grave. Chi riguarda, chi la paga e cosa guardare nel contratto.",
@@ -210,6 +623,8 @@
       "slug": "assicurazione-inquilino-rischio-locativo-ricorso-terzi-2026",
       "title": "Assicurazione per chi vive in affitto: rischio locativo e ricorso terzi vicini",
       "excerpt": "Chi abita in una casa in affitto risponde dei danni all'immobile e può essere chiamato a rispondere anche verso i vicini. Ecco come funzionano rischio locativo e ricorso terzi, e cosa serve davvero a un inquilino.",
+      "seoTitle": "Assicurazione inquilino: rischio locativo",
+      "seoDescription": "In affitto rispondi dei danni alla casa e verso i vicini. Come funzionano rischio locativo e ricorso terzi e cosa serve davvero a un inquilino.",
       "category": "Casa",
       "date": "19 Ottobre 2026",
       "readTime": "6 min",
@@ -428,6 +843,8 @@
       "slug": "polizze-fideiussorie-cauzioni-imprese-2026",
       "title": "Polizze fideiussorie e cauzioni: come funzionano davvero per una PMI",
       "excerpt": "La cauzione assicurativa non è una polizza che ti risarcisce: è una garanzia che il tuo assicuratore presta a un terzo per conto tuo. Capire questa differenza evita brutte sorprese quando la garanzia viene escussa.",
+      "seoTitle": "Polizze fideiussorie e cauzioni per PMI",
+      "seoDescription": "La cauzione non risarcisce te: garantisce un terzo per conto tuo. Come funziona, le clausole da leggere prima della gara e gli errori più comuni.",
       "category": "Aziendale",
       "date": "14 Settembre 2026",
       "readTime": "7 min",
@@ -525,8 +942,9 @@
       "excerpt": "Quando una piccola impresa dipende da una o due persone chiave, la loro inabilità o morte può bloccare tutto. Ecco come funziona la polizza key man e perché vale la pena valutarla.",
       "category": "Aziendale",
       "date": "31 Agosto 2026",
+      "updatedDate": "2 Novembre 2026",
       "readTime": "6 min",
-      "image": "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=1200&q=80&fit=crop&auto=format",
+      "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80&fit=crop&auto=format",
       "sections": [
         {
           "heading": "Il problema che molti titolari ignorano finché non si presenta",
@@ -546,7 +964,7 @@
         },
         {
           "heading": "Cosa non copre e dove si nascondono le esclusioni",
-          "body": "Una polizza key man non è un salvagente universale. Le esclusioni più comuni riguardano le malattie preesistenti non dichiarate in fase di sottoscrizione, i periodi di carenza per alcune patologie, e le cause di invalidità che non raggiungono la soglia contrattuale di inabilità permanente. Su quest'ultimo punto bisogna fare attenzione: alcune polizze liquidano solo dall'invalidità totale e permanente al 100%, il che nella pratica è rarissimo. È molto più utile una polizza che preveda una scala di liquidazione proporzionale alla percentuale di invalidità, a partire da una soglia ragionevole. Un'altra cosa che vedo spesso trascurata è la clausola di decadenza per mancato aggiornamento del beneficiario: se l'assetto societario cambia e la polizza resta intestata alla vecchia struttura, in caso di sinistro si apre un problema serio. Queste sono le cose che si chiariscono prima, non dopo.",
+          "body": "Una polizza key man non è un salvagente universale. Le esclusioni più comuni riguardano le malattie preesistenti non dichiarate in fase di sottoscrizione, i periodi di carenza per alcune patologie, e le cause di invalidità che non raggiungono la soglia contrattuale di inabilità permanente. Su quest'ultimo punto bisogna fare attenzione: alcune polizze liquidano solo dall'invalidità totale e permanente al 100%, il che nella pratica è rarissimo. È molto più utile una polizza che preveda una scala di liquidazione proporzionale alla percentuale di invalidità, a partire da una soglia ragionevole. Un'altra clausola da non trascurare è quella di decadenza per mancato aggiornamento del beneficiario: se l'assetto societario cambia e la polizza resta intestata alla vecchia struttura, in caso di sinistro si apre un problema serio. Queste sono le cose che si chiariscono prima, non dopo.",
           "list": [
             "Malattie preesistenti non dichiarate: esclusione quasi sempre presente",
             "Invalidità parziale sotto soglia contrattuale: verifica come è costruita la scala di liquidazione",
@@ -556,7 +974,7 @@
         },
         {
           "heading": "Come affrontare il tema in azienda senza creare allarmismo",
-          "body": "Uno dei motivi per cui questa polizza si sottoscrive poco non è il costo, ma il fatto che nessuno vuole sedersi a parlare dello scenario in cui il titolare muore o non può più lavorare. Capisco la resistenza, ma nella mia esperienza chi lo fa affronta il tema in modo pragmatico, come un qualunque altro rischio d'impresa. Se vuoi valutare se la tua struttura ha una dipendenza critica da una o più persone e capire se esiste uno strumento assicurativo adatto, contattami: analizziamo insieme la situazione senza impegno, e se non c'è nulla di utile da fare te lo dico."
+          "body": "Uno dei motivi per cui questa polizza si sottoscrive poco non è il costo, ma il fatto che nessuno vuole sedersi a parlare dello scenario in cui il titolare muore o non può più lavorare. Capisco la resistenza, ma è un rischio d'impresa come gli altri, e si affronta allo stesso modo: con i numeri davanti. Se vuoi valutare se la tua struttura ha una dipendenza critica da una o più persone e capire se esiste uno strumento assicurativo adatto, contattami: analizziamo insieme la situazione senza impegno, e se non c'è nulla di utile da fare te lo dico."
         }
       ],
       "aiAssisted": true
@@ -569,6 +987,7 @@
       "author": "arturo-manzo",
       "aiAssisted": true,
       "date": "27 Agosto 2026",
+      "updatedDate": "28 Ottobre 2026",
       "readTime": "8 min",
       "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -609,7 +1028,7 @@
         },
         {
           "heading": "Chi la paga e come si sceglie",
-          "body": "Nella scuola statale la polizza integrativa la pagano quasi sempre le famiglie, con un contributo volontario deliberato dal Consiglio d'Istituto e comunicato con una circolare: è una spesa di pochi euro per alunno che va tenuta distinta dalle quote obbligatorie. La compagnia la sceglie l'istituto, come ente pubblico, con una procedura ad evidenza pubblica: determina del Dirigente, capitolato, offerte a confronto. Ed è qui che la differenza fra una polizza buona e una polizza qualunque si decide, perché le compagnie rispondono al capitolato che ricevono. Un capitolato che chiede il massimale per la responsabilità civile e dimentica la tabella delle microinvalidità, la cumulabilità fra infortuni e responsabilità civile o l'estensione ai percorsi scuola-lavoro produce una polizza che copre bene i casi rari e male quelli di tutti i giorni. Un broker iscritto al RUI può affiancare la scuola in questo lavoro, dalla lettura delle polizze in corso alla relazione comparativa delle offerte, ed è remunerato dalla provvigione compresa nel premio, dichiarata al contraente: per l'istituto non c'è un costo. La scelta finale resta sempre della scuola."
+          "body": "Nella scuola statale la polizza integrativa la pagano quasi sempre le famiglie, con un contributo volontario deliberato dal Consiglio d'Istituto e comunicato con una circolare: è una spesa di pochi euro per alunno che va tenuta distinta dalle quote obbligatorie. La compagnia la sceglie l'istituto, come ente pubblico, con una procedura ad evidenza pubblica: determina del Dirigente, capitolato, offerte a confronto. Ed è qui che la differenza fra una polizza buona e una polizza qualunque si decide, perché le compagnie rispondono al capitolato che ricevono. Un capitolato che chiede il massimale per la responsabilità civile e dimentica la tabella delle microinvalidità, la cumulabilità fra infortuni e responsabilità civile o l'estensione ai percorsi scuola-lavoro produce una polizza che copre bene i casi rari e male quelli di tutti i giorni. Un broker iscritto al RUI può affiancare la scuola in questo lavoro, dalla lettura delle polizze in corso alla relazione comparativa delle offerte, ed è remunerato dalla provvigione compresa nel premio, dichiarata al contraente. La scelta finale resta sempre della scuola."
         },
         {
           "heading": "Le domande da fare prima del prossimo rinnovo",
@@ -625,7 +1044,7 @@
         },
         {
           "heading": "In pratica",
-          "body": "La tutela INAIL strutturale è una buona notizia e toglie alla scuola il rischio più grave, l'infortunio con postumi seri. Lascia però scoperto tutto il resto: le microinvalidità, le spese che la famiglia anticipa, i giorni di gesso, gli occhiali, la responsabilità civile della scuola e dei docenti, il tragitto quotidiano, i viaggi all'estero. La polizza integrativa non è un doppione dell'INAIL, è il pezzo che lo completa. Per gli istituti scolastici FIM ha un Dipartimento Scuole dedicato, che parte da una lettura scritta e gratuita delle polizze in corso: la trovate su fimbroker.it/soluzioni/scuole."
+          "body": "La tutela INAIL strutturale è una buona notizia e toglie alla scuola il rischio più grave, l'infortunio con postumi seri. Lascia però scoperto tutto il resto: le microinvalidità, le spese che la famiglia anticipa, i giorni di gesso, gli occhiali, la responsabilità civile della scuola e dei docenti, il tragitto quotidiano, i viaggi all'estero. La polizza integrativa non è un doppione dell'INAIL, è il pezzo che lo completa. Per gli istituti scolastici FIM ha un Dipartimento Scuole dedicato, che parte da una lettura scritta delle polizze in corso: la trovate su fimbroker.it/soluzioni/scuole."
         }
       ]
     },
@@ -635,6 +1054,7 @@
       "excerpt": "Sei proprietario di un appartamento, un negozio o un capannone? Scopri perché la polizza di responsabilità civile per immobili è una protezione che molti sottovalutano, e come scegliere quella giusta.",
       "category": "Casa",
       "date": "24 Agosto 2026",
+      "updatedDate": "22 Novembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -696,7 +1116,7 @@
         },
         {
           "heading": "Perché affidarsi a FIM Insurance Broker per proteggere il tuo immobile",
-          "body": "FIM Insurance Broker, con sede a Cisterna di Latina, offre consulenza indipendente a privati e imprese di tutta Italia nella scelta delle coperture assicurative più adatte al proprio patrimonio immobiliare. Non rappresentiamo una sola compagnia: confrontiamo il mercato per trovare la soluzione con il miglior rapporto qualità-prezzo, spiegando in modo chiaro cosa è coperto e cosa no. Che tu sia proprietario di un monolocale, di un intero stabile o di un capannone commerciale, il nostro team è a disposizione per un'analisi gratuita della tua situazione. Contattaci oggi stesso: un risarcimento non coperto può costare decine di volte il premio di una buona polizza annuale."
+          "body": "FIM Insurance Broker, con sede a Cisterna di Latina, offre consulenza indipendente a privati e imprese di tutta Italia nella scelta delle coperture assicurative più adatte al proprio patrimonio immobiliare. Non rappresentiamo una sola compagnia: confrontiamo le offerte di più compagnie su garanzie, esclusioni e premio, spiegando in modo chiaro cosa è coperto e cosa no. Che tu sia proprietario di un monolocale, di un intero stabile o di un capannone commerciale, il nostro team è a disposizione per un'analisi gratuita della tua situazione. Contattaci oggi stesso: un risarcimento non coperto può costare decine di volte il premio di una buona polizza annuale."
         }
       ],
       "aiAssisted": true
@@ -707,6 +1127,7 @@
       "excerpt": "Pratichi sport amatoriale o gestisci un'associazione sportiva? Scopri a cosa serve una polizza RC sportiva e come tutelarti da rischi spesso sottovalutati.",
       "category": "Vita",
       "date": "17 Agosto 2026",
+      "updatedDate": "22 Novembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -755,7 +1176,7 @@
         },
         {
           "heading": "Quanto Costa e Come Scegliere la Polizza Giusta",
-          "body": "Il costo di una RC sportiva per un privato amatoriale varia a seconda dello sport praticato, del massimale scelto e dell'eventuale abbinamento con la garanzia infortuni. Per le ASD e SSD i premi sono naturalmente più strutturati e dipendono dal numero di tesserati, dalla disciplina sportiva e dal fatturato dell'associazione. Sport ad alto rischio come equitazione, arti marziali, sport motoristici o sci alpino prevedono premi più elevati rispetto ad attività a rischio contenuto come yoga o ginnastica dolce. La variabile più importante non è però il prezzo, ma la congruità delle coperture rispetto al rischio reale: un massimale troppo basso potrebbe lasciarti comunque esposto. Affidati a un broker indipendente come FIM Insurance Broker, che può confrontare le offerte di più compagnie e trovare il miglior rapporto qualità-prezzo per le tue esigenze.",
+          "body": "Il costo di una RC sportiva per un privato amatoriale varia a seconda dello sport praticato, del massimale scelto e dell'eventuale abbinamento con la garanzia infortuni. Per le ASD e SSD i premi sono naturalmente più strutturati e dipendono dal numero di tesserati, dalla disciplina sportiva e dal fatturato dell'associazione. Sport ad alto rischio come equitazione, arti marziali, sport motoristici o sci alpino prevedono premi più elevati rispetto ad attività a rischio contenuto come yoga o ginnastica dolce. La variabile più importante non è però il prezzo, ma la congruità delle coperture rispetto al rischio reale: un massimale troppo basso potrebbe lasciarti comunque esposto. Affidati a un broker indipendente come FIM Insurance Broker, che può confrontare le offerte di più compagnie e spiegarti dove cambiano garanzie, esclusioni e premio.",
           "list": [
             "RC sportiva privata: il premio cresce con il rischio della disciplina",
             "Polizza infortuni sportiva: si può abbinare alla RC",
@@ -764,8 +1185,8 @@
           ]
         },
         {
-          "heading": "Richiedi una Consulenza Gratuita con FIM Insurance Broker",
-          "body": "Che tu sia uno sportivo amatoriale che vuole dormire sonni tranquilli, il presidente di una ASD che deve adeguarsi agli obblighi di legge, o un personal trainer che opera in proprio, FIM Insurance Broker è il tuo punto di riferimento a Cisterna di Latina e online su tutto il territorio nazionale. Come broker indipendente, non rappresentiamo una singola compagnia ma lavoriamo nell'interesse esclusivo del cliente, confrontando le proposte delle compagnie con cui lavoriamo. Contattaci per una consulenza gratuita: analizzeremo la tua situazione specifica e ti proporremo una copertura su misura, con condizioni che leggiamo insieme prima della firma."
+          "heading": "Richiedi una consulenza a FIM Insurance Broker",
+          "body": "Che tu sia uno sportivo amatoriale che vuole dormire sonni tranquilli, il presidente di una ASD che deve adeguarsi agli obblighi di legge, o un personal trainer che opera in proprio, FIM Insurance Broker è il tuo punto di riferimento a Cisterna di Latina e online su tutto il territorio nazionale. Come broker indipendente, non rappresentiamo una singola compagnia ma lavoriamo nell'interesse esclusivo del cliente, confrontando le proposte delle compagnie con cui lavoriamo. Contattaci per una consulenza: analizzeremo la tua situazione specifica e ti proporremo una copertura su misura, con condizioni che leggiamo insieme prima della firma."
         }
       ],
       "aiAssisted": true
@@ -776,6 +1197,7 @@
       "excerpt": "La responsabilità civile verso i dipendenti è uno dei rischi più sottovalutati dalle piccole imprese italiane. Scopri come funziona la polizza RC Datori di Lavoro e perché serve alla tua azienda nel 2026.",
       "category": "Aziendale",
       "date": "10 Agosto 2026",
+      "updatedDate": "26 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -834,8 +1256,8 @@
           ]
         },
         {
-          "heading": "Agisci Ora: Consulenza Gratuita con FIM Insurance Broker",
-          "body": "Se sei un imprenditore, un artigiano o un professionista con dipendenti e non hai ancora verificato la tua esposizione al rischio RCO, è il momento giusto per farlo. FIM Insurance Broker, con sede a Cisterna di Latina, offre consulenze personalizzate gratuite per analizzare la situazione della tua azienda e individuare la soluzione assicurativa più efficace. Contattaci oggi stesso: il nostro team di esperti è a disposizione per rispondere a tutte le tue domande e supportarti in ogni fase della scelta e della gestione della polizza."
+          "heading": "Agisci ora: una consulenza con FIM Insurance Broker",
+          "body": "Se sei un imprenditore, un artigiano o un professionista con dipendenti e non hai ancora verificato la tua esposizione al rischio RCO, è il momento giusto per farlo. FIM Insurance Broker, con sede a Cisterna di Latina, offre consulenze personalizzate per analizzare la situazione della tua azienda e individuare la soluzione assicurativa più efficace. Contattaci oggi stesso: il nostro team di esperti è a disposizione per rispondere a tutte le tue domande e supportarti in ogni fase della scelta e della gestione della polizza."
         }
       ],
       "aiAssisted": true
@@ -846,6 +1268,7 @@
       "excerpt": "La responsabilità civile professionale in ambito sanitario è obbligatoria per legge e protegge la carriera di medici, infermieri e operatori sanitari. Scopri come funziona, cosa copre e come scegliere la polizza giusta nel 2026.",
       "category": "Aziendale",
       "date": "3 Agosto 2026",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "8 min",
       "image": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -900,7 +1323,7 @@
         },
         {
           "heading": "Come Scegliere la Polizza RC Medica Giusta: I Consigli di FIM",
-          "body": "Scegliere la polizza RC medica più adatta non è un'operazione da affrontare da soli o semplicemente rinnovando il contratto dell'anno precedente senza una verifica approfondita. Il mercato assicurativo sanitario è in continua evoluzione e le offerte disponibili nel 2026 presentano differenze significative in termini di garanzie, esclusioni, massimali e condizioni di operatività. Un broker assicurativo indipendente come FIM Insurance Broker, a differenza di un agente monomandatario, può confrontare le proposte di più compagnie sulle stesse condizioni, senza essere vincolato agli interessi di un'unica compagnia. Ti invitiamo a contattare i nostri esperti per una consulenza gratuita e senza impegno: analizzeremo la tua attività professionale, identificheremo i rischi specifici della tua specializzazione e ti guideremo nella scelta della copertura ottimale, con la possibilità di abbinare alla RC medica anche polizze accessorie come la tutela legale avanzata e la protezione del reddito in caso di inabilità temporanea.",
+          "body": "Scegliere la polizza RC medica più adatta non è un'operazione da affrontare da soli o semplicemente rinnovando il contratto dell'anno precedente senza una verifica approfondita. Il mercato assicurativo sanitario è in continua evoluzione e le offerte disponibili nel 2026 presentano differenze significative in termini di garanzie, esclusioni, massimali e condizioni di operatività. Un broker assicurativo indipendente come FIM Insurance Broker, a differenza di un agente monomandatario, può confrontare le proposte di più compagnie sulle stesse condizioni, senza essere vincolato agli interessi di un'unica compagnia. Ti invitiamo a contattare i nostri esperti per una consulenza senza impegno: analizzeremo la tua attività professionale, identificheremo i rischi specifici della tua specializzazione e ti guideremo nella scelta della copertura ottimale, con la possibilità di abbinare alla RC medica anche polizze accessorie come la tutela legale avanzata e la protezione del reddito in caso di inabilità temporanea.",
           "list": [
             "Verifica che la polizza copra TUTTE le attività che svolgi (ambulatorio, domicilio, telemedicina)",
             "Confronta sempre almeno 3-4 proposte di compagnie diverse",
@@ -920,6 +1343,7 @@
       "excerpt": "Scopri come proteggere il tuo negozio o la tua piccola impresa dai rischi di furto, rapina e atti vandalici. Una guida completa per scegliere la copertura giusta nel 2026.",
       "category": "Aziendale",
       "date": "27 Luglio 2026",
+      "updatedDate": "22 Novembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -959,7 +1383,7 @@
         },
         {
           "heading": "Come si calcola il premio e quali fattori influenzano il costo",
-          "body": "Il costo di una polizza furto e rapina per un'attività commerciale varia in funzione di numerosi fattori che le compagnie assicurative valutano in fase di assunzione del rischio. In generale, un'attività dotata di impianto antifurto certificato, cassaforte a norma e porte blindate beneficerà di premi sensibilmente più bassi rispetto a un locale privo di tali protezioni passive. La localizzazione geografica incide anch'essa: zone con maggiore incidenza di reati comportano premi più elevati. Richiedere più preventivi comparabili, con le stesse garanzie e massimali, è il modo migliore per trovare il miglior rapporto qualità-prezzo. FIM Insurance Broker, grazie all'accesso a un ampio panel di compagnie, è in grado di confrontare le offerte del mercato e identificare la soluzione più adatta per la tua specifica attività.",
+          "body": "Il costo di una polizza furto e rapina per un'attività commerciale varia in funzione di numerosi fattori che le compagnie assicurative valutano in fase di assunzione del rischio. In generale, un'attività dotata di impianto antifurto certificato, cassaforte a norma e porte blindate beneficerà di premi sensibilmente più bassi rispetto a un locale privo di tali protezioni passive. La localizzazione geografica incide anch'essa: zone con maggiore incidenza di reati comportano premi più elevati. Richiedere più preventivi comparabili, con le stesse garanzie e massimali, è il modo migliore per capire cosa stai pagando e per cosa. FIM Insurance Broker, grazie all'accesso a un ampio panel di compagnie, è in grado di confrontare le offerte del mercato e identificare la soluzione più adatta per la tua specifica attività.",
           "list": [
             "Tipologia di attività e merceologia trattata (alto valore = premio maggiore)",
             "Ubicazione e zona di rischio del locale",
@@ -988,6 +1412,7 @@
       "excerpt": "Possiedi una barca, un gommone o uno yacht? Scopri quali coperture sono obbligatorie per legge e quali sono indispensabili per navigare in totale sicurezza nel 2026.",
       "category": "Casa",
       "date": "20 Luglio 2026",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1045,7 +1470,7 @@
         },
         {
           "heading": "Perché Affidarti a FIM Insurance Broker per la Tua Polizza Nautica",
-          "body": "Navigare in modo sereno richiede una protezione su misura, e la scelta della polizza giusta non dovrebbe mai essere lasciata al caso o al prezzo più basso trovato online. FIM Insurance Broker, con sede a Cisterna di Latina e una profonda conoscenza del mercato assicurativo italiano, è il partner ideale per privati e armatori che vogliono una consulenza professionale e indipendente. Accedendo a un'ampia rete di compagnie assicurative specializzate, FIM analizza il tuo profilo di rischio, confronta le soluzioni disponibili e ti accompagna nella gestione di eventuali sinistri, garantendoti sempre il massimo della tutela al miglior costo. Contattaci oggi stesso per una consulenza gratuita e personalizzata: il mare ti aspetta, naviga protetto."
+          "body": "Navigare in modo sereno richiede una protezione su misura, e la scelta della polizza giusta non dovrebbe mai essere lasciata al caso o al prezzo più basso trovato online. FIM Insurance Broker, con sede a Cisterna di Latina e una profonda conoscenza del mercato assicurativo italiano, è il partner ideale per privati e armatori che vogliono una consulenza professionale e indipendente. Accedendo a un'ampia rete di compagnie assicurative specializzate, FIM analizza il tuo profilo di rischio, confronta le soluzioni disponibili e ti accompagna nella gestione di eventuali sinistri, garantendoti sempre il massimo della tutela al miglior costo. Contattaci oggi stesso per una consulenza personalizzata: il mare ti aspetta, naviga protetto."
         }
       ],
       "aiAssisted": true
@@ -1056,6 +1481,7 @@
       "excerpt": "Cani, gatti e altri animali domestici possono causare danni a persone e cose: scopri perché serve una polizza RC specifica nel 2026 e come scegliere la copertura giusta.",
       "category": "Vita",
       "date": "13 Luglio 2026",
+      "updatedDate": "22 Novembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1111,7 +1537,7 @@
         },
         {
           "heading": "Come Scegliere la Polizza Giusta e Perché Affidarsi a un Broker",
-          "body": "Sul mercato esistono numerose soluzioni assicurative per gli animali domestici, ma non tutte offrono lo stesso livello di protezione. Alcune polizze RC animali sono già incluse all'interno delle polizze casa multirischio, ma spesso con massimali molto bassi — a volte appena 50.000 o 100.000 euro — insufficienti per far fronte a sinistri gravi. Un broker assicurativo indipendente come FIM Insurance Broker è in grado di analizzare le tue esigenze specifiche, confrontare le offerte di diverse compagnie e individuare la soluzione con il miglior rapporto qualità-prezzo, senza essere vincolato a un unico prodotto o compagnia. Contattaci per una consulenza gratuita: proteggere il tuo animale e te stesso non è mai stato così semplice."
+          "body": "Sul mercato esistono numerose soluzioni assicurative per gli animali domestici, ma non tutte offrono lo stesso livello di protezione. Alcune polizze RC animali sono già incluse all'interno delle polizze casa multirischio, ma spesso con massimali molto bassi — a volte appena 50.000 o 100.000 euro — insufficienti per far fronte a sinistri gravi. Un broker assicurativo indipendente come FIM Insurance Broker è in grado di analizzare le tue esigenze specifiche, confrontare le offerte di diverse compagnie e mostrarti cosa cambia tra garanzie, esclusioni e premio, senza essere vincolato a un unico prodotto o compagnia. Contattaci per una consulenza: proteggere il tuo animale e te stesso non è mai stato così semplice."
         }
       ],
       "aiAssisted": true
@@ -1122,6 +1548,7 @@
       "excerpt": "Con l'aumento degli eventi climatici estremi in Italia, proteggere abitazione, auto e attività dai danni atmosferici è diventato essenziale. Scopri come funzionano le polizze per grandine, vento forte, alluvioni locali e altri fenomeni meteo nel 2026.",
       "category": "Casa",
       "date": "6 Luglio 2026",
+      "updatedDate": "22 Novembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1161,19 +1588,19 @@
         },
         {
           "heading": "Come scegliere la polizza giusta: franchigie, massimali e clausole da controllare",
-          "body": "Nella scelta di una polizza eventi atmosferici, tre elementi fanno la differenza tra una copertura efficace e una che delude al momento del sinistro. Il primo è la definizione contrattuale di 'evento atmosferico': verificate che comprenda esplicitamente grandine, vento, neve e fulmine, senza richiedere soglie di intensità difficili da certificare. Il secondo elemento è la franchigia: una franchigia troppo alta (ad esempio 10% del danno) può rendere la polizza quasi inutile per i sinistri di piccola o media entità. Il terzo aspetto riguarda i massimali: assicuratevi che il valore assicurato rifletta il reale costo di ricostruzione o sostituzione dei beni, aggiornato alle quotazioni attuali dei materiali da costruzione, che negli ultimi anni hanno subito importanti aumenti. FIM Insurance Broker offre una consulenza gratuita per analizzare la vostra esposizione al rischio atmosferico e confrontare le proposte delle compagnie con cui lavoriamo.",
+          "body": "Nella scelta di una polizza eventi atmosferici, tre elementi fanno la differenza tra una copertura efficace e una che delude al momento del sinistro. Il primo è la definizione contrattuale di 'evento atmosferico': verificate che comprenda esplicitamente grandine, vento, neve e fulmine, senza richiedere soglie di intensità difficili da certificare. Il secondo elemento è la franchigia: una franchigia troppo alta (ad esempio 10% del danno) può rendere la polizza quasi inutile per i sinistri di piccola o media entità. Il terzo aspetto riguarda i massimali: assicuratevi che il valore assicurato rifletta il reale costo di ricostruzione o sostituzione dei beni, aggiornato alle quotazioni attuali dei materiali da costruzione, che negli ultimi anni hanno subito importanti aumenti. FIM Insurance Broker offre una consulenza per analizzare la vostra esposizione al rischio atmosferico e confrontare le proposte delle compagnie con cui lavoriamo.",
           "list": [
             "Verificare la definizione precisa di 'evento atmosferico' nel contratto",
             "Controllare le soglie di intensità richieste per il riconoscimento del sinistro",
             "Scegliere franchigie compatibili con il proprio budget e tolleranza al rischio",
             "Adeguare i massimali al valore reale di ricostruzione aggiornato al 2026",
             "Valutare l'aggiunta della garanzia 'perdita di profitti' per le attività imprenditoriali",
-            "Confrontare più preventivi tramite un broker indipendente per ottenere il miglior rapporto qualità-prezzo"
+            "Confrontare più preventivi tramite un broker indipendente, guardando franchigie, limiti ed esclusioni oltre al premio"
           ]
         },
         {
           "heading": "Il legame con la polizza catastrofale obbligatoria per le imprese",
-          "body": "Dal 2025, con scadenze diverse secondo la dimensione, le imprese tenute all'iscrizione nel Registro delle imprese devono assicurare i beni aziendali contro sismi, alluvioni, frane, inondazioni ed esondazioni (L. 213/2023, art. 1, comma 101). Tuttavia, questa copertura obbligatoria non include necessariamente tutti gli eventi atmosferici: grandine intensa, vento forte e neve, pur causando danni ingenti, possono rientrare in una categoria distinta rispetto alle catastrofi naturali codificate dalla norma. È quindi importante non confondere i due prodotti e valutare, insieme al proprio broker, se la polizza catastrofale obbligatoria già sottoscritta lasci scoperti rischi atmosferici frequenti ma non catastrofali. FIM Insurance Broker supporta le imprese di Cisterna di Latina e del territorio pontino nell'analisi integrata dei rischi, per costruire un programma assicurativo completo, senza sovrapposizioni né lacune di copertura. Contattaci oggi per una consulenza personalizzata e gratuita."
+          "body": "Dal 2025, con scadenze diverse secondo la dimensione, le imprese tenute all'iscrizione nel Registro delle imprese devono assicurare i beni aziendali contro sismi, alluvioni, frane, inondazioni ed esondazioni (L. 213/2023, art. 1, comma 101). Tuttavia, questa copertura obbligatoria non include necessariamente tutti gli eventi atmosferici: grandine intensa, vento forte e neve, pur causando danni ingenti, possono rientrare in una categoria distinta rispetto alle catastrofi naturali codificate dalla norma. È quindi importante non confondere i due prodotti e valutare, insieme al proprio broker, se la polizza catastrofale obbligatoria già sottoscritta lasci scoperti rischi atmosferici frequenti ma non catastrofali. FIM Insurance Broker supporta le imprese di Cisterna di Latina e del territorio pontino nell'analisi integrata dei rischi, per costruire un programma assicurativo completo, senza sovrapposizioni né lacune di copertura. Contattaci oggi per una consulenza personalizzata."
         }
       ],
       "aiAssisted": true
@@ -1184,6 +1611,7 @@
       "excerpt": "Chi va a caccia deve avere per legge una polizza di responsabilità civile; per la pesca sportiva le regole sono regionali. Ecco cosa copre la polizza, da cosa dipende il premio e cosa controllare prima della stagione.",
       "category": "Vita",
       "date": "29 Giugno 2026",
+      "updatedDate": "27 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1232,7 +1660,7 @@
         },
         {
           "heading": "Errori da evitare e consigli pratici prima della stagione venatoria",
-          "body": "Molti cacciatori commettono l'errore di rinnovare la polizza automaticamente senza verificare se le condizioni siano ancora adeguate alle proprie esigenze, o di affidarsi esclusivamente alla polizza collettiva della federazione locale senza conoscerne i limiti. Prima dell'apertura della stagione venatoria — tradizionalmente fissata tra settembre e ottobre in molte regioni italiane — è buona norma ricontrollare massimali, esclusioni e validità territoriale della propria copertura. Allo stesso modo, chi pratica la pesca sportiva in trasferta, anche all'estero, deve assicurarsi che la polizza copra anche quei contesti. Contatta FIM Insurance Broker per una consulenza gratuita: analizzeremo la tua situazione e ti proporremo la soluzione assicurativa più adatta. La consulenza è gratuita: il nostro compenso è la provvigione compresa nel premio.",
+          "body": "Molti cacciatori commettono l'errore di rinnovare la polizza automaticamente senza verificare se le condizioni siano ancora adeguate alle proprie esigenze, o di affidarsi esclusivamente alla polizza collettiva della federazione locale senza conoscerne i limiti. Prima dell'apertura della stagione venatoria — tradizionalmente fissata tra settembre e ottobre in molte regioni italiane — è buona norma ricontrollare massimali, esclusioni e validità territoriale della propria copertura. Allo stesso modo, chi pratica la pesca sportiva in trasferta, anche all'estero, deve assicurarsi che la polizza copra anche quei contesti. Contatta FIM Insurance Broker per una consulenza: analizzeremo la tua situazione e ti proporremo la soluzione assicurativa più adatta. Il nostro compenso è la provvigione compresa nel premio.",
           "list": [
             "Non affidarti solo alla polizza base della federazione: verifica sempre i massimali",
             "Rinnova con anticipo e non a stagione già iniziata",
@@ -1250,6 +1678,7 @@
       "excerpt": "Se la tua azienda produce, assembla o distribuisce prodotti, sei esposto a rischi di responsabilità civile che possono costarti molto caro. Scopri come funziona la polizza RC Prodotti e perché nel 2026 è più importante che mai.",
       "category": "Aziendale",
       "date": "22 Giugno 2026",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1306,7 +1735,7 @@
         },
         {
           "heading": "Perché Affidarsi a un Broker Specializzato come FIM Insurance",
-          "body": "La RC Prodotti è una polizza altamente personalizzabile e tecnicamente complessa: le clausole di estensione, le franchigie, i sublimiti per singolo prodotto e le condizioni di territorialità variano enormemente da compagnia a compagnia. Affidarsi a un broker indipendente come FIM Insurance Broker, con sede a Cisterna di Latina e operativo su tutto il territorio nazionale, significa avere al proprio fianco un consulente che conosce il mercato assicurativo italiano ed europeo, che non è vincolato a una sola compagnia e che lavora nell'esclusivo interesse del cliente. Se gestisci un'impresa manifatturiera, artigianale o commerciale e non hai ancora verificato la tua esposizione al rischio da prodotto, contattaci oggi per una consulenza gratuita: analizzare il rischio prima che si verifichi un sinistro è sempre la scelta più intelligente — e meno costosa."
+          "body": "La RC Prodotti è una polizza altamente personalizzabile e tecnicamente complessa: le clausole di estensione, le franchigie, i sublimiti per singolo prodotto e le condizioni di territorialità variano enormemente da compagnia a compagnia. Affidarsi a un broker indipendente come FIM Insurance Broker, con sede a Cisterna di Latina e operativo su tutto il territorio nazionale, significa avere al proprio fianco un consulente che conosce il mercato assicurativo italiano ed europeo, che non è vincolato a una sola compagnia e che lavora nell'esclusivo interesse del cliente. Se gestisci un'impresa manifatturiera, artigianale o commerciale e non hai ancora verificato la tua esposizione al rischio da prodotto, contattaci oggi per una consulenza: analizzare il rischio prima che si verifichi un sinistro è sempre la scelta più intelligente — e meno costosa."
         }
       ]
     },
@@ -1364,7 +1793,7 @@
         },
         {
           "heading": "Scegli la Copertura Giusta con FIM Insurance Broker",
-          "body": "Proteggere la salute di tutta la famiglia con una sola polizza è possibile, ma richiede di confrontare con attenzione garanzie, massimali, carenze e trattamento fiscale tra le diverse compagnie. Come broker indipendente, FIM Insurance Broker non rappresenta una compagnia in particolare: analizziamo la composizione e le esigenze reali del tuo nucleo e selezioniamo per te la soluzione più equilibrata tra coperture e premio, spiegandoti in modo chiaro cosa è incluso, cosa è escluso e cosa puoi detrarre. Vuoi capire quale polizza sanitaria conviene davvero alla tua famiglia? Contattaci al numero +39 06 96883381, scrivici a info@fimbroker.it oppure prenota una consulenza gratuita e senza impegno dal nostro sito: ti aiuteremo a costruire una protezione su misura, oggi e per gli anni a venire."
+          "body": "Proteggere la salute di tutta la famiglia con una sola polizza è possibile, ma richiede di confrontare con attenzione garanzie, massimali, carenze e trattamento fiscale tra le diverse compagnie. Come broker indipendente, FIM Insurance Broker non rappresenta una compagnia in particolare: analizziamo la composizione e le esigenze reali del tuo nucleo e selezioniamo per te la soluzione più equilibrata tra coperture e premio, spiegandoti in modo chiaro cosa è incluso, cosa è escluso e cosa puoi detrarre. Vuoi capire quale polizza sanitaria conviene davvero alla tua famiglia? Contattaci al numero +39 06 96883381, scrivici a info@fimbroker.it oppure prenota una consulenza senza impegno dal nostro sito: ti aiuteremo a costruire una protezione su misura, oggi e per gli anni a venire."
         }
       ]
     },
@@ -1374,6 +1803,7 @@
       "excerpt": "Controversie condominiali, dispute lavorative, contenziosi commerciali: la polizza tutela legale copre le spese legali e ti affianca in ogni vertenza. Ecco tutto quello che devi sapere nel 2026.",
       "category": "Aziendale",
       "date": "15 Giugno 2026",
+      "updatedDate": "22 Novembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1425,7 +1855,7 @@
         },
         {
           "heading": "Perché Affidarsi a FIM Insurance Broker per la Tutela Legale",
-          "body": "FIM Insurance Broker, con sede a Cisterna di Latina, analizza le esigenze specifiche di ogni cliente prima di proporre qualsiasi soluzione assicurativa. Nel caso della tutela legale, questo significa valutare la tua situazione familiare o la struttura della tua impresa, identificare i rischi concreti a cui sei esposto e selezionare sul mercato la polizza con il miglior rapporto qualità-prezzo. A differenza di un agente monomandatario, un broker indipendente come FIM può confrontare le offerte di più compagnie assicurative, garantendoti una copertura realmente su misura. Contattaci oggi per una consulenza gratuita: capire se e come proteggerti legalmente potrebbe fare la differenza nel momento in cui ne avrai più bisogno."
+          "body": "FIM Insurance Broker, con sede a Cisterna di Latina, analizza le esigenze specifiche di ogni cliente prima di proporre qualsiasi soluzione assicurativa. Nel caso della tutela legale, questo significa valutare la tua situazione familiare o la struttura della tua impresa, identificare i rischi concreti a cui sei esposto e mettere a confronto le polizze di più compagnie su garanzie, esclusioni e premio. A differenza di un agente monomandatario, un broker indipendente come FIM può confrontare le offerte di più compagnie assicurative, garantendoti una copertura realmente su misura. Contattaci oggi per una consulenza: capire se e come proteggerti legalmente potrebbe fare la differenza nel momento in cui ne avrai più bisogno."
         }
       ]
     },
@@ -1435,6 +1865,7 @@
       "excerpt": "Chi affitta casa per pochi giorni su Airbnb o Booking cambia l'uso dell'immobile, e la polizza casa che ha può non seguirlo. Ecco quali rischi corre il locatore e cosa controllare prima della prossima prenotazione.",
       "category": "Casa",
       "date": "8 Giugno 2026",
+      "updatedDate": "27 Ottobre 2026",
       "readTime": "6 min",
       "image": "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1479,7 +1910,7 @@
         },
         {
           "heading": "Portaci la polizza che hai",
-          "body": "FIM Insurance Broker ha sede a Cisterna di Latina ed è iscritta al RUI Sez. B n. B000405449. Lavoriamo sul litorale pontino, da Sabaudia a Sperlonga, e in tutta Italia. Mandaci la polizza casa che hai oggi, quante notti affitti all'anno e come gestisci le prenotazioni: ti diciamo cosa copre davvero e cosa manca. La consulenza è gratuita, poi decidi tu."
+          "body": "FIM Insurance Broker ha sede a Cisterna di Latina ed è iscritta al RUI Sez. B n. B000405449. Lavoriamo sul litorale pontino, da Sabaudia a Sperlonga, e in tutta Italia. Mandaci la polizza casa che hai oggi, quante notti affitti all'anno e come gestisci le prenotazioni: ti diciamo cosa copre davvero e cosa manca. Poi decidi tu."
         }
       ]
     },
@@ -1489,6 +1920,7 @@
       "excerpt": "Licenziamento, cassa integrazione, inabilità temporanea: scopri come una polizza tutela reddito può proteggerti dagli imprevisti che mettono a rischio le tue entrate mensili.",
       "category": "Vita",
       "date": "1 Giugno 2026",
+      "updatedDate": "2 Novembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1534,7 +1966,7 @@
         },
         {
           "heading": "Tutela del Reddito e Mutuo Casa: Un Binomio da Non Sottovalutare",
-          "body": "Un ambito in cui la polizza perdita di impiego diventa quasi indispensabile è quello dei mutui immobiliari. Chi ha acceso un mutuo per l'acquisto della prima casa sa bene che la rata mensile rappresenta spesso la voce di spesa più significativa del proprio bilancio familiare: venire meno al pagamento delle rate non solo comporta interessi di mora, ma può portare nel tempo a procedure esecutive sull'immobile. Molte banche e istituti di credito propongono polizze credit protection abbinate direttamente al mutuo, ma queste soluzioni non sempre sono le più complete. In alternativa, è possibile sottoscrivere in modo indipendente una polizza tutela reddito che garantisca liquidità sufficiente a far fronte alle rate anche nei momenti di difficoltà lavorativa. FIM Insurance Broker può affiancarti in questa valutazione, confrontando le proposte abbinate al mutuo con le soluzioni disponibili sul mercato assicurativo libero, per garantirti la protezione migliore al costo più equo. Contattaci per una consulenza gratuita e senza impegno: proteggere il tuo reddito oggi significa proteggere la serenità della tua famiglia domani."
+          "body": "Un ambito in cui la polizza perdita di impiego diventa quasi indispensabile è quello dei mutui immobiliari. Chi ha acceso un mutuo per l'acquisto della prima casa sa bene che la rata mensile rappresenta spesso la voce di spesa più significativa del proprio bilancio familiare: venire meno al pagamento delle rate comporta interessi di mora e, nel tempo, può portare a procedure esecutive sull'immobile. Molte banche e istituti di credito propongono polizze credit protection abbinate direttamente al mutuo, ma queste soluzioni non sempre sono le più complete. In alternativa, è possibile sottoscrivere in modo indipendente una polizza tutela reddito che garantisca liquidità sufficiente a far fronte alle rate anche nei momenti di difficoltà lavorativa. FIM Insurance Broker può affiancarti in questa valutazione, confrontando le proposte abbinate al mutuo con le soluzioni disponibili sul mercato assicurativo libero, per garantirti la protezione migliore al costo più equo. Contattaci per una consulenza senza impegno: proteggere il tuo reddito oggi significa proteggere la serenità della tua famiglia domani."
         }
       ]
     },
@@ -1544,8 +1976,9 @@
       "excerpt": "L'INAIL non basta sempre: scopri perché sempre più aziende integrano la copertura obbligatoria con polizze infortuni private e come scegliere la soluzione giusta per la tua impresa.",
       "category": "Aziendale",
       "date": "25 Maggio 2026",
+      "updatedDate": "22 Novembre 2026",
       "readTime": "7 min",
-      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=80&fit=crop&auto=format",
+      "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80&fit=crop&auto=format",
       "sections": [
         {
           "heading": "INAIL: una protezione obbligatoria ma non sempre sufficiente",
@@ -1582,7 +2015,7 @@
         },
         {
           "heading": "Come si calcola il premio e cosa influenza il costo",
-          "body": "Il costo di una polizza infortuni collettiva dipende da diversi fattori, tra cui il numero di dipendenti assicurati, il settore di attività (e quindi la classe di rischio), i massimali scelti per ogni garanzia, l'età media dei lavoratori e l'estensione della copertura (solo professionale o anche extraprofessionale). Un broker assicurativo indipendente può comparare le offerte di più compagnie e trovare la soluzione con il miglior rapporto tra copertura e costo, evitando sia le sovrassicurazioni inutili sia le lacune pericolose.",
+          "body": "Il costo di una polizza infortuni collettiva dipende da diversi fattori, tra cui il numero di dipendenti assicurati, il settore di attività (e quindi la classe di rischio), i massimali scelti per ogni garanzia, l'età media dei lavoratori e l'estensione della copertura (solo professionale o anche extraprofessionale). Un broker assicurativo indipendente può comparare le offerte di più compagnie su garanzie, esclusioni e premio, evitando sia le sovrassicurazioni inutili sia le lacune pericolose.",
           "list": [
             "Numero e profilo anagrafico dei dipendenti da assicurare",
             "Classificazione del rischio in base al settore ATECO",
@@ -1593,7 +2026,7 @@
         },
         {
           "heading": "Polizza infortuni e welfare aziendale: un binomio sempre più strategico",
-          "body": "Nel contesto attuale, in cui attirare e fidelizzare i talenti è una sfida concreta per le PMI italiane, le polizze infortuni fanno sempre più parte di un pacchetto welfare strutturato insieme a polizze sanitarie integrative, previdenza complementare e rimborsi spese. I premi pagati dall'azienda per polizze infortuni collettive sono deducibili fiscalmente, e in alcuni casi possono rientrare nei piani di welfare aziendale con vantaggi contributivi sia per il datore di lavoro sia per il dipendente. FIM Insurance Broker, con sede a Cisterna di Latina, supporta aziende di ogni dimensione nella costruzione di programmi assicurativi integrati: dall'analisi delle coperture già attive all'identificazione dei gap, fino al confronto tra le proposte delle compagnie con cui lavoriamo. Contattaci per una consulenza gratuita sulla protezione dei tuoi collaboratori."
+          "body": "Nel contesto attuale, in cui attirare e fidelizzare i talenti è una sfida concreta per le PMI italiane, le polizze infortuni fanno sempre più parte di un pacchetto welfare strutturato insieme a polizze sanitarie integrative, previdenza complementare e rimborsi spese. I premi pagati dall'azienda per polizze infortuni collettive sono deducibili fiscalmente, e in alcuni casi possono rientrare nei piani di welfare aziendale con vantaggi contributivi sia per il datore di lavoro sia per il dipendente. FIM Insurance Broker, con sede a Cisterna di Latina, supporta aziende di ogni dimensione nella costruzione di programmi assicurativi integrati: dall'analisi delle coperture già attive all'identificazione dei gap, fino al confronto tra le proposte delle compagnie con cui lavoriamo. Contattaci per una consulenza sulla protezione dei tuoi collaboratori."
         }
       ]
     },
@@ -1604,6 +2037,7 @@
       "category": "Viaggio",
       "author": "sabrina-pazzaglini",
       "date": "18 Maggio 2026",
+      "updatedDate": "26 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1663,7 +2097,7 @@
         },
         {
           "heading": "Come FIM Insurance Broker Può Aiutarti a Viaggiare Protetto",
-          "body": "Scegliere la polizza viaggio giusta da soli, confrontando decine di prodotti con condizioni complesse, richiede tempo e competenza tecnica che spesso mancano. FIM Insurance Broker, con sede a Cisterna di Latina e attivo su tutto il territorio italiano, offre un servizio di consulenza personalizzata completamente gratuito per privati e aziende. In qualità di broker indipendente, FIM non è legato a nessuna compagnia e può selezionare per te la soluzione più adatta al tuo profilo di rischio, alle tue destinazioni e al tuo budget. Che tu stia pianificando un viaggio di piacere, una trasferta di lavoro o stia cercando una copertura annuale per la tua azienda, contatta FIM oggi stesso per una consulenza senza impegno."
+          "body": "Scegliere la polizza viaggio giusta da soli, confrontando decine di prodotti con condizioni complesse, richiede tempo e competenza tecnica che spesso mancano. FIM Insurance Broker, con sede a Cisterna di Latina e attivo su tutto il territorio italiano, offre un servizio di consulenza personalizzata per privati e aziende. In qualità di broker indipendente, FIM non è legato a nessuna compagnia e può selezionare per te la soluzione più adatta al tuo profilo di rischio, alle tue destinazioni e al tuo budget. Che tu stia pianificando un viaggio di piacere, una trasferta di lavoro o stia cercando una copertura annuale per la tua azienda, contatta FIM oggi stesso per una consulenza senza impegno."
         }
       ]
     },
@@ -1674,6 +2108,7 @@
       "category": "Aziendale",
       "author": "nazario-manzo",
       "date": "11 Maggio 2026",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1728,7 +2163,7 @@
         },
         {
           "heading": "Contatta FIM Insurance Broker per una Consulenza Personalizzata",
-          "body": "Se sei amministratore, sindaco o manager di un'azienda italiana e non hai ancora valutato una polizza D&O, il momento di farlo è adesso. Ogni anno in Italia aumentano le cause contro i vertici aziendali, e il tuo patrimonio personale — casa, risparmi, beni di famiglia — potrebbe essere a rischio senza che tu ne sia consapevole. Il team di FIM Insurance Broker, con sede a Cisterna di Latina, offre consulenze personalizzate per privati e imprese di tutto il territorio italiano. Analizziamo la tua situazione specifica, confrontiamo le offerte delle principali compagnie assicurative e ti aiutiamo a costruire una protezione solida e su misura. Contattaci oggi stesso per un primo colloquio gratuito e senza impegno."
+          "body": "Se sei amministratore, sindaco o manager di un'azienda italiana e non hai ancora valutato una polizza D&O, il momento di farlo è adesso. Ogni anno in Italia aumentano le cause contro i vertici aziendali, e il tuo patrimonio personale — casa, risparmi, beni di famiglia — potrebbe essere a rischio senza che tu ne sia consapevole. Il team di FIM Insurance Broker, con sede a Cisterna di Latina, offre consulenze personalizzate per privati e imprese di tutto il territorio italiano. Analizziamo la tua situazione specifica, confrontiamo le offerte delle principali compagnie assicurative e ti aiutiamo a costruire una protezione solida e su misura. Contattaci oggi stesso per un primo colloquio senza impegno."
         }
       ]
     },
@@ -1736,9 +2171,12 @@
       "slug": "assicurazione-monopattini-elettrici-obbligo-luglio-2026",
       "title": "Assicurazione Monopattini Elettrici Obbligatoria dal 16 Luglio 2026: Cosa Cambia e Come Mettersi in Regola",
       "excerpt": "Dal 16 luglio 2026 circolare senza RC sul monopattino elettrico è illegale. Ecco la guida completa: contrassegno, massimali, sanzioni e come scegliere la polizza giusta.",
+      "seoTitle": "Assicurazione monopattino obbligatoria",
+      "seoDescription": "Dal 16 luglio 2026 il monopattino elettrico deve avere la RC. Contrassegno, sanzioni, cosa copre la polizza e come mettersi in regola.",
       "category": "Auto",
       "author": "sabrina-pazzaglini",
       "date": "10 Maggio 2026",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1786,7 +2224,7 @@
         },
         {
           "heading": "FIM Insurance Broker Ti Aiuta a Trovare la Polizza Giusta per il Tuo Monopattino",
-          "body": "Il mercato delle polizze RC monopattino si sta formando adesso, e orientarsi tra le prime offerte non è semplice: non tutte le compagnie sono ancora aderenti alla piattaforma ANIA, i prodotti variano molto per massimali aggiuntivi e condizioni di esclusione, e il rischio di acquistare una copertura che non vale ai fini di legge è concreto. Come broker indipendente, il nostro lavoro è esattamente questo: confrontare le offerte di mercato, verificare che la polizza scelta sia pienamente conforme agli obblighi di legge e trovare la copertura adatta alla tua situazione. Non rappresentiamo nessuna compagnia — rappresentiamo solo il tuo interesse. Contattaci per un preventivo gratuito: analizziamo insieme la copertura più adatta, che tu abbia bisogno della sola RC base o di un pacchetto completo con infortuni e tutela legale. Puoi anche usare il nostro preventivo online o prenotare una consulenza telefonica gratuita.\n\n📞 Chiama: +39 06 96883381 (lun-ven 9:00-18:00)\n📧 Scrivi: info@fimbroker.it\n🔗 Preventivo online: www.fimbroker.it/preventivo\n🔗 Prenota consulenza: www.fimbroker.it/prenota-consulenza"
+          "body": "Il mercato delle polizze RC monopattino si sta formando adesso, e orientarsi tra le prime offerte non è semplice: non tutte le compagnie sono ancora aderenti alla piattaforma ANIA, i prodotti variano molto per massimali aggiuntivi e condizioni di esclusione, e il rischio di acquistare una copertura che non vale ai fini di legge è concreto. Come broker indipendente, il nostro lavoro è esattamente questo: confrontare le offerte di mercato, verificare che la polizza scelta sia pienamente conforme agli obblighi di legge e trovare la copertura adatta alla tua situazione. Non rappresentiamo nessuna compagnia — rappresentiamo solo il tuo interesse. Contattaci per un preventivo gratuito: analizziamo insieme la copertura più adatta, che tu abbia bisogno della sola RC base o di un pacchetto completo con infortuni e tutela legale. Puoi anche usare il nostro preventivo online o prenotare una consulenza telefonica.\n\nChiama: +39 06 96883381 (lun-ven 9:00-18:00)\nScrivi: info@fimbroker.it\nPreventivo online: www.fimbroker.it/preventivo\nPrenota consulenza: www.fimbroker.it/prenota-consulenza"
         }
       ]
     },
@@ -1797,6 +2235,7 @@
       "category": "Aziendale",
       "author": "nazario-manzo",
       "date": "4 Maggio 2026",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1849,12 +2288,12 @@
             "Controlla la tua polizza casa: è estesa all'uso professionale dell'abitazione?",
             "Se sei freelance o partita IVA, valuta una RC professionale con clausola 'attività da remoto'",
             "Chiedi al tuo datore di lavoro un'informativa scritta sulle coperture assicurative in vigore",
-            "Contatta FIM Insurance Broker per una consulenza gratuita e personalizzata sulla tua situazione"
+            "Contatta FIM Insurance Broker per una consulenza personalizzata sulla tua situazione"
           ]
         },
         {
           "heading": "Perché affidarsi a FIM Insurance Broker per proteggere il tuo smart working",
-          "body": "FIM Insurance Broker, con sede a Cisterna di Latina, assiste privati e imprese del territorio laziale e di tutta Italia nella costruzione di piani assicurativi su misura. In un ambito come quello dello smart working, dove i confini tra sfera privata e professionale si sovrappongono costantemente, avere al fianco un broker indipendente fa la differenza: non vendiamo un prodotto, costruiamo una soluzione. Che tu sia un lavoratore dipendente che vuole colmare le lacune della copertura aziendale, o un'azienda che vuole proteggere i propri dipendenti in smart working, il nostro team è a disposizione per una consulenza gratuita, senza impegno. Contattaci oggi stesso e scopri in pochi minuti se sei davvero protetto."
+          "body": "FIM Insurance Broker, con sede a Cisterna di Latina, assiste privati e imprese del territorio laziale e di tutta Italia nella costruzione di piani assicurativi su misura. In un ambito come quello dello smart working, dove i confini tra sfera privata e professionale si sovrappongono costantemente, avere al fianco un broker indipendente fa la differenza: non vendiamo un prodotto, costruiamo una soluzione. Che tu sia un lavoratore dipendente che vuole colmare le lacune della copertura aziendale, o un'azienda che vuole proteggere i propri dipendenti in smart working, il nostro team è a disposizione per una consulenza senza impegno. Contattaci oggi stesso e scopri in pochi minuti se sei davvero protetto."
         }
       ]
     },
@@ -1865,6 +2304,7 @@
       "category": "Aziendale",
       "author": "nazario-manzo",
       "date": "27 Aprile 2026",
+      "updatedDate": "26 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1914,7 +2354,7 @@
         },
         {
           "heading": "Errori Comuni da Evitare e Perché Affidarsi a un Broker",
-          "body": "Molte aziende commettono l'errore di acquistare polizze collettive 'fai da te', senza verificare che le coperture siano effettivamente aderenti ai bisogni del personale o fiscalmente ottimizzate. Un altro errore frequente è non comunicare correttamente i benefit ai dipendenti: un piano di welfare che i lavoratori non conoscono o non capiscono non produce nessun effetto sulla loro soddisfazione. FIM Insurance Broker, con sede a Cisterna di Latina, supporta imprenditori e responsabili HR nella progettazione di piani welfare su misura: dalla valutazione iniziale alla scelta delle compagnie, fino alla gestione delle pratiche e al supporto in fase di sinistro. Contattaci per una consulenza gratuita e scopri quante risorse stai lasciando sul tavolo.",
+          "body": "Molte aziende commettono l'errore di acquistare polizze collettive 'fai da te', senza verificare che le coperture siano effettivamente aderenti ai bisogni del personale o fiscalmente ottimizzate. Un altro errore frequente è non comunicare correttamente i benefit ai dipendenti: un piano di welfare che i lavoratori non conoscono o non capiscono non produce nessun effetto sulla loro soddisfazione. FIM Insurance Broker, con sede a Cisterna di Latina, supporta imprenditori e responsabili HR nella progettazione di piani welfare su misura: dalla valutazione iniziale alla scelta delle compagnie, fino alla gestione delle pratiche e al supporto in fase di sinistro. Contattaci per una consulenza e scopri quante risorse stai lasciando sul tavolo.",
           "list": [
             "Non verificare i minimi obbligatori previsti dal CCNL applicato",
             "Scegliere polizze standardizzate senza adattarle alla propria forza lavoro",
@@ -1932,6 +2372,7 @@
       "category": "Aziendale",
       "author": "nazario-manzo",
       "date": "20 Aprile 2026",
+      "updatedDate": "27 Ottobre 2026",
       "readTime": "6 min",
       "image": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -1974,7 +2415,7 @@
         },
         {
           "heading": "Come FIM Insurance Broker può aiutarti",
-          "body": "Il mondo delle coperture assicurative per droni e nuove tecnologie è ancora poco conosciuto e spesso mal gestito da polizze standardizzate che non rispecchiano le reali esigenze dell'operatore. FIM Insurance Broker, con sede a Cisterna di Latina, ha maturato una solida esperienza nell'analisi dei rischi emergenti per privati, professionisti e PMI. Il nostro approccio prevede un'analisi personalizzata della tua attività operativa, l'identificazione delle coperture obbligatorie e di quelle consigliate, e il confronto tra le proposte delle compagnie con cui lavoriamo. Contattaci per una consulenza gratuita: volare in sicurezza — e in regola — è più semplice di quanto pensi.",
+          "body": "Il mondo delle coperture assicurative per droni e nuove tecnologie è ancora poco conosciuto e spesso mal gestito da polizze standardizzate che non rispecchiano le reali esigenze dell'operatore. FIM Insurance Broker, con sede a Cisterna di Latina, ha maturato una solida esperienza nell'analisi dei rischi emergenti per privati, professionisti e PMI. Il nostro approccio prevede un'analisi personalizzata della tua attività operativa, l'identificazione delle coperture obbligatorie e di quelle consigliate, e il confronto tra le proposte delle compagnie con cui lavoriamo. Contattaci per una consulenza: volare in sicurezza — e in regola — è più semplice di quanto pensi.",
           "list": [
             "Analisi gratuita del profilo di rischio del tuo drone o tecnologia",
             "Confronto tra più compagnie specializzate nel settore",
@@ -1991,6 +2432,7 @@
       "category": "Aziendale",
       "author": "nazario-manzo",
       "date": "17 Aprile 2026",
+      "updatedDate": "28 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2041,12 +2483,13 @@
       "category": "Aziendale",
       "author": "nazario-manzo",
       "date": "17 Aprile 2026",
+      "updatedDate": "23 Dicembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=1200&q=80&fit=crop&auto=format",
       "sections": [
         {
           "heading": "Perché nel 2026 una PMI non può più ignorare il rischio cyber",
-          "body": "Se gestisci una piccola o media impresa in Italia, probabilmente pensi che gli attacchi informatici colpiscano solo le grandi aziende. La realtà è molto diversa: gli attacchi informatici in Italia colpiscono spesso le PMI, con conseguenze devastanti. Un ransomware che blocca i sistemi per una settimana, un furto di dati clienti che viola il GDPR, un attacco alla posta elettronica aziendale che devia un bonifico verso un conto fraudolento — sono scenari che vediamo sempre più spesso tra i nostri clienti. Con l'entrata in vigore della Direttiva NIS2, recepita in Italia con il D.Lgs. 138/2024, le aziende di settori critici e importanti hanno nuovi obblighi di sicurezza informatica. Anche se la NIS2 non impone esplicitamente una polizza cyber, le sanzioni per inadempienza alle misure di sicurezza rendono la copertura assicurativa una scelta strategica per qualsiasi impresa che tratti dati digitali.",
+          "body": "Se gestisci una piccola o media impresa in Italia, probabilmente pensi che gli attacchi informatici colpiscano solo le grandi aziende. La realtà è molto diversa: gli attacchi informatici in Italia colpiscono spesso le PMI, con conseguenze devastanti. Un ransomware che blocca i sistemi per una settimana, un furto di dati clienti che viola il GDPR, un attacco alla posta elettronica aziendale che devia un bonifico verso un conto fraudolento — sono scenari concreti, non ipotesi da manuale. Con l'entrata in vigore della Direttiva NIS2, recepita in Italia con il D.Lgs. 138/2024, le aziende di settori critici e importanti hanno nuovi obblighi di sicurezza informatica. Anche se la NIS2 non impone esplicitamente una polizza cyber, le sanzioni per inadempienza alle misure di sicurezza rendono la copertura assicurativa una scelta strategica per qualsiasi impresa che tratti dati digitali.",
           "list": [
             "Un data breach costa tra fermo attività, ripristino, spese legali ed eventuali sanzioni",
             "Il ransomware è la minaccia numero uno: blocca i sistemi e chiede un riscatto per sbloccarli",
@@ -2068,7 +2511,7 @@
         },
         {
           "heading": "I 5 errori che le PMI commettono quando scelgono una polizza cyber",
-          "body": "Nella nostra esperienza di broker specializzato in coperture aziendali, vediamo ripetersi sempre gli stessi errori quando le PMI si avvicinano per la prima volta alla polizza cyber. Conoscerli in anticipo ti permette di evitare coperture inadeguate e brutte sorprese al momento del sinistro.",
+          "body": "Quando una PMI si avvicina per la prima volta alla polizza cyber, gli errori sono quasi sempre gli stessi. Conoscerli in anticipo ti permette di evitare coperture inadeguate e brutte sorprese al momento del sinistro.",
           "list": [
             "Scegliere solo in base al prezzo: una polizza economica che esclude il ransomware e il fermo attività non ti protegge da nulla. Meglio spendere qualcosa in più per una copertura reale",
             "Non dichiarare correttamente il profilo di rischio: se nel questionario ometti che non fai backup regolari o che usi software obsoleto, la compagnia può rifiutare il risarcimento per dichiarazione inesatta",
@@ -2079,7 +2522,7 @@
         },
         {
           "heading": "Come valutare il premio: quanto costa e da cosa dipende",
-          "body": "Il costo di una polizza cyber per una PMI italiana dipende da diversi fattori che la compagnia valuta attraverso un questionario dettagliato. Conoscere questi fattori ti aiuta a capire perché il premio varia e come ottimizzarlo. Il premio va confrontato con quello che costerebbe un singolo incidente, tra fermo, ripristino e spese legali. Le aziende che dimostrano buone pratiche di sicurezza informatica — backup regolari, autenticazione a due fattori, formazione del personale, aggiornamenti tempestivi — ottengono premi significativamente più bassi. Richiedere più preventivi attraverso un broker è il modo più efficace per trovare il miglior rapporto copertura-prezzo, perché il broker conosce i questionari delle varie compagnie e ti aiuta a presentare il profilo nel modo più favorevole possibile.",
+          "body": "Il costo di una polizza cyber per una PMI italiana dipende da diversi fattori che la compagnia valuta attraverso un questionario dettagliato. Conoscere questi fattori ti aiuta a capire perché il premio varia e come ottimizzarlo. Il premio va confrontato con quello che costerebbe un singolo incidente, tra fermo, ripristino e spese legali. Le aziende che dimostrano buone pratiche di sicurezza informatica — backup regolari, autenticazione a due fattori, formazione del personale, aggiornamenti tempestivi — ottengono premi significativamente più bassi. Richiedere più preventivi attraverso un broker è il modo più efficace per capire cosa cambia tra una copertura e l'altra, perché il broker conosce i questionari delle varie compagnie e ti aiuta a presentare il profilo nel modo più favorevole possibile.",
           "list": [
             "Settore di attività: sanità, finanza e e-commerce pagano di più per il maggior volume di dati sensibili trattati",
             "Fatturato e numero dipendenti: dimensioni maggiori = esposizione maggiore = premio più alto",
@@ -2091,7 +2534,7 @@
         },
         {
           "heading": "FIM Insurance Broker: il tuo consulente cyber indipendente",
-          "body": "Scegliere la polizza cyber giusta per la tua PMI richiede competenza specifica: non basta confrontare i prezzi, bisogna comprendere le esclusioni, i sublimiti, le clausole di retroattività e le condizioni di incident response di ogni compagnia. In FIM Insurance Broker, con sede a Cisterna di Latina, analizziamo il profilo di rischio della tua azienda e confrontiamo le offerte di 20 compagnie partner per costruire la copertura più adatta alle tue esigenze reali. Non lavoriamo per nessuna compagnia: lavoriamo per te. Se vuoi capire se la tua azienda è adeguatamente protetta dal rischio informatico — o se stai pagando troppo per una copertura inadeguata — contattaci per una consulenza gratuita e senza impegno. Chiamaci al +39 06 96883381, scrivici a info@fimbroker.it o prenota direttamente un appuntamento dal nostro sito."
+          "body": "Scegliere la polizza cyber giusta per la tua PMI richiede competenza specifica: non basta confrontare i prezzi, bisogna comprendere le esclusioni, i sublimiti, le clausole di retroattività e le condizioni di incident response di ogni compagnia. In FIM Insurance Broker, con sede a Cisterna di Latina, analizziamo il profilo di rischio della tua azienda e confrontiamo le offerte delle compagnie con cui lavoriamo per costruire la copertura più adatta alle tue esigenze reali. Non lavoriamo per nessuna compagnia: lavoriamo per te. Se vuoi capire se la tua azienda è adeguatamente protetta dal rischio informatico — o se la polizza che hai lascia scoperto proprio quello che ti serve — contattaci per una consulenza senza impegno. Chiamaci al +39 06 96883381, scrivici a info@fimbroker.it o prenota direttamente un appuntamento dal nostro sito."
         }
       ]
     },
@@ -2099,9 +2542,12 @@
       "slug": "polizza-sanitaria-integrativa-2025-2026",
       "title": "Polizza Sanitaria Integrativa 2025-2026: Perché Sempre Più Italiani Scelgono una Copertura Privata",
       "excerpt": "Il Servizio Sanitario Nazionale garantisce assistenza a tutti, ma lunghe liste d'attesa e costi crescenti spingono privati e aziende a valutare una polizza sanitaria integrativa. Scopri come funziona, cosa copre e come scegliere quella giusta.",
+      "seoTitle": "Polizza sanitaria integrativa: cosa copre",
+      "seoDescription": "Visite, ricoveri, liste d'attesa: cosa copre una polizza sanitaria integrativa, individuale, familiare o aziendale, e come scegliere quella giusta.",
       "category": "Salute",
       "author": "sabrina-pazzaglini",
       "date": "13 Aprile 2026",
+      "updatedDate": "2 Novembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2131,7 +2577,7 @@
         },
         {
           "heading": "Polizza Individuale, Familiare o Aziendale: Quale Scegliere?",
-          "body": "La scelta tra una polizza sanitaria individuale, familiare o collettiva dipende dalla tua situazione personale e professionale. Per i privati, la polizza individuale è la soluzione più semplice, mentre quella familiare permette di estendere la copertura al coniuge e ai figli con un solo contratto invece di più polizze separate. Per le aziende e i liberi professionisti con dipendenti, la polizza sanitaria collettiva rappresenta invece uno strumento di welfare aziendale sempre più apprezzato: non solo migliora il benessere dei lavoratori, ma offre anche vantaggi fiscali significativi per il datore di lavoro, con premi deducibili fino a 3.615,20 euro per dipendente all'anno. In un mercato del lavoro competitivo, offrire una copertura sanitaria integrativa aiuta le PMI ad attrarre e fidelizzare i talenti migliori.",
+          "body": "La scelta tra una polizza sanitaria individuale, familiare o collettiva dipende dalla tua situazione personale e professionale. Per i privati, la polizza individuale è la soluzione più semplice, mentre quella familiare permette di estendere la copertura al coniuge e ai figli con un solo contratto invece di più polizze separate. Per le aziende e i liberi professionisti con dipendenti, la polizza sanitaria collettiva rappresenta invece uno strumento di welfare aziendale sempre più apprezzato: migliora il benessere dei lavoratori e ha un trattamento fiscale di favore: i contributi versati a casse e fondi sanitari con fine esclusivamente assistenziale, previsti da contratto, accordo o regolamento aziendale, non fanno reddito per il dipendente fino a 3.615,20 euro all'anno. In un mercato del lavoro competitivo, offrire una copertura sanitaria integrativa aiuta le PMI ad attrarre e fidelizzare i talenti migliori.",
           "list": [
             "Polizza individuale: ideale per chi cerca protezione personale rapida e flessibile",
             "Polizza familiare: copre coniuge e figli, spesso con premi vantaggiosi",
@@ -2152,7 +2598,7 @@
         },
         {
           "heading": "Come Scegliere la Polizza Giusta: I Consigli di FIM Insurance Broker",
-          "body": "Scegliere una polizza sanitaria integrativa non è semplice: il mercato offre decine di prodotti con caratteristiche molto diverse tra loro, e le clausole scritte in piccolo possono nascondere esclusioni importanti. Prima di firmare qualsiasi contratto, vanno verificate con attenzione le esclusioni per condizioni preesistenti, i periodi di carenza (il tempo che deve trascorrere prima che determinate garanzie diventino operative) e l'ampiezza della rete di strutture convenzionate nella tua zona. Da Cisterna di Latina, il team di FIM Insurance Broker offre una consulenza personalizzata e gratuita per aiutarti a confrontare le proposte delle compagnie con cui lavoriamo, sia per privati che per aziende: contattaci per trovare insieme la copertura sanitaria integrativa più adatta a te e alla tua famiglia."
+          "body": "Scegliere una polizza sanitaria integrativa non è semplice: il mercato offre decine di prodotti con caratteristiche molto diverse tra loro, e le clausole scritte in piccolo possono nascondere esclusioni importanti. Prima di firmare qualsiasi contratto, vanno verificate con attenzione le esclusioni per condizioni preesistenti, i periodi di carenza (il tempo che deve trascorrere prima che determinate garanzie diventino operative) e l'ampiezza della rete di strutture convenzionate nella tua zona. Da Cisterna di Latina, il team di FIM Insurance Broker offre una consulenza personalizzata per aiutarti a confrontare le proposte delle compagnie con cui lavoriamo, sia per privati che per aziende: contattaci per trovare insieme la copertura sanitaria integrativa più adatta a te e alla tua famiglia."
         }
       ]
     },
@@ -2163,6 +2609,7 @@
       "category": "Casa",
       "author": "sabrina-pazzaglini",
       "date": "12 Aprile 2026",
+      "updatedDate": "23 Dicembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2209,12 +2656,12 @@
             "Ignorare le esclusioni: molte polizze escludono danni da infiltrazioni 'lente', muffa, vetustà degli impianti. Leggere sempre le condizioni particolari",
             "Non aggiornare il valore dopo lavori straordinari: ristrutturazioni, Superbonus 110%, cappotto termico aumentano il valore dell'edificio",
             "Scegliere solo in base al prezzo: una polizza economica che esclude i danni da acqua non è un risparmio, è un rischio",
-            "Non confrontare più preventivi: un broker indipendente confronta le offerte di diverse compagnie per trovare il miglior rapporto copertura-prezzo"
+            "Non confrontare più preventivi: un broker indipendente confronta le offerte di diverse compagnie su garanzie, esclusioni e premio"
           ]
         },
         {
           "heading": "Il ruolo del broker indipendente per la protezione del condominio",
-          "body": "Un broker assicurativo indipendente come FIM Insurance Broker lavora esclusivamente nell'interesse del condominio, non di una compagnia assicurativa. Questo significa che analizziamo le caratteristiche specifiche del vostro edificio — anno di costruzione, zona sismica, materiali, impianti, lavori recenti — e confrontiamo le offerte di 20 compagnie partner per costruire la copertura più adatta. Per gli amministratori di condominio questo si traduce in un doppio vantaggio: la certezza di aver scelto la polizza giusta per i propri condomini, e la possibilità di presentare in assemblea un confronto trasparente tra diverse opzioni. Il nostro team segue il condominio anche nella gestione dei sinistri, dalla denuncia alla liquidazione. Se amministri uno o più condomini nella provincia di Latina o nel Lazio, contattaci per una consulenza gratuita: analizzeremo la vostra polizza attuale e vi mostreremo se e come è possibile migliorarla."
+          "body": "Un broker assicurativo indipendente come FIM Insurance Broker lavora esclusivamente nell'interesse del condominio, non di una compagnia assicurativa. Questo significa che analizziamo le caratteristiche specifiche del vostro edificio — anno di costruzione, zona sismica, materiali, impianti, lavori recenti — e confrontiamo le offerte delle compagnie con cui lavoriamo per costruire la copertura più adatta. Per gli amministratori di condominio questo si traduce in un doppio vantaggio: la certezza di aver scelto la polizza giusta per i propri condomini, e la possibilità di presentare in assemblea un confronto trasparente tra diverse opzioni. Il nostro team segue il condominio anche nella gestione dei sinistri, dalla denuncia alla liquidazione. Se amministri uno o più condomini nella provincia di Latina o nel Lazio, contattaci per una consulenza: analizzeremo la vostra polizza attuale e vi mostreremo se e come è possibile migliorarla."
         }
       ]
     },
@@ -2222,9 +2669,12 @@
       "slug": "differenza-broker-agente-assicurativo",
       "title": "Broker Assicurativo vs Agente: Le Differenze che Nessuno Ti Spiega",
       "excerpt": "Broker e agente assicurativo non sono la stessa cosa: uno lavora per te, l'altro per la compagnia. Scopri le differenze concrete e perché la scelta cambia il tuo portafoglio e la tua protezione.",
+      "seoTitle": "Differenza tra broker e agente assicurativo",
+      "seoDescription": "L'agente lavora per la compagnia, il broker per te. Cosa cambia quando scegli la polizza e quando hai bisogno di assistenza, con esempi concreti.",
       "category": "Guide",
       "author": "arturo-manzo",
       "date": "12 Aprile 2026",
+      "updatedDate": "23 Dicembre 2026",
       "readTime": "6 min",
       "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2241,10 +2691,10 @@
         },
         {
           "heading": "Cosa cambia concretamente per te come cliente",
-          "body": "La differenza tra broker e agente non è solo teorica: ha conseguenze pratiche dirette sul prezzo che paghi, sulla qualità della copertura che ottieni e sull'assistenza che ricevi in caso di sinistro. Quando ti rivolgi a un agente, stai scegliendo tra i prodotti di una sola compagnia (o poche compagnie). È come entrare in un negozio monomarca: troverai sicuramente qualcosa, ma non saprai mai se altrove c'era di meglio a meno. Quando ti rivolgi a un broker, stai chiedendo a un professionista indipendente di scandagliare l'intero mercato per tuo conto. Il broker analizza le tue esigenze, confronta decine di offerte e ti propone le soluzioni più adatte — spesso di compagnie che non avresti mai considerato o contattato da solo.",
+          "body": "La differenza tra broker e agente non è solo teorica: ha conseguenze pratiche dirette sul prezzo che paghi, sulla qualità della copertura che ottieni e sull'assistenza che ricevi in caso di sinistro. Quando ti rivolgi a un agente, stai scegliendo tra i prodotti di una sola compagnia (o poche compagnie). È come entrare in un negozio monomarca: troverai sicuramente qualcosa, ma non saprai mai se altrove c'era di meglio a meno. Quando ti rivolgi a un broker, stai chiedendo a un professionista indipendente di cercare tra più compagnie per tuo conto. Il broker analizza le tue esigenze, confronta più offerte e ti propone le soluzioni più adatte — spesso di compagnie che non avresti mai considerato o contattato da solo.",
           "list": [
-            "Accesso al mercato: l'agente offre 1-3 compagnie, il broker confronta l'intero mercato",
-            "Prezzo: il broker trova spesso tariffe più competitive perché confronta l'intero mercato",
+            "Accesso al mercato: l'agente propone i prodotti delle compagnie con cui ha un mandato, il broker confronta le offerte di più compagnie",
+            "Prezzo: il broker mette a confronto i preventivi di più compagnie e ti spiega da cosa dipende la differenza",
             "Personalizzazione: il broker costruisce la copertura sulle tue esigenze, non sul catalogo della compagnia",
             "Sinistri: il broker ti assiste nella gestione del sinistro e negozia con la compagnia per tuo conto",
             "Rinnovi: il broker verifica ogni anno se esistono condizioni migliori sul mercato",
@@ -2265,7 +2715,7 @@
         },
         {
           "heading": "Cinque situazioni in cui il broker fa davvero la differenza",
-          "body": "Ci sono momenti nella vita in cui affidarsi a un broker indipendente può fare una differenza sostanziale nella qualità della protezione. Queste sono le cinque situazioni in cui i nostri clienti ci dicono più spesso di aver apprezzato la differenza rispetto alla loro esperienza precedente con un agente monomandatario.",
+          "body": "Ci sono momenti nella vita in cui affidarsi a un broker indipendente può fare una differenza sostanziale nella qualità della protezione. Queste sono cinque situazioni in cui la differenza fra un broker e un agente monomandatario si vede di più.",
           "list": [
             "Primo acquisto casa: il mutuo richiede una polizza incendio e scoppio. La banca ti propone la sua, ma non sei obbligato a prenderla. Il broker confronta più compagnie e ti mostra le alternative, con garanzie e prezzo a confronto",
             "Apertura partita IVA: la RC professionale è obbligatoria per molte categorie. Il broker trova la polizza specifica per la tua professione, non un prodotto generico",
@@ -2276,7 +2726,7 @@
         },
         {
           "heading": "FIM Insurance Broker: il tuo broker indipendente dal 1993",
-          "body": "FIM Insurance Broker è un broker assicurativo indipendente iscritto alla Sezione B del RUI IVASS con il numero B000405449, Il mestiere è di famiglia dal 1993 e la S.a.s. è del 2012, con sede a Cisterna di Latina. In questi anni abbiamo costruito relazioni con 20 compagnie assicurative — da Allianz a Generali, da AXA a HDI, Unipol, Prima e molte altre — per avere più alternative da confrontare per te. Non lavoriamo per nessuna compagnia: lavoriamo per te. Se vuoi scoprire la differenza concreta tra affidarti a un agente e affidarti a un broker, contattaci per una consulenza gratuita e senza impegno. Analizzeremo le tue polizze attuali e ti diremo dove la tua copertura ha buchi o doppioni, e cosa conviene cambiare. Puoi chiamarci al +39 06 96883381, scriverci a info@fimbroker.it o prenotare direttamente un appuntamento dal nostro sito."
+          "body": "FIM Insurance Broker è un broker assicurativo indipendente iscritto alla Sezione B del RUI IVASS con il numero B000405449, con sede a Cisterna di Latina. Il mestiere è di famiglia dal 1993, la S.a.s. è del 2012. In questi anni abbiamo costruito relazioni con più compagnie assicurative — Allianz, Generali, AXA, HDI, Unipol, Prima e le altre pubblicate nella pagina Trasparenza — per avere più alternative da confrontare per te. Non lavoriamo per nessuna compagnia: lavoriamo per te. Se vuoi scoprire la differenza concreta tra affidarti a un agente e affidarti a un broker, contattaci per una consulenza senza impegno. Analizzeremo le tue polizze attuali e ti diremo dove la tua copertura ha buchi o doppioni, e cosa conviene cambiare. Puoi chiamarci al +39 06 96883381, scriverci a info@fimbroker.it o prenotare direttamente un appuntamento dal nostro sito."
         }
       ]
     },
@@ -2287,6 +2737,7 @@
       "category": "Auto",
       "author": "sabrina-pazzaglini",
       "date": "6 Aprile 2026",
+      "updatedDate": "1 Novembre 2026",
       "readTime": "6 min",
       "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2324,17 +2775,18 @@
         },
         {
           "heading": "Quanto costa assicurare un veicolo elettrico in Italia nel 2026",
-          "body": "Il premio assicurativo per un veicolo elettrico in Italia risulta mediamente più alto rispetto a un'auto termica di pari segmento, con differenze che cambiano molto a seconda della compagnia, del modello e del profilo del conducente. Questo scarto è dovuto principalmente agli elevati costi di riparazione e alla minore disponibilità di carrozzerie e officine specializzate. Tuttavia, alcune compagnie hanno iniziato a introdurre sconti dedicati agli EV come incentivo alla mobilità sostenibile, e il mercato è in rapida evoluzione. Richiedere più preventivi attraverso un broker assicurativo è il modo più efficace per non pagare più del necessario.",
+          "body": "Una media ufficiale del premio per le auto elettriche non c'è: IVASS pubblica il prezzo medio della RC auto per tutte le autovetture, senza distinguere l'alimentazione. Conviene tenere separate due cose. La RC auto copre i danni che causi agli altri: il suo prezzo dipende dal profilo di chi guida e dalle caratteristiche del veicolo, come la potenza, non dal costo di riparazione della tua auto. Le garanzie che proteggono la tua auto, cioè kasko, eventi naturali, cristalli, furto e incendio, risentono invece del valore del veicolo e del costo dei ricambi, a partire dalla batteria, e su un'elettrica possono pesare di più. Alcune compagnie hanno condizioni dedicate ai veicoli elettrici. Per sapere quanto paghi tu servono proposte fatte sul tuo profilo, ed è il lavoro del broker metterle a confronto.",
           "list": [
-            "Premio spesso più alto rispetto ai veicoli termici equivalenti",
-            "Alcuni operatori offrono sconti green per incentivare la mobilità sostenibile",
+            "Nessuna media ufficiale per alimentazione: IVASS pubblica quella di tutte le autovetture",
+            "La batteria pesa su kasko, eventi, cristalli e furto, non sulla RC auto",
+            "Alcune compagnie hanno condizioni dedicate ai veicoli elettrici",
             "Il profilo del conducente (classe di merito, età, zona di residenza) incide come sempre",
             "Conviene confrontare più preventivi, a parità di garanzie"
           ]
         },
         {
           "heading": "Come scegliere la polizza giusta: il valore di una consulenza personalizzata",
-          "body": "Il mercato assicurativo per i veicoli elettrici è ancora in fase di maturazione in Italia, con prodotti molto diversi tra loro per condizioni, esclusioni e livello di copertura. Affidarsi a un broker assicurativo indipendente come FIM Insurance Broker, con sede a Cisterna di Latina, significa avere al proprio fianco un professionista che lavora nel tuo interesse e non per conto di una singola compagnia. Il nostro team è in grado di analizzare il tuo profilo, il modello del tuo veicolo e le tue abitudini di guida per costruire una copertura su misura, evitando sia le lacune di protezione che i premi inutilmente elevati. Contattaci oggi stesso per una consulenza gratuita e senza impegno: il tuo veicolo elettrico merita la stessa attenzione con cui è stato scelto."
+          "body": "Il mercato assicurativo per i veicoli elettrici è ancora in fase di maturazione in Italia, con prodotti molto diversi tra loro per condizioni, esclusioni e livello di copertura. Affidarsi a un broker assicurativo indipendente come FIM Insurance Broker, con sede a Cisterna di Latina, significa avere al proprio fianco un professionista che lavora nel tuo interesse e non per conto di una singola compagnia. Il nostro team è in grado di analizzare il tuo profilo, il modello del tuo veicolo e le tue abitudini di guida per costruire una copertura su misura, evitando sia le lacune di protezione che i premi inutilmente elevati. Contattaci oggi stesso per una consulenza senza impegno: il tuo veicolo elettrico merita la stessa attenzione con cui è stato scelto."
         }
       ]
     },
@@ -2345,6 +2797,7 @@
       "category": "Aziendale",
       "author": "luciano-manzo",
       "date": "30 Marzo 2026",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "6 min",
       "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2393,7 +2846,7 @@
         },
         {
           "heading": "Come FIM Insurance Broker Può Aiutarti a Scegliere la Copertura Giusta",
-          "body": "Ogni professione ha caratteristiche di rischio diverse, e una polizza RC Prof 'generica' potrebbe non proteggerti adeguatamente nei momenti che contano davvero. Noi di FIM Insurance Broker, con sede a Cisterna di Latina, analizziamo il tuo profilo professionale, il tuo volume d'affari e le specificità dei tuoi contratti per costruire una copertura su misura, confrontando le offerte dei principali assicuratori del mercato italiano. Contattaci per una consulenza gratuita e senza impegno: in meno di un'ora potrai avere un quadro chiaro dei tuoi rischi reali e della soluzione più adatta per proteggerti."
+          "body": "Ogni professione ha caratteristiche di rischio diverse, e una polizza RC Prof 'generica' potrebbe non proteggerti adeguatamente nei momenti che contano davvero. Noi di FIM Insurance Broker, con sede a Cisterna di Latina, analizziamo il tuo profilo professionale, il tuo volume d'affari e le specificità dei tuoi contratti per costruire una copertura su misura, confrontando le offerte dei principali assicuratori del mercato italiano. Contattaci per una consulenza senza impegno: in meno di un'ora potrai avere un quadro chiaro dei tuoi rischi reali e della soluzione più adatta per proteggerti."
         }
       ]
     },
@@ -2404,6 +2857,7 @@
       "category": "Aziendale",
       "author": "arturo-manzo",
       "date": "23 Marzo 2026",
+      "updatedDate": "29 Ottobre 2026",
       "readTime": "6 min",
       "image": "https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2451,7 +2905,7 @@
         },
         {
           "heading": "Cosa rischi se non ti metti in regola e come agire subito",
-          "body": "Il rischio vero per un'impresa inadempiente non è una multa, che la legge non prevede: in caso di terremoto o alluvione, senza polizza catastrofale, il peso della ricostruzione ricade sull'imprenditore, e l'inadempimento pesa quando si assegnano contributi, sovvenzioni e agevolazioni pubbliche. Il nostro consiglio è di agire subito: contatta FIM Insurance Broker per una consulenza gratuita e personalizzata. Il nostro team analizzerà la tua situazione specifica, valuterà il patrimonio aziendale, individuerà le zone di rischio e ti proporrà la soluzione assicurativa più adatta alle tue esigenze e al tuo budget, in piena conformità con la normativa vigente."
+          "body": "Il rischio vero per un'impresa inadempiente non è una multa, che la legge non prevede: in caso di terremoto o alluvione, senza polizza catastrofale, il peso della ricostruzione ricade sull'imprenditore, e l'inadempimento pesa quando si assegnano contributi, sovvenzioni e agevolazioni pubbliche. Il nostro consiglio è di agire subito: contatta FIM Insurance Broker per una consulenza personalizzata. Il nostro team analizzerà la tua situazione specifica, valuterà il patrimonio aziendale, individuerà le zone di rischio e ti proporrà la soluzione assicurativa più adatta alle tue esigenze e al tuo budget, in piena conformità con la normativa vigente."
         }
       ]
     },
@@ -2462,6 +2916,7 @@
       "category": "Auto",
       "author": "sabrina-pazzaglini",
       "date": "15 Novembre 2024",
+      "updatedDate": "27 Ottobre 2026",
       "readTime": "5 min",
       "image": "https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2506,6 +2961,7 @@
       "category": "Vita",
       "author": "sabrina-pazzaglini",
       "date": "8 Novembre 2024",
+      "updatedDate": "23 Dicembre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1475503572774-15a45e5d60b9?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2521,7 +2977,7 @@
             "Vita intera: copre per tutta la vita, con accumulo di un valore di riscatto crescente",
             "Mista: combina protezione caso morte e accumulo di capitale a scadenza",
             "Unit-linked: il capitale è investito in fondi. Maggiore potenziale di rendimento ma anche più rischio",
-            "Index-linked: rendimento agganciato a un indice di mercato con capitale spesso garantito"
+            "Index-linked: rendimento agganciato a un indice di mercato. Il capitale è garantito solo se lo scrive il contratto"
           ]
         },
         {
@@ -2531,12 +2987,12 @@
             "Hai un mutuo acceso: una TCM garantisce che il mutuo venga estinto in caso di tua prematura scomparsa",
             "Hai figli piccoli: proteggi il loro futuro garantendo loro un capitale anche in tua assenza",
             "Sei un lavoratore autonomo: senza copertura INPS completa, hai bisogno di protezione aggiuntiva",
-            "Vuoi integrare la pensione: i piani vita con accumulo sono uno strumento efficace di previdenza complementare"
+            "Vuoi integrare la pensione: fondi pensione e PIP hanno regole e vantaggi fiscali propri, diversi da quelli di una polizza vita"
           ]
         },
         {
           "heading": "Vantaggi fiscali",
-          "body": "I premi versati per polizze caso morte e invalidità permanente sono detraibili al 19% fino a un massimo di 530 euro annui. Per le polizze previdenziali, la deducibilità arriva fino a 5.164,57 euro all'anno. Il capitale percepito in caso di morte è esente da IRPEF e non è soggetto a successione."
+          "body": "I premi versati per polizze caso morte e invalidità permanente sono detraibili al 19% fino a un massimo di 530 euro annui. Per fondi pensione e PIP la deducibilità arriva fino a 5.300 euro all'anno dal 2026. Il capitale percepito in caso di morte è esente da IRPEF e non è soggetto a successione."
         }
       ]
     },
@@ -2547,6 +3003,7 @@
       "category": "Aziendale",
       "author": "nazario-manzo",
       "date": "1 Novembre 2024",
+      "updatedDate": "27 Ottobre 2026",
       "readTime": "6 min",
       "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2583,6 +3040,7 @@
       "category": "Auto",
       "author": "sabrina-pazzaglini",
       "date": "25 Ottobre 2024",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "4 min",
       "image": "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2613,6 +3071,7 @@
       "category": "Casa",
       "author": "sabrina-pazzaglini",
       "date": "18 Ottobre 2024",
+      "updatedDate": "27 Ottobre 2026",
       "readTime": "5 min",
       "image": "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2648,6 +3107,7 @@
       "category": "Vita",
       "author": "sabrina-pazzaglini",
       "date": "10 Ottobre 2024",
+      "updatedDate": "23 Dicembre 2026",
       "readTime": "8 min",
       "image": "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2669,8 +3129,8 @@
           "heading": "I vantaggi fiscali del secondo pilastro",
           "body": "La previdenza complementare gode di un regime fiscale molto favorevole:",
           "list": [
-            "Contributi deducibili dal reddito imponibile fino a 5.164,57 euro/anno",
-            "Rendimenti tassati all'11% invece dell'ordinario 26%",
+            "Contributi deducibili dal reddito imponibile fino a 5.300 euro/anno dal 2026",
+            "Rendimenti tassati al 20% (12,5% sulla parte investita in titoli di Stato) invece dell'ordinario 26%",
             "Prestazione finale tassata al 15% (scende fino al 9% dopo 35 anni di adesione)",
             "In caso di morte, il capitale va agli eredi senza tasse di successione"
           ]
@@ -2681,7 +3141,7 @@
         },
         {
           "heading": "Quando iniziare",
-          "body": "Prima si inizia, meglio è. Grazie alla capitalizzazione composta, versare 100 euro al mese a 30 anni può valere molto di più di versarne 200 a 45 anni. FIM ti aiuta a costruire un piano previdenziale personalizzato in base alla tua età, reddito e obiettivi pensionistici."
+          "body": "Prima si inizia, meglio è. Grazie alla capitalizzazione composta, versare 100 euro al mese a 30 anni può valere molto di più di versarne 200 a 45 anni. FIM non colloca fondi pensione né PIP: per scegliere confronta le schede dei costi pubblicate dalla COVIP e verifica se il tuo contratto collettivo prevede il contributo del datore."
         }
       ]
     },
@@ -2692,6 +3152,7 @@
       "category": "Professionisti",
       "author": "luciano-manzo",
       "date": "20 Marzo 2025",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "7 min",
       "image": "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2739,6 +3200,7 @@
       "category": "Aziendale",
       "author": "arturo-manzo",
       "date": "10 Marzo 2025",
+      "updatedDate": "30 Ottobre 2026",
       "readTime": "8 min",
       "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2789,9 +3251,12 @@
       "slug": "assicurazioni-pmi-guida-completa",
       "title": "Assicurazioni per PMI: Quali Coperture Servono Davvero alla Tua Azienda",
       "excerpt": "Guida pratica per imprenditori e artigiani: dalle polizze obbligatorie a quelle consigliate, con cosa pesa sul premio e i criteri per scegliere bene.",
+      "seoTitle": "Assicurazioni PMI: le coperture che servono",
+      "seoDescription": "Polizze obbligatorie e consigliate per una piccola impresa, cosa pesa sul premio e come partire dalla mappa dei rischi. Guida per imprenditori.",
       "category": "Aziendale",
       "author": "nazario-manzo",
       "date": "1 Marzo 2025",
+      "updatedDate": "23 Dicembre 2026",
       "readTime": "9 min",
       "image": "https://images.unsplash.com/photo-1664575198308-3959904fa430?w=1200&q=80&fit=crop&auto=format",
       "sections": [
@@ -2845,7 +3310,7 @@
         },
         {
           "heading": "Come ottimizzare il budget assicurativo",
-          "body": "Affidarsi a un broker indipendente come FIM permette di confrontare le proposte delle 20 compagnie con cui lavoriamo e di togliere doppioni e buchi dalle polizze che hai. Il premio lo decide la compagnia: noi ti mostriamo le alternative, la scelta resta tua. La consulenza iniziale è sempre gratuita e senza impegno."
+          "body": "Affidarsi a un broker indipendente come FIM permette di confrontare le proposte delle compagnie con cui lavoriamo e di togliere doppioni e buchi dalle polizze che hai. Il premio lo decide la compagnia: noi ti mostriamo le alternative, la scelta resta tua. La consulenza iniziale è senza impegno."
         }
       ]
     }

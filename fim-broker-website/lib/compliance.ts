@@ -55,7 +55,7 @@ export const NORMATIVA_LABEL = `Reg. IVASS 40/2018 — Allegato 3 (MUP), agg. Pr
  * cambia: serve a distinguere "verificato e ancora valido" da "nessuno lo
  * guarda dal 2024".
  */
-export const ULTIMA_REVISIONE_ISO = '2026-08-19'
+export const ULTIMA_REVISIONE_ISO = '2026-12-23'
 
 /** La stessa data in forma leggibile, per la pagina pubblica. */
 export const ULTIMA_REVISIONE = new Date(`${ULTIMA_REVISIONE_ISO}T12:00:00Z`).toLocaleDateString(
@@ -84,6 +84,9 @@ export const RUI_NUMERO = 'B000405449'
  */
 export const RUI_DATA_ISCRIZIONE = '20 gennaio 2012'
 
+/** Iscrizione personale di Arturo Manzo, responsabile dell'attività di distribuzione. */
+export const RUI_ARTURO = { numero: 'B000008654', data: '22 novembre 2011' } as const
+
 /** Massimale della polizza RC professionale del broker. */
 export const RC_PROFESSIONALE_MASSIMALE = '€ 2.500.000'
 
@@ -95,7 +98,7 @@ export const FONDO_GARANZIA_BROKER = {
   gestore: 'CONSAP S.p.A.',
   denominazione: 'Fondo di garanzia per i mediatori di assicurazione e riassicurazione',
   indirizzo: 'Via Yser 14, 00198 Roma',
-  telefono: '06 85796538',
+  telefono: '06 85796888',
   email: 'fondobrokers@consap.it',
   url: 'https://www.consap.it/fondo-brokers/',
 } as const

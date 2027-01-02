@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Button from '@/components/ui/Button'
 import { trackPrenotazioneSubmit } from '@/lib/analytics'
 import { metaLeadFields } from '@/lib/metaLead'
+import { campagnaPerInvio } from '@/lib/campagnaBrowser'
 
 const UTM_SESSION_KEY = 'fim_utm'
 
@@ -18,7 +19,7 @@ function getStoredUtmSource(): string | undefined {
 
 const SERVIZI = [
   'Assicurazione Auto',
-  'Assicurazione Vita e Previdenza',
+  'Assicurazione Vita',
   'Assicurazione Casa',
   'Assicurazione Salute',
   'Polizze Aziendali',
@@ -56,6 +57,7 @@ export default function PrenotazioneForm() {
     website: '',
   })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
   const [minDate, setMinDate] = useState('')
   const [utmSource, setUtmSource] = useState<string | undefined>()
 
@@ -88,14 +90,19 @@ export default function PrenotazioneForm() {
     if (!formData.nome || !formData.email || !formData.telefono || !formData.data || !formData.orario || !formData.privacy) return
 
     setStatus('loading')
+    setErrorMsg('')
     // Stesso event_id per Pixel browser e Conversions API server → Meta deduplica.
     const meta = metaLeadFields()
     try {
       const res = await fetch('/api/prenota', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, ...meta }),
+        body: JSON.stringify({ ...formData, ...meta, campagna: campagnaPerInvio() }),
       })
+      if (res.status === 400) {
+        const { error } = await res.json()
+        setErrorMsg(typeof error === 'string' ? error : '')
+      }
       if (!res.ok) throw new Error()
       trackPrenotazioneSubmit(formData.servizio || 'non specificato', utmSource, meta.eventId)
       setStatus('success')
@@ -145,6 +152,7 @@ export default function PrenotazioneForm() {
           <label htmlFor="prenota-nome" className="label-field">Nome e Cognome *</label>
           <input
             id="prenota-nome"
+            autoComplete="name"
             type="text"
             name="nome"
             value={formData.nome}
@@ -158,7 +166,8 @@ export default function PrenotazioneForm() {
           <label htmlFor="prenota-email" className="label-field">Email *</label>
           <input
             id="prenota-email"
-            type="email"
+            autoComplete="email"
+            type="email" spellCheck={false}
             name="email"
             value={formData.email}
             onChange={handleChange}
@@ -175,6 +184,7 @@ export default function PrenotazioneForm() {
           <label htmlFor="prenota-telefono" className="label-field">Telefono *</label>
           <input
             id="prenota-telefono"
+            autoComplete="tel"
             type="tel"
             name="telefono"
             value={formData.telefono}
@@ -215,7 +225,7 @@ export default function PrenotazioneForm() {
             required
             className="input-field"
           />
-          <p className="text-xs text-gray-400 mt-1">Lun – Ven, giorni lavorativi</p>
+          <p className="text-xs text-gray-500 mt-1">Lun – Ven, giorni lavorativi</p>
         </div>
         <div>
           <label htmlFor="prenota-orario" className="label-field">Orario preferito *</label>
@@ -251,7 +261,7 @@ export default function PrenotazioneForm() {
           value={formData.note}
           onChange={handleChange}
           rows={3}
-          placeholder="Descrivi brevemente la tua situazione o le tue esigenze..."
+          placeholder="Descrivi brevemente la tua situazione o le tue esigenze…"
           className="input-field resize-none"
         />
       </div>
@@ -267,17 +277,16 @@ export default function PrenotazioneForm() {
           className="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
         />
         <span className="text-sm text-gray-600">
-          Accetto la{' '}
-          <a href="/privacy-policy" className="text-primary hover:underline" target="_blank">
-            Privacy Policy
-          </a>{' '}
-          e il trattamento dei dati personali per la gestione della prenotazione. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline" target="_blank">
+            informativa privacy
+          </a>.{' '}
+          I dati servono a FIM per gestire la prenotazione. *
         </span>
       </label>
 
       {status === 'error' && (
         <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
-          Errore nell&apos;invio. Riprova o chiamaci al +39 06 96883381.
+          {errorMsg || 'Errore nell\'invio. Riprova o chiamaci al +39 06 96883381.'}
         </div>
       )}
 

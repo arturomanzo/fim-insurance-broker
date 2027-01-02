@@ -9,6 +9,11 @@
  *
  * `scope` non è decorativo: impedisce che un token nato per cancellare
  * un'iscrizione valga per approvare un invio a tutta la lista.
+ *
+ * Il segreto (CLIENT_AUTH_SECRET) non è quello dell'Area Cliente
+ * (AREA_CLIENTE_SECRET, in `lib/clientAuth.ts`): un link di queste email non
+ * deve mai poter aprire una sessione. Il valore resta quello di sempre, così i
+ * link «disiscriviti» delle email già spedite continuano a funzionare.
  */
 
 function getSecret(): string {

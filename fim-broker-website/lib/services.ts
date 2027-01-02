@@ -1,4 +1,18 @@
 import { OBBLIGO_CATASTROFALE } from '@/lib/catastrofale'
+import { ivassLatina, ivassRcAuto } from '@/lib/osservatorio-data'
+import {
+  AEREO,
+  AUTO,
+  BANDIERA,
+  BILANCIA,
+  CASA,
+  CUORE,
+  OSPEDALE,
+  PALAZZO,
+  RICEVUTA,
+  SIGILLO,
+  type Forma,
+} from './icone'
 
 export interface Coverage {
   /** Cosa la polizza copre tipicamente. Lista concisa, snippet-friendly. */
@@ -14,7 +28,7 @@ export interface Service {
   title: string
   shortDescription: string
   description: string
-  icon: string
+  icon: Forma
   color: string
   image: string
   features: string[]
@@ -31,6 +45,16 @@ export interface Service {
   coverage?: Coverage
   /** Articoli e guide collegati, mostrati dopo le domande frequenti. */
   approfondimenti?: Array<{ titolo: string; href: string; descrizione: string }>
+  /**
+   * Titolo e descrizione per Google, se diversi da `title` e `shortDescription`.
+   * Con `seoTitle` la pagina esce come "seoTitle | FIM Broker" (entro ~60 car.).
+   */
+  seoTitle?: string
+  seoDescription?: string
+  /** H1 della pagina, se più descrittivo del nome breve usato in menu e breadcrumb. */
+  h1?: string
+  /** Sezioni di testo mostrate dopo "Cosa è incluso": una per ogni caso d'uso. */
+  sezioni?: Array<{ titolo: string; testo: string }>
 }
 
 export const services: Service[] = [
@@ -40,7 +64,7 @@ export const services: Service[] = [
     shortDescription: 'RC Auto, Kasko, Furto e Incendio. Le offerte di più compagnie a confronto sul tuo veicolo.',
     description:
       'Proteggi il tuo veicolo con le soluzioni assicurative più complete del mercato. Da FIM trovi polizze personalizzate per ogni esigenza, dalla semplice RC obbligatoria fino alla Kasko totale.',
-    icon: '🚗',
+    icon: AUTO,
     color: 'blue',
     image: '/images/brand/auto-road.jpg',
     features: [
@@ -67,8 +91,12 @@ export const services: Service[] = [
         answer: 'La Kasko copre i danni al tuo veicolo indipendentemente da chi ha causato il sinistro: incidenti colpa tua, grandine, atti vandalici e danni in sosta. Conviene su auto nuove o di valore superiore a 15.000€, o se percorri molti km/anno.',
       },
       {
+        question: 'Quanto costa in media la RC auto?',
+        answer: `Secondo l'indagine IPER di IVASS sul ${ivassRcAuto.periodo}, il prezzo medio della RC auto delle autovetture in Italia è ${ivassRcAuto.prezzoMedio} euro; in provincia di Latina è ${ivassLatina.media.toLocaleString('it-IT')} euro. Sono medie: il tuo premio dipende da classe di merito, età, zona, veicolo e garanzie. I dati completi sono nell'Osservatorio Prezzi.`,
+      },
+      {
         question: 'Posso cambiare assicurazione auto a metà anno?',
-        answer: 'Sì. Dopo il primo anno puoi disdire la polizza con 15 giorni di preavviso rispetto alla scadenza oppure aspettare la scadenza annuale. In alcuni casi la legge ti consente il recesso anticipato (es. vendita del veicolo, sinistro con liquidazione parziale).',
+        answer: "Di norma il cambio si fa alla scadenza, perché il contratto RC auto è annuale. Alla scadenza non serve la disdetta: per l'art. 170-bis del Codice delle Assicurazioni il contratto si chiude da solo, non si rinnova in modo tacito, e la compagnia ti tiene coperto fino a 15 giorni dopo, in attesa della nuova polizza. Prima della scadenza il contratto si può chiudere in casi come la vendita, la demolizione o il furto del veicolo, alle condizioni scritte in polizza.",
       },
       {
         question: 'Come funziona la classe di merito bonus/malus?',
@@ -109,35 +137,33 @@ export const services: Service[] = [
   },
   {
     slug: 'assicurazione-vita',
-    title: 'Assicurazione Vita e Previdenza',
-    shortDescription: 'Proteggi il futuro tuo e della tua famiglia con piani vita e previdenziali su misura.',
+    title: 'Assicurazione Vita',
+    shortDescription: 'Proteggi il futuro tuo e della tua famiglia con una polizza vita su misura.',
     description:
-      'Le polizze vita FIM garantiscono serenità finanziaria a te e alla tua famiglia. Offriamo soluzioni temporanee caso morte, miste, unit-linked e piani di accumulo previdenziale.',
-    icon: '❤️',
+      'Le polizze vita FIM garantiscono serenità finanziaria a te e alla tua famiglia. Offriamo temporanee caso morte, polizze miste e index-linked.',
+    icon: CUORE,
     color: 'red',
     image: '/images/brand/vita-structure.jpg',
     features: [
       'Vita temporanea caso morte',
       'Polizze miste',
-      'Unit-linked e Index-linked',
-      'Piani previdenziali integrativi',
+      'Index-linked',
       'Invalidità permanente',
       'Gravi malattie (Dread Disease)',
     ],
     benefits: [
-      'Pianificazione fiscale vantaggiosa',
-      'Deducibilità dei premi',
-      'Prodotti tradizionali o unit-linked, secondo il tuo profilo',
-      'Flessibilità nei versamenti',
+      'Capitale ai beneficiari che scegli tu',
+      'Detrazione del 19% sui premi caso morte, nei limiti di legge',
+      'Protezione o investimento, secondo il tuo profilo',
     ],
     faq: [
       {
         question: 'Posso dedurre i premi vita dalle tasse?',
-        answer: 'Sì. I premi per polizze caso morte e invalidità permanente non inferiore al 5% sono detraibili al 19% fino a 530€ annui, e fino a 1.291,14€ quelli per la non autosufficienza (art. 14, comma 1, lett. o), del Testo unico delle imposte sui redditi, D.Lgs. 117/2026, che dal 2027 ha preso il posto dell\'art. 15 del TUIR). Le polizze previdenziali complementari sono invece deducibili dal reddito fino a 5.164,57€/anno.',
+        answer: 'Sì. I premi per polizze vita caso morte e invalidità permanente sono detraibili al 19% fino a 530€ annui (art. 14, comma 1, lett. o), del Testo unico delle imposte sui redditi, D.Lgs. 117/2026, che dal 2027 ha preso il posto dell\'art. 15 del TUIR). La detrazione riguarda la parte di premio che copre il rischio, non quella investita.',
       },
       {
-        question: "Cos'è una polizza unit-linked?",
-        answer: 'Una unit-linked collega il capitale assicurato alle performance di fondi di investimento, combinando protezione assicurativa e potenziale di crescita finanziaria. Il capitale non è garantito ma offre maggiore rendimento potenziale rispetto alle polizze tradizionali a capitale garantito.',
+        question: "Cos'è una polizza index-linked?",
+        answer: 'È una polizza vita le cui prestazioni dipendono dall\'andamento di un indice o di un altro valore di riferimento. È un prodotto d\'investimento assicurativo: puoi perdere una parte del capitale, e una garanzia c\'è solo se la scrive il contratto. Prima della firma leggi il set informativo della compagnia: ricevi anche il documento con le informazioni chiave (KID) e il modulo informativo sull\'intermediario, e valutiamo se il prodotto è adeguato al tuo profilo.',
       },
       {
         question: 'Quanto capitale dovrei assicurare con una polizza vita?',
@@ -145,7 +171,7 @@ export const services: Service[] = [
       },
       {
         question: "Cosa succede se smetto di pagare i premi della polizza vita?",
-        answer: 'Dipende dal tipo di polizza. Le temporanee caso morte cessano la copertura. Le polizze miste e le unit-linked possono essere messe "in riduzione" (si mantiene una copertura ridotta senza pagare premi) o riscattate (rimborso del valore accumulato, con possibili penali). Contattaci prima di sospendere i pagamenti.',
+        answer: 'Dipende dal tipo di polizza. Le temporanee caso morte cessano la copertura. Le polizze miste e le index-linked, se il contratto lo prevede, possono essere messe "in riduzione" (si mantiene una copertura ridotta senza pagare premi) o riscattate (rimborso del valore accumulato, con possibili penali). Contattaci prima di sospendere i pagamenti.',
       },
       {
         question: "La polizza vita è pignorabile o tassabile in caso di eredità?",
@@ -164,7 +190,7 @@ export const services: Service[] = [
         'Invalidità permanente da malattia o infortunio (su garanzia)',
         'Rendita Long Term Care in caso di non autosufficienza',
         'Esonero pagamento premi in caso di invalidità totale',
-        'Capitale rivalutato per polizze miste/previdenziali',
+        'Capitale rivalutato per polizze miste',
         'Esenzione fiscale del capitale (artt. 17 e 26-ter D.P.R. 600/73)',
       ],
       notCovered: [
@@ -175,7 +201,7 @@ export const services: Service[] = [
         'Abuso di sostanze stupefacenti o alcool',
         'Conseguenze di azioni dolose dell\'assicurato',
       ],
-      note: 'Le esclusioni esatte e i periodi di carenza dipendono dalla compagnia e dal tipo di polizza (TCM, mista, unit-linked, LTC). FIM verifica per ogni cliente le condizioni più rilevanti prima della stipula.',
+      note: 'Le esclusioni esatte e i periodi di carenza dipendono dalla compagnia e dal tipo di polizza (TCM, mista, index-linked, LTC). FIM verifica per ogni cliente le condizioni più rilevanti prima della stipula.',
     },
   },
   {
@@ -184,7 +210,7 @@ export const services: Service[] = [
     shortDescription: 'Polizze complete per la tua abitazione: incendio, furto, RC del proprietario e molto altro.',
     description:
       'La tua casa è il tuo bene più prezioso. FIM offre polizze globali fabbricato e multirischio casa che coprono ogni tipo di danno, dal furto agli eventi atmosferici.',
-    icon: '🏠',
+    icon: CASA,
     color: 'green',
     image: '/images/brand/casa-model.jpg',
     features: [
@@ -199,7 +225,7 @@ export const services: Service[] = [
       'Copertura fabbricato e contenuto',
       'Valore a nuovo per i sinistri',
       'Perizia veloce',
-      'Premi competitivi',
+      'Preventivi di più compagnie a confronto',
     ],
     faq: [
       {
@@ -257,7 +283,7 @@ export const services: Service[] = [
     shortDescription: 'Polizze sanitarie individuali e collettive per accedere alle migliori cure mediche.',
     description:
       'La salute è il bene più prezioso. Con una polizza sanitaria accedi alle strutture private convenzionate, hai il rimborso delle spese mediche e un\'indennità in caso di infortunio, nei limiti del contratto.',
-    icon: '🏥',
+    icon: OSPEDALE,
     color: 'teal',
     image: '/images/brand/salute-dna.jpg',
     features: [
@@ -330,7 +356,7 @@ export const services: Service[] = [
     shortDescription: 'Soluzioni assicurative complete per imprese: RC, D&O, cyber risk, property e benefit aziendali.',
     description:
       'FIM è il partner assicurativo di fiducia per le imprese. Dalla RC professionale alla cyber risk, dalle polizze property ai piani welfare aziendale, proteggiamo ogni aspetto della tua attività.',
-    icon: '🏢',
+    icon: PALAZZO,
     color: 'purple',
     image: '/images/brand/cyber-chain.jpg',
     features: [
@@ -339,6 +365,7 @@ export const services: Service[] = [
       'Cyber risk e data breach',
       'Property e property all-risk',
       'Infortuni dipendenti',
+      'Assicurazione dei crediti commerciali',
       'Benefit e welfare aziendale',
     ],
     benefits: [
@@ -370,7 +397,7 @@ export const services: Service[] = [
       },
       {
         question: "Come funziona il risk management per le PMI?",
-        answer: "Il risk management aziendale parte da un'analisi dei rischi specifici dell'attività (operativi, legali, finanziari, reputazionali), poi si costruisce un programma assicurativo che copra i rischi più critici nel modo più efficiente. FIM offre consulenza di risk assessment gratuita per le aziende clienti, con revisione annuale del programma.",
+        answer: "Il risk management aziendale parte da un'analisi dei rischi specifici dell'attività (operativi, legali, finanziari, reputazionali), poi si costruisce un programma assicurativo che copra i rischi più critici nel modo più efficiente. FIM offre la consulenza di risk assessment alle aziende clienti, con revisione annuale del programma.",
       },
     ],
     priceFrom: 'Su preventivo',
@@ -392,6 +419,7 @@ export const services: Service[] = [
         'Atti di guerra e terrorismo (estensione opzionale)',
         'Sanzioni amministrative e penali non trasferibili per legge',
         'Errori professionali individuali (RC Professionale separata)',
+        'Fatture non pagate dai clienti (polizza crediti separata)',
         'Eventi pregressi alla stipula (no retroattività di default)',
       ],
       note: 'Le polizze aziendali si modellano sulla struttura specifica dell\'impresa (settore, fatturato, asset, personale). FIM costruisce il pacchetto su misura analizzando l\'intero profilo di rischio.',
@@ -403,12 +431,12 @@ export const services: Service[] = [
     shortDescription: 'Viaggia sereno con coperture mediche, annullamento viaggio e bagagli in tutto il mondo.',
     description:
       'Parti senza preoccupazioni con le polizze viaggio FIM. Dalla gita in Europa al viaggio intercontinentale, copriamo spese mediche, annullamento, ritardi e perdita bagagli.',
-    icon: '✈️',
+    icon: AEREO,
     color: 'orange',
     image: '/images/brand/viaggio-bussola.jpg',
     features: [
-      'Spese mediche allestero',
-      'Rimpatrio durgenza',
+      'Spese mediche all\'estero',
+      'Rimpatrio d\'urgenza',
       'Annullamento del viaggio',
       'Ritardo volo e bagaglio',
       'Responsabilità civile',
@@ -476,10 +504,45 @@ export const services: Service[] = [
     // compagnia sul singolo rilascio e FIM non ha dati per documentarli.
     slug: 'cauzioni-fideiussioni',
     title: 'Cauzioni e Fideiussioni',
+    // Search Console al 31/10/2026: posizione media 43 su "cauzioni", dove vincono
+    // compagnie e dizionari. Le ricerche alla nostra portata sono più precise
+    // ("cauzioni latina", "cauzioni provvisorie latina", "cauzioni doganali",
+    // "polizze fideiussorie"): titolo, H1 e sezioni rispondono a quelle.
+    seoTitle: 'Cauzioni e fideiussioni assicurative a Latina',
+    seoDescription:
+      "Garanzie provvisorie e definitive per le gare, cauzioni doganali, fiscali e per locazioni. Dalla pratica allo svincolo, con un broker a Cisterna di Latina.",
+    h1: 'Cauzioni e fideiussioni assicurative per imprese',
+    sezioni: [
+      {
+        titolo: 'Cauzione provvisoria e definitiva per le gare d\'appalto',
+        testo:
+          "Per partecipare a una gara pubblica il Codice dei contratti pubblici (D.Lgs. 36/2023) chiede una garanzia provvisoria, di regola pari al 2 per cento del valore della procedura: la stazione appaltante può abbassarla fino all'1 o alzarla fino al 4 (art. 106). Chi vince firma il contratto con una garanzia definitiva del 10 per cento dell'importo contrattuale (art. 117). Tutte e due possono essere fideiussioni assicurative. Il bando però decide il resto: testo della garanzia, durata, clausole, riduzioni. Per questo leggiamo il bando prima di chiedere l'emissione, non dopo.",
+      },
+      {
+        titolo: 'Garanzia sull\'anticipazione del prezzo',
+        testo:
+          "Quando il contratto prevede l'anticipazione del prezzo (art. 125 del D.Lgs. 36/2023), la stazione appaltante la versa all'impresa contro una garanzia. È la cauzione che più spesso si chiede in fretta, a contratto appena firmato, quindi conviene prepararla insieme alla definitiva.",
+      },
+      {
+        titolo: 'Cauzioni doganali e fiscali',
+        testo:
+          "Chi importa o esporta può pagare dazi, IVA all'importazione e accise in modo differito, o gestire un deposito doganale, solo se presta una garanzia. Il fisco la chiede in alcuni casi di rimborso IVA e di rateizzazione. Qui il testo lo fissa l'ente e i documenti richiesti cambiano da caso a caso: vi diciamo prima cosa serve, così la pratica non torna indietro.",
+      },
+      {
+        titolo: 'Fideiussioni per locazioni e cauzioni edilizie',
+        testo:
+          "Nei contratti di affitto, soprattutto commerciali, la fideiussione prende il posto del deposito in contanti: il locatore è garantito e l'impresa non immobilizza liquidità. Per i lavori edili il comune può chiedere una garanzia sugli oneri di urbanizzazione pagati a rate o sulle opere a scomputo. In entrambi i casi la garanzia va tenuta viva fino alla fine e poi svincolata per iscritto.",
+      },
+      {
+        titolo: 'Cauzioni per imprese della provincia di Latina',
+        testo:
+          "Il nostro ufficio è a Cisterna di Latina, in Via Roma 41. Se la vostra impresa partecipa a gare di comuni, consorzi ed enti della provincia di Latina o del Lazio, potete mandarci il disciplinare oppure passare in ufficio con il bando in mano. Lo leggiamo con voi e vi diciamo quale garanzia serve, con quale testo e quali documenti chiederà la compagnia. Premio ed emissione li decide la compagnia sul bilancio dell'impresa: noi presentiamo la pratica al meglio, l'esito non possiamo prometterlo.",
+      },
+    ],
     shortDescription: 'Cauzioni e fideiussioni assicurative per gare d\'appalto, contratti pubblici e privati, dogane, fisco e locazioni. Dalla richiesta allo svincolo.',
     description:
       'Una gara d\'appalto chiede una garanzia provvisoria per partecipare e una definitiva per firmare il contratto. Fisco e dogana la chiedono per rateizzazioni, rimborsi IVA e dazi, il locatore al posto del deposito in contanti. La fideiussione assicurativa fa lo stesso lavoro di quella bancaria senza toccare il fido in banca. Noi prepariamo la pratica con i documenti che la compagnia chiederà, controlliamo che il testo della garanzia sia quello richiesto dal bando e seguiamo le riduzioni e lo svincolo fino alla fine. Premio e capacità di rilascio li decide la compagnia sul bilancio dell\'impresa: possiamo presentarla al meglio, non promettere l\'esito.',
-    icon: '🔐',
+    icon: SIGILLO,
     color: 'amber',
     image: '/images/brand/cauzioni-seal.jpg',
     features: [
@@ -565,12 +628,125 @@ export const services: Service[] = [
     ],
   },
   {
+    // Pagina della polizza crediti commerciali (26/11/2026, richiesta di Arturo).
+    // Niente nome della compagnia, niente percentuali di indennizzo o di premio:
+    // le fissa la polizza della compagnia proposta e FIM non ha dati per
+    // documentarle sul sito. Da non confondere con il «recupero crediti» della
+    // tutela legale, che paga l'avvocato e non la perdita.
+    slug: 'assicurazione-crediti',
+    title: 'Assicurazione dei Crediti',
+    seoTitle: 'Assicurazione dei crediti commerciali per le imprese',
+    seoDescription:
+      "La polizza che rimborsa la perdita quando un cliente non paga le fatture: valutazione dei clienti, recupero e indennizzo. Come funziona e cosa serve per il preventivo.",
+    h1: 'Assicurazione dei crediti commerciali',
+    sezioni: [
+      {
+        titolo: 'Come funziona, passo per passo',
+        testo:
+          "Prima di vendere a un cliente chiedete alla compagnia di valutarlo, e lo stesso vale per i clienti che avete già. La compagnia vi dice fino a che importo lo copre: è il fido. Voi fatturate come sempre, restando dentro quel fido. Se una fattura non viene pagata la segnalate entro il termine scritto in polizza, e il recupero lo segue la compagnia. Se il cliente finisce in una procedura concorsuale, o il mancato pagamento dura oltre il termine di polizza, la compagnia vi paga la quota coperta della perdita, al netto della franchigia.",
+      },
+      {
+        titolo: 'A chi serve',
+        testo:
+          "Alle imprese che vendono ad altre imprese con pagamento a 30, 60, 90 giorni o più: produttori, grossisti, distributori, aziende di servizi, imprese edili che lavorano per committenti privati. Il segnale da guardare è il peso dei crediti sul fatturato: quando una parte importante dei ricavi dell'anno è ancora da incassare, basta un cliente grosso che si ferma per mettere in difficoltà la cassa. Serve anche a chi esporta, perché valutare e inseguire un cliente all'estero costa molto di più.",
+      },
+      {
+        titolo: 'Recupero crediti della tutela legale e polizza crediti: non sono la stessa cosa',
+        testo:
+          "La tutela legale aziende può comprendere il recupero dei crediti commerciali: paga l'avvocato e le spese della causa, ma se il cliente non ha più nulla la perdita resta a voi. La polizza crediti fa il lavoro opposto: la compagnia valuta i clienti prima, segue il recupero e, se non riesce, vi rimborsa la quota coperta delle fatture. Le due coperture possono stare insieme.",
+      },
+      {
+        titolo: 'Più credito in banca',
+        testo:
+          "Il diritto all'indennizzo si può cedere alla banca. Con i crediti assicurati la banca rischia meno sulle anticipazioni di fatture e sul factoring, e la trattativa sui fidi parte da una base più solida. Le condizioni le decide la banca: noi prepariamo la documentazione della polizza che vi chiederà.",
+      },
+    ],
+    shortDescription: 'La polizza che vi rimborsa quando un cliente non paga le fatture: valutazione dei clienti, recupero e indennizzo, in Italia e all\'estero.',
+    description:
+      'Vendere con pagamento a 60 o 90 giorni vuol dire fare credito ai clienti. Se uno di loro fallisce o smette di pagare, la perdita arriva dritta sulla cassa. La polizza crediti la copre: la compagnia valuta i vostri clienti e assegna a ciascuno un fido, segue il recupero delle fatture non pagate e, se il recupero non riesce, vi rimborsa la quota coperta della perdita. Noi cerchiamo la compagnia adatta alla vostra impresa, prepariamo la pratica con i dati che chiederà e vi seguiamo quando un cliente non paga. Premio, percentuale di copertura e franchigia li decide la compagnia sui vostri numeri.',
+    icon: RICEVUTA,
+    color: 'emerald',
+    image: '/images/brand/strategy-mapping.jpg',
+    features: [
+      'Copertura dell\'insolvenza dei clienti (fallimento e altre procedure concorsuali)',
+      'Copertura del mancato pagamento che si protrae oltre il termine di polizza',
+      'Clienti in Italia e all\'estero',
+      'Valutazione dei clienti e fido per ciascuno',
+      'Recupero delle fatture non pagate seguito dalla compagnia',
+      'Cessione dell\'indennizzo alla banca',
+    ],
+    benefits: [
+      'Sapete prima con quali clienti lavorare tranquilli e a chi chiedere un anticipo o una garanzia',
+      'Il sollecito e il recupero non li fate voi: il rapporto col cliente non si rovina',
+      'Una perdita su un cliente grosso non vi mette in crisi la cassa',
+      'Con i crediti assicurati è più facile parlare con la banca di anticipi e fidi',
+      'Cerchiamo la compagnia adatta e leggiamo le condizioni prima della firma',
+      'Quando un cliente non paga, la segnalazione e la pratica le seguiamo con voi',
+    ],
+    faq: [
+      {
+        question: 'Cos\'è l\'assicurazione dei crediti commerciali?',
+        answer: 'È la polizza che protegge le fatture emesse ad altre imprese con pagamento dilazionato. La compagnia valuta i vostri clienti, assegna a ciascuno un fido e, se un cliente fallisce o non paga oltre il termine fissato in polizza, vi rimborsa la quota coperta della perdita, al netto della franchigia.',
+      },
+      {
+        question: 'Devo assicurare tutti i clienti o posso scegliere quelli che mi preoccupano?',
+        answer: 'Di regola si assicura tutto il portafoglio dei clienti che sono imprese, non solo quelli a rischio: è quello che permette alla compagnia di fare un premio sostenibile. Alcune polizze permettono di limitarsi all\'Italia o all\'export, o di gestire in modo semplificato i clienti di importo piccolo.',
+      },
+      {
+        question: 'Cosa succede quando un cliente non paga?',
+        answer: 'Segnalate la fattura scaduta entro il termine scritto in polizza. Da lì il recupero lo segue la compagnia, con i suoi legali e i suoi corrispondenti all\'estero. Se il cliente entra in una procedura concorsuale, o il recupero non riesce nei tempi previsti, la compagnia paga la quota coperta della perdita. Se dopo l\'indennizzo recupera altro, la parte che vi spetta torna a voi.',
+      },
+      {
+        question: 'Cosa resta fuori?',
+        answer: 'Di norma le vendite ai privati consumatori, alle società del vostro gruppo e, in molte polizze, agli enti pubblici. Restano fuori le forniture a clienti senza fido o la parte che lo supera, e le fatture che il cliente contesta, finché la contestazione non è risolta. L\'elenco preciso lo danno le condizioni della compagnia, che leggiamo con voi prima della firma.',
+      },
+      {
+        question: 'Quanto costa?',
+        answer: 'Il premio lo calcola la compagnia su fatturato assicurato, settore, termini di pagamento, numero dei clienti e perdite degli ultimi anni. Una tariffa valida per tutti non esiste: vi presentiamo il premio sul vostro caso, con percentuale di copertura e franchigia, prima di chiedervi qualsiasi firma.',
+      },
+      {
+        question: 'Cosa serve per il preventivo?',
+        answer: 'Fatturato annuo e quanto ne vendete a credito, in Italia e all\'estero; i termini di pagamento che date di solito; l\'elenco dei clienti principali con partita IVA, fatturato annuo con ciascuno e fido che vorreste; le perdite su crediti degli ultimi tre anni e le fatture scadute non pagate di oggi; visura camerale e ultimo bilancio.',
+      },
+    ],
+    priceFrom: 'Su preventivo',
+    priceNote: 'Il premio lo calcola la compagnia su fatturato assicurato, settore, termini di pagamento e perdite degli ultimi anni.',
+    coverage: {
+      covered: [
+        'Insolvenza del cliente: fallimento, liquidazione giudiziale e altre procedure concorsuali',
+        'Mancato pagamento che dura oltre il termine fissato in polizza',
+        'Fatture verso imprese in Italia e all\'estero, entro il fido concesso',
+        'Recupero delle fatture non pagate, seguito dalla compagnia',
+      ],
+      notCovered: [
+        'Vendite a privati consumatori',
+        'Vendite a società del vostro gruppo e, in molte polizze, a enti pubblici',
+        'Forniture a clienti senza fido o la parte oltre il fido',
+        'Fatture contestate dal cliente, finché la contestazione non è risolta',
+        'Il rimborso dell\'intera fattura: resta a voi la quota non coperta e la franchigia',
+      ],
+      note: 'Percentuale di copertura, franchigia, termini per segnalare i mancati pagamenti e tempi dell\'indennizzo cambiano da compagnia a compagnia: valgono quelli della polizza. Prima della firma ricevete il set informativo della compagnia proposta.',
+    },
+    approfondimenti: [
+      {
+        titolo: 'Tutela legale aziende',
+        href: '/servizi/tutela-legale-aziende',
+        descrizione: 'Le spese legali per le controversie dell\'impresa, compreso il recupero dei crediti: paga l\'avvocato, non la perdita.',
+      },
+      {
+        titolo: 'Cauzioni e fideiussioni',
+        href: '/servizi/cauzioni-fideiussioni',
+        descrizione: 'Le garanzie per gare, dogane, fisco e locazioni: l\'altra polizza che parla con la banca dell\'impresa.',
+      },
+    ],
+  },
+  {
     slug: 'tutela-legale-aziende',
     title: 'Tutela Legale Aziende',
     shortDescription: 'Protezione legale a 360° per imprenditori, amministratori e aziende: tutela penale, D&O e controversie commerciali.',
     description:
       'La RC Azienda copre i danni causati a terzi, ma lascia scoperti i costi legali dell\'imprenditore e dei suoi amministratori. Con la Tutela Legale Aziende completiamo la protezione: spese di avvocato, perito, CTU e consulenti in procedimenti penali, contenziosi con dipendenti, fornitori e clienti, e azioni di responsabilità contro amministratori e sindaci. Una copertura indispensabile in un\'epoca in cui un procedimento penale per reati colposi o la responsabilità amministrativa ex D.Lgs. 231/2001 possono colpire qualsiasi impresa.',
-    icon: '⚖️',
+    icon: BILANCIA,
     color: 'indigo',
     image: '/images/brand/tutela-legale.jpg',
     features: [
@@ -585,7 +761,7 @@ export const services: Service[] = [
     ],
     benefits: [
       'Completa la RC Azienda: protegge l\'imprenditore oltre i danni a terzi',
-      'Massimali fino a 500.000€ per sinistro',
+      'Massimale scelto sulla tua attività, scritto in polizza',
       'Nessuna franchigia sulle spese legali',
       'Rete di studi legali convenzionati o libera scelta',
       'Consulenza legale telefonica illimitata',
@@ -613,7 +789,7 @@ export const services: Service[] = [
       },
       {
         question: 'Quanto costa la Tutela Legale per una PMI?',
-        answer: 'Il premio lo calcola la compagnia su fatturato, settore di attività, numero di dipendenti e massimale scelto, e cresce con gli ambiti di tutela inclusi. Come broker indipendenti confrontiamo le offerte delle compagnie specializzate in tutela legale, a partire da Roland, con cui abbiamo un mandato diretto.',
+        answer: 'Il premio lo calcola la compagnia su fatturato, settore di attività, numero di dipendenti e massimale scelto, e cresce con gli ambiti di tutela inclusi. Come broker indipendenti confrontiamo le offerte delle compagnie specializzate in tutela legale, a partire da Roland, con cui abbiamo un accordo diretto.',
       },
     ],
     priceFrom: 'Su preventivo',
@@ -646,14 +822,14 @@ export const services: Service[] = [
     shortDescription: 'Analisi dei rischi, programmi assicurativi su misura e monitoraggio continuo. Prima i rischi, poi la copertura.',
     description:
       'Il Risk Management è il cuore del lavoro di un vero broker. Non partiamo dalla polizza ma dall\'analisi dei rischi reali della tua attività: operativi, patrimoniali, legali, reputazionali e di business continuity. Solo dopo aver mappato e pesato ogni esposizione costruiamo il programma assicurativo ottimale — nessuna copertura inutile, nessun gap pericoloso. Questo approccio consulenziale è ciò che distingue FIM da un semplice intermediario: non vendiamo polizze, gestiamo rischi.',
-    icon: '🎯',
+    icon: BANDIERA,
     color: 'slate',
     image: '/images/brand/shield-craft.jpg',
     features: [
       'Risk assessment: mappatura completa dei rischi aziendali',
       'Analisi di impatto (BIA — Business Impact Analysis)',
       'Progettazione del programma assicurativo ottimale',
-      'Selezione e piazzamento presso 20 compagnie partner',
+      'Selezione e piazzamento presso le compagnie con cui lavoriamo',
       'Revisione annuale del portafoglio e adeguamento coperture',
       'Claims management: gestione sinistri dalla denuncia alla liquidazione',
       'Business Continuity Planning (BCP)',
@@ -664,7 +840,7 @@ export const services: Service[] = [
       'Premi rivisti: via doppioni e coperture che non servono',
       'Un unico interlocutore per tutte le polizze e tutti i sinistri',
       'Report annuale di risk review con raccomandazioni concrete',
-      'Consulenza gratuita: la prima analisi non costa nulla',
+      'Prima analisi dei rischi senza impegno',
     ],
     faq: [
       {
@@ -673,7 +849,7 @@ export const services: Service[] = [
       },
       {
         question: 'Come funziona il percorso di Risk Management con FIM?',
-        answer: 'Il percorso si articola in 4 fasi: 1) Mappatura dei rischi — sopralluogo, intervista con la direzione, analisi bilancio e contratti; 2) Analisi di impatto — ogni rischio viene classificato per probabilità e gravità, con una matrice dei rischi visuale; 3) Programma assicurativo — progettiamo le coperture, chiediamo preventivi alle 20 compagnie partner, ti presentiamo un confronto trasparente; 4) Monitoraggio — ogni anno rivediamo il programma, adeguiamo le coperture all\'evoluzione dell\'azienda e gestiamo i sinistri.',
+        answer: 'Il percorso si articola in 4 fasi: 1) Mappatura dei rischi — sopralluogo, intervista con la direzione, analisi bilancio e contratti; 2) Analisi di impatto — ogni rischio viene classificato per probabilità e gravità, con una matrice dei rischi visuale; 3) Programma assicurativo — progettiamo le coperture, chiediamo preventivi alle compagnie con cui lavoriamo, ti presentiamo un confronto trasparente; 4) Monitoraggio — ogni anno rivediamo il programma, adeguiamo le coperture all\'evoluzione dell\'azienda e gestiamo i sinistri.',
       },
       {
         question: 'Il Risk Assessment iniziale è gratuito?',
@@ -681,7 +857,7 @@ export const services: Service[] = [
       },
       {
         question: 'In cosa si differenzia il Risk Management di FIM rispetto a un agente assicurativo?',
-        answer: 'Un agente rappresenta una o poche compagnie e propone i prodotti del suo mandato. FIM è un broker indipendente iscritto al RUI (Sez. B n. B000405449): non rappresentiamo nessuna compagnia, ma solo i tuoi interessi. Questo significa che analizziamo i rischi in modo oggettivo, confrontiamo le offerte di 20 compagnie e scegliamo la soluzione migliore per te — non per la compagnia. E in caso di sinistro stiamo dalla tua parte: seguiamo la pratica e trattiamo con la compagnia.',
+        answer: 'Un agente rappresenta una o poche compagnie e propone i prodotti del suo mandato. FIM è un broker indipendente iscritto al RUI (Sez. B n. B000405449): non rappresentiamo nessuna compagnia, ma solo i tuoi interessi. Questo significa che analizziamo i rischi in modo oggettivo, confrontiamo le offerte delle compagnie con cui lavoriamo e ti proponiamo quella più adatta a te, non alla compagnia. E in caso di sinistro stiamo dalla tua parte: seguiamo la pratica e trattiamo con la compagnia.',
       },
       {
         question: 'Il Risk Management è utile anche per una piccola impresa?',
@@ -692,7 +868,7 @@ export const services: Service[] = [
         answer: 'Il report annuale include: aggiornamento della mappa dei rischi (nuove attività, nuovi asset, cambiamenti normativi), verifica dell\'adeguatezza dei massimali e dei valori assicurati, analisi dell\'andamento sinistri, raccomandazioni su coperture da aggiungere, rimuovere o modificare, e un benchmark dei premi rispetto al mercato. Lo presentiamo in un incontro dedicato con la direzione, in modo da prendere decisioni informate.',
       },
     ],
-    priceFrom: 'consulenza gratuita',
+    priceFrom: 'consulenza senza impegno',
     priceNote: 'Risk assessment iniziale senza impegno. Il servizio di risk management è incluso nella gestione del portafoglio assicurativo.',
   },
 ]

@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { rateLimit } from '@/lib/rateLimit'
+import { contieneLink, ERRORE_LINK_NEL_NOME } from '@/lib/linkNeiCampi'
 import { sendLeadFromRequest } from '@/lib/metaCapi'
+import { inviaLead } from '@/lib/codaLead'
+import { pulisciCampagna } from '@/lib/campagna'
+import { leadPrenotazione } from '@/lib/leadModuli'
 
 interface PrenotaRequest {
   nome: string
@@ -12,6 +16,8 @@ interface PrenotaRequest {
   orario: string
   note?: string
   privacy: boolean
+  /** Da quale campagna arriva (lib/campagnaBrowser.ts): la ripulisce pulisciCampagna. */
+  campagna?: unknown
   website?: string // honeypot
   // Meta CAPI (vedi lib/metaLead.ts): deduplica col Pixel browser
   eventId?: string
@@ -136,10 +142,7 @@ function buildTeamEmailHtml(data: {
 </html>`
 }
 
-function buildClientConfirmHtml(rawNome: string, rawData: string, rawOrario: string, rawServizio: string): string {
-  const nome = escapeHtml(rawNome)
-  const servizio = escapeHtml(rawServizio)
-
+function buildClientConfirmHtml(rawData: string, rawOrario: string): string {
   return `
 <!DOCTYPE html>
 <html lang="it">
@@ -154,7 +157,7 @@ function buildClientConfirmHtml(rawNome: string, rawData: string, rawOrario: str
       <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0; font-size: 15px;">FIM Insurance Broker</p>
     </div>
     <div style="padding: 32px;">
-      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Gentile <strong>${nome}</strong>,</p>
+      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Buongiorno,</p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 20px;">
         Abbiamo ricevuto la tua richiesta di consulenza. Ti contatteremo <strong>entro poche ore</strong>
         per confermare l'appuntamento.
@@ -165,7 +168,6 @@ function buildClientConfirmHtml(rawNome: string, rawData: string, rawOrario: str
         <p style="margin: 0; font-size: 20px; font-weight: 900; color: #0B1F3A;">
           📅 ${formatDate(rawData)} alle ${rawOrario}
         </p>
-        ${servizio ? `<p style="margin: 6px 0 0; font-size: 14px; color: #475569;">${servizio}</p>` : ''}
       </div>
 
       <p style="font-size: 14px; color: #64748b; margin: 0 0 24px;">
@@ -224,6 +226,10 @@ export async function POST(req: NextRequest) {
     if (!validateEmail(email)) {
       return NextResponse.json({ error: 'Indirizzo email non valido' }, { status: 400 })
     }
+    // Prima di lead, CAPI e mail: un link nel nome è spam (vedi lib/linkNeiCampi.ts)
+    if (contieneLink(nome)) {
+      return NextResponse.json({ error: ERRORE_LINK_NEL_NOME }, { status: 400 })
+    }
     if (!body.privacy) {
       return NextResponse.json({ error: 'Consenso privacy obbligatorio' }, { status: 400 })
     }
@@ -254,6 +260,13 @@ export async function POST(req: NextRequest) {
       contentCategory: 'prenotazione',
     })
 
+    // Prima l'archivio del gestionale (lib/codaLead.ts: se non risponde il lead
+    // va in coda), poi le mail, che restano come prima. inviaLead non lancia mai.
+    await inviaLead(
+      leadPrenotazione({ id: bookingData.id, nome, email, telefono, servizio, data, orario, note, campagna: pulisciCampagna(body.campagna) }),
+      'prenota consulenza',
+    )
+
     if (resend) {
       await Promise.all([
         resend.emails.send({
@@ -266,7 +279,7 @@ export async function POST(req: NextRequest) {
           from: FIM_FROM,
           to: [email],
           subject: 'Richiesta consulenza ricevuta — FIM Insurance Broker',
-          html: buildClientConfirmHtml(nome, data, orario, servizio),
+          html: buildClientConfirmHtml(data, orario),
         }),
       ])
     } else if (process.env.NODE_ENV !== 'production') {

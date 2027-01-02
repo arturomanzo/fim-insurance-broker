@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import FimLogo from '@/components/ui/FimLogo'
 import { OPEN_COOKIE_PREFERENCES_EVENT } from '@/components/ui/CookieBanner'
+import { ZONE, zonaHref } from '@/lib/zone'
 
 const serviceLinks = [
   { href: '/servizi/assicurazione-auto', label: 'Assicurazione Auto' },
@@ -13,6 +14,7 @@ const serviceLinks = [
   { href: '/servizi/polizze-aziendali', label: 'Polizze Aziendali' },
   { href: '/servizi/assicurazione-viaggio', label: 'Assicurazione Viaggio' },
   { href: '/servizi/cauzioni-fideiussioni', label: 'Cauzioni e Fideiussioni' },
+  { href: '/servizi/assicurazione-crediti', label: 'Assicurazione dei Crediti' },
   { href: '/servizi/tutela-legale-aziende', label: 'Tutela Legale Aziende' },
   { href: '/servizi/risk-management', label: 'Risk Management' },
 ]
@@ -25,6 +27,7 @@ const soluzioniLinks = [
   { href: '/sinistri', label: 'Gestione Sinistri' },
   { href: '/quiz-polizza', label: 'Quiz: che polizza ti serve?' },
   { href: '/calcolatore-rischi', label: 'Calcolatore del Rischio' },
+  { href: '/verifica-requisiti', label: 'Verifica requisiti di un bando' },
   { href: '/osservatorio-prezzi', label: 'Osservatorio Prezzi' },
   { href: '/glossario', label: 'Glossario Assicurativo' },
 ]
@@ -99,7 +102,19 @@ function NewsletterForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!consent) return
+    // Il pulsante resta attivo: se manca qualcosa lo diciamo qui, accanto al modulo.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMsg('Scrivi un indirizzo email valido.')
+      setStatus('error')
+      document.getElementById('newsletter-email')?.focus()
+      return
+    }
+    if (!consent) {
+      setErrorMsg('Spunta il consenso per iscriverti.')
+      setStatus('error')
+      document.getElementById('newsletter-consenso')?.focus()
+      return
+    }
     setStatus('loading')
     setErrorMsg('')
     try {
@@ -141,10 +156,13 @@ function NewsletterForm() {
   return (
     <form className="space-y-3" onSubmit={handleSubmit} noValidate>
       <input
-        type="email"
+        id="newsletter-email"
+        type="email" spellCheck={false}
         value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        onChange={(e) => { setEmail(e.target.value); if (status === 'error') setStatus('idle') }}
         placeholder="La tua email"
+        aria-label="La tua email"
+        autoComplete="email"
         required
         disabled={status === 'loading'}
         className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/40 text-sm focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60"
@@ -161,9 +179,10 @@ function NewsletterForm() {
       />
       <label className="flex items-start gap-2 cursor-pointer">
         <input
+          id="newsletter-consenso"
           type="checkbox"
           checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
+          onChange={(e) => { setConsent(e.target.checked); if (status === 'error') setStatus('idle') }}
           disabled={status === 'loading'}
           className="mt-0.5 w-4 h-4 accent-accent flex-shrink-0"
         />
@@ -175,11 +194,11 @@ function NewsletterForm() {
         </span>
       </label>
       {status === 'error' && (
-        <p className="text-red-300 text-xs">{errorMsg}</p>
+        <p role="alert" className="text-red-300 text-xs">{errorMsg}</p>
       )}
       <button
         type="submit"
-        disabled={status === 'loading' || !consent}
+        disabled={status === 'loading'}
         className="w-full px-4 py-2.5 bg-accent text-primary font-semibold text-sm rounded-lg hover:bg-accent-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {status === 'loading' ? 'Iscrizione in corso…' : 'Iscriviti'}
@@ -222,6 +241,18 @@ export default function Footer() {
                 </svg>
                 Via Roma 41, 04012 Cisterna di Latina (LT)
               </div>
+              {/* Le pagine locali: senza un link dal sito Google le trattava come isolate */}
+              <p className="text-white/70 pl-6">
+                Broker a{' '}
+                {ZONE.map((z, i) => (
+                  <span key={z.slug}>
+                    {i > 0 && ' · '}
+                    <Link href={zonaHref(z)} className="hover:text-white underline-offset-2 hover:underline transition-colors">
+                      {z.citta}
+                    </Link>
+                  </span>
+                ))}
+              </p>
             </div>
             {/* Social */}
             <div className="flex items-center gap-3 mt-5">
@@ -302,7 +333,7 @@ export default function Footer() {
 
             {/* RUI */}
             <div className="mt-6 p-3 bg-white/5 rounded-lg border border-white/10">
-              <p className="text-white/50 text-xs">
+              <p className="text-white/50 text-xs [overflow-wrap:anywhere]">
                 FIM Insurance Broker S.a.s. di Manzo Arturo & C.<br />
                 Iscrizione RUI Sez. B n. B000405449<br />
                 P.IVA 02637640596 — REA LT - 187466<br />

@@ -8,7 +8,7 @@
     "Il controllo automatico ferma le norme sconosciute o inventate. NON può dimostrare che una frase",
     "descriva correttamente la norma che cita: quello resta lavoro di chi rilegge."
   ],
-  "aggiornato": "2026-10-31",
+  "aggiornato": "2027-01-02",
   "norme": [
     {
       "id": "L-289-2002",
@@ -94,9 +94,9 @@
         "1124/1965"
       ],
       "stato": "verificata",
-      "oggetto": "Testo unico infortuni. Art. 4 n. 5: fra le persone assicurate «gli insegnanti e gli alunni delle scuole o istituti di istruzione di qualsiasi ordine e grado, anche privati, che attendano ad esperienze tecnico-scientifiche od esercitazioni pratiche, o che svolgano esercitazioni di lavoro». Era il perimetro storico della tutela INAIL scolastica, prima dell'estensione del 2023. Art. 112: le prestazioni si prescrivono in tre anni.",
+      "oggetto": "Testo unico infortuni. Art. 4 n. 5: fra le persone assicurate «gli insegnanti e gli alunni delle scuole o istituti di istruzione di qualsiasi ordine e grado, anche privati, che attendano ad esperienze tecnico-scientifiche od esercitazioni pratiche, o che svolgano esercitazioni di lavoro». Era il perimetro storico della tutela INAIL scolastica, prima dell'estensione del 2023. Art. 112: le prestazioni si prescrivono in tre anni. Letto il 31/10/2026: art. 4, primo comma, n. 3, fra le persone assicurate «gli artigiani, che prestano abitualmente opera manuale nelle rispettive imprese». Letti il 15/11/2026: art. 68, l'indennità per inabilità temporanea assoluta decorre «dal quarto giorno successivo a quello in cui è avvenuto l'infortunio» ed è pari al 60% della retribuzione giornaliera (75% dal novantunesimo giorno); art. 73, il datore di lavoro paga l'intera retribuzione per la giornata dell'infortunio e il 60% per i giorni di carenza.",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1965-06-30;1124~art4",
-      "verificata_il": "2026-08-27"
+      "verificata_il": "2026-11-15"
     },
     {
       "id": "DL-48-2023",
@@ -226,9 +226,9 @@
         "209/2005"
       ],
       "stato": "verificata",
-      "oggetto": "Codice delle Assicurazioni Private. Letti: art. 109 (RUI), 122 e 122-bis (obbligo RC auto e deroghe), 123 (natanti), 128 (massimali minimi), titolo X (assicurazione obbligatoria veicoli e natanti), 164 (modalità di gestione dei sinistri di tutela legale), 173 (definizione di tutela legale). Letti il 30/10/2026: art. 117 (conto separato; c. 3-bis fideiussione al 4% in alternativa), art. 118 (il premio pagato al broker libera il contraente solo se l'accordo con l'impresa lo prevede, c. 2), art. 119-bis (regole di comportamento), art. 120-bis (natura del compenso prima della conclusione; importo dell'onorario), art. 131, c. 2-bis (provvigioni RC auto), art. 143 (denuncia con il modulo).",
+      "oggetto": "Codice delle Assicurazioni Private. Letti: art. 109 (RUI), 122 e 122-bis (obbligo RC auto e deroghe), 123 (natanti), 128 (massimali minimi), titolo X (assicurazione obbligatoria veicoli e natanti), 164 (modalità di gestione dei sinistri di tutela legale), 173 (definizione di tutela legale). Letti il 30/10/2026: art. 117 (conto separato; c. 3-bis fideiussione al 4% in alternativa), art. 118 (il premio pagato al broker libera il contraente solo se l'accordo con l'impresa lo prevede, c. 2), art. 119-bis (regole di comportamento), art. 120-bis (natura del compenso prima della conclusione; importo dell'onorario), art. 131, c. 2-bis (provvigioni RC auto), art. 143 (denuncia con il modulo). Letti il 07/11/2026: art. 119-ter, c. 1 e 2 (informazioni su richieste ed esigenze prima del contratto; ogni contratto proposto coerente con esse), art. 134, c. 3 (la classe di merito si riferisce al proprietario), art. 171 (vendita del veicolo: a scelta irrevocabile dell'alienante risoluzione con rimborso del rateo, cessione all'acquirente o sostituzione con altro veicolo; obbligo di avviso; copertura sul nuovo veicolo dal nuovo certificato).",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209",
-      "verificata_il": "2026-10-30"
+      "verificata_il": "2026-11-07"
     },
     {
       "id": "177-2024",
@@ -495,6 +495,17 @@
       "verificata_il": "2026-10-30"
     },
     {
+      "id": "REG-IVASS-58-2026",
+      "citazione": "Reg. IVASS 58/2026",
+      "chiavi": [
+        "58/2026"
+      ],
+      "stato": "verificata",
+      "oggetto": "Regolamento IVASS n. 58 del 10 febbraio 2026: informazioni aggiuntive dell'attestazione di sinistralità pregressa (Reg. UE 2024/1855) e classe di merito di conversione universale. Art. 8: in caso di cessazione documentata del rischio l'ultimo attestato vale cinque anni dalla scadenza del contratto; oltre 15 giorni dalla scadenza serve la dichiarazione di mancato utilizzo. Art. 10: lett. c) passaggio fra coniugi, uniti civilmente e conviventi; lett. e) stessa classe sul nuovo veicolo se si dimostra vendita, demolizione, furto denunciato, cessazione della circolazione, esportazione o conto vendita del precedente; lett. k) con la cessione del contratto il cessionario tiene la classe fino alla scadenza, poi CU 14, e il cedente la conserva per la validità dell'attestato.",
+      "fonte": "https://www.ivass.it/normativa/nazionale/secondaria-ivass/regolamenti/2026/n58/index.html",
+      "verificata_il": "2026-11-07"
+    },
+    {
       "id": "DLGS-231-2007",
       "citazione": "D.Lgs. 231/2007",
       "chiavi": [
@@ -671,6 +682,17 @@
       "verificata_il": "2026-10-30"
     },
     {
+      "id": "CC-1910",
+      "citazione": "art. 1910 c.c.",
+      "chiavi": [
+        "cc-1910"
+      ],
+      "stato": "verificata",
+      "oggetto": "Più assicurazioni per lo stesso rischio presso assicuratori diversi: l'assicurato deve avvisare ciascuno di tutte le altre; se omette l'avviso con dolo, gli assicuratori non pagano. Al sinistro avvisa tutti indicando gli altri e può chiedere a ciascuno l'indennità del proprio contratto, purché il totale non superi il danno; regresso proporzionale fra assicuratori.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1910",
+      "verificata_il": "2026-11-07"
+    },
+    {
       "id": "CC-1913",
       "citazione": "art. 1913 c.c.",
       "chiavi": [
@@ -702,6 +724,17 @@
       "oggetto": "Testo unico dell'imposta di registro e degli altri tributi indiretti, compresa l'imposta su successioni e donazioni. Art. 97, c. 1, lett. c): non entrano nell'attivo ereditario le indennità spettanti per diritto proprio agli eredi da assicurazioni stipulate dal defunto. Ha sostituito l'art. 12 del D.Lgs. 346/1990, oggi abrogato.",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-08-01;123",
       "verificata_il": "2026-10-30"
+    },
+    {
+      "id": "L-234-2021",
+      "citazione": "L. 234/2021",
+      "chiavi": [
+        "234/2021"
+      ],
+      "stato": "verificata",
+      "oggetto": "Legge di bilancio 2022. Art. 1, c. 515: istituisce il Fondo mutualistico nazionale per la copertura dei danni catastrofali meteoclimatici alle produzioni agricole causati da alluvione, gelo o brina e siccità; c. 516: gestore ISMEA. È il fondo a cui rinvia il c. 111 dell'art. 1 della L. 213/2023 per le imprese agricole escluse dall'obbligo catastrofale.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2021-12-30;234~art1",
+      "verificata_il": "2026-10-31"
     },
     {
       "id": "DLGS-117-2026",

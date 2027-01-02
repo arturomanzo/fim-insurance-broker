@@ -10,6 +10,9 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import PreventivoAutoDocumenti from '@/components/forms/PreventivoAutoDocumenti'
 import { OG_BASE } from '@/lib/seo'
 import { RICONTATTO } from '@/lib/tempi'
+import { Icona } from '@/components/icons/TettoIcons'
+import { BARRE, CHIAVE_INGLESE, DOMANDA, LIBRO, OMBRELLO, TELEFONO } from '@/lib/icone'
+import { MAX_SOTTOTITOLO_OG, tagliaTesto } from '@/lib/ogTesto'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -19,14 +22,20 @@ export async function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }))
 }
 
+// Solo gli slug di generateStaticParams esistono: uno sconosciuto prende 404
+// dal router. Il notFound() nella pagina da solo dava 200, perché il
+// loading.tsx che allora stava in (marketing) avviava lo streaming prima
+// (corretto il 07/11/2026).
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const service = getServiceBySlug(slug)
-  if (!service) return { title: 'Servizio non trovato' }
-  const ogUrl = `/api/og?title=${encodeURIComponent(service.title)}&tag=Servizi&sub=${encodeURIComponent(service.shortDescription.slice(0, 90))}`
+  if (!service) notFound()
+  const ogUrl = `/api/og?title=${encodeURIComponent(service.title)}&tag=Servizi&sub=${encodeURIComponent(tagliaTesto(service.shortDescription, MAX_SOTTOTITOLO_OG))}`
   return {
-    title: service.title,
-    description: service.shortDescription,
+    title: service.seoTitle ? { absolute: `${service.seoTitle} | FIM Broker` } : service.title,
+    description: service.seoDescription ?? service.shortDescription,
     alternates: {
       canonical: `/servizi/${service.slug}`,
     },
@@ -105,10 +114,10 @@ export default async function ServizioPage({ params }: Props) {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div className="flex items-start gap-6">
-              <span className="text-6xl hidden sm:block flex-shrink-0">{service.icon}</span>
+              <Icona forma={service.icon} size={96} className="hidden sm:block text-white" />
               <div>
                 <h1 className="text-4xl md:text-5xl font-black mb-4">
-                  {service.title}
+                  {service.h1 ?? service.title}
                 </h1>
                 <p className="text-xl text-white/80 leading-relaxed">{service.description}</p>
               </div>
@@ -150,6 +159,15 @@ export default async function ServizioPage({ params }: Props) {
                   ))}
                 </div>
               </Card>
+
+              {/* Sezioni per caso d'uso: testo che risponde alle ricerche specifiche
+                  (es. "cauzioni doganali"), mostrato solo se il servizio le definisce. */}
+              {service.sezioni?.map((s) => (
+                <Card key={s.titolo}>
+                  <h2 className="text-2xl font-black text-primary mb-4">{s.titolo}</h2>
+                  <p className="text-gray-700 leading-relaxed">{s.testo}</p>
+                </Card>
+              ))}
 
               {/* Coverage table — candidato a Featured Snippet tabellare AEO.
                   Mostrata solo se il servizio definisce `coverage` (vedi lib/services.ts) */}
@@ -231,31 +249,32 @@ export default async function ServizioPage({ params }: Props) {
                   </p>
                 </div>
                 <p className="text-white/80 text-sm mb-5">
-                  Ti ricontattiamo {RICONTATTO}. Consulenza gratuita, nessun impegno.
+                  Ti ricontattiamo {RICONTATTO}. Nessun impegno.
                 </p>
                 <Link href="/preventivo" className="btn-primary w-full text-center block mb-3">
                   Richiedi Preventivo
                 </Link>
                 <a href="tel:+390696883381" className="btn-outline-white w-full text-center block text-sm">
-                  📞 06 96883381
+                  <Icona forma={TELEFONO} size={16} className="inline-block align-[-0.15em] mr-2" />
+                  06 96883381
                 </a>
               </Card>
 
               {/* Strumenti utili */}
               <div className="bg-accent/5 border border-accent/20 rounded-2xl p-4">
-                <h3 className="font-bold text-primary mb-3 text-sm">🛠 Strumenti gratuiti</h3>
+                <h3 className="font-bold text-primary mb-3 text-sm"><Icona forma={CHIAVE_INGLESE} size={16} className="inline-block align-[-0.15em] mr-2" />Strumenti gratuiti</h3>
                 <div className="space-y-2">
                   <Link href="/quiz-polizza" className="flex items-center gap-2 text-sm text-gray-700 hover:text-primary transition-colors">
-                    <span>❓</span> Quiz: che polizza ti serve?
+                    <Icona forma={DOMANDA} size={20} className="text-primary" /> Quiz: che polizza ti serve?
                   </Link>
                   <Link href="/calcolatore-rischi" className="flex items-center gap-2 text-sm text-gray-700 hover:text-primary transition-colors">
-                    <span>📊</span> Calcolatore del rischio
+                    <Icona forma={BARRE} size={20} className="text-primary" /> Calcolatore del rischio
                   </Link>
                   <Link href="/glossario" className="flex items-center gap-2 text-sm text-gray-700 hover:text-primary transition-colors">
-                    <span>📖</span> Glossario assicurativo
+                    <Icona forma={LIBRO} size={20} className="text-primary" /> Glossario assicurativo
                   </Link>
                   <Link href="/sinistri" className="flex items-center gap-2 text-sm text-gray-700 hover:text-primary transition-colors">
-                    <span>🛡️</span> Gestione sinistri
+                    <Icona forma={OMBRELLO} size={20} className="text-primary" /> Gestione sinistri
                   </Link>
                 </div>
               </div>
@@ -267,7 +286,7 @@ export default async function ServizioPage({ params }: Props) {
                   {otherServices.map((s) => (
                     <Link key={s.slug} href={`/servizi/${s.slug}`}
                       className="flex items-center gap-3 p-3 bg-white rounded-xl border border-gray-100 hover:border-primary/20 hover:shadow-sm transition-all">
-                      <span className="text-2xl">{s.icon}</span>
+                      <Icona forma={s.icon} size={40} className="text-primary" />
                       <span className="font-medium text-gray-700 text-sm">{s.title}</span>
                     </Link>
                   ))}

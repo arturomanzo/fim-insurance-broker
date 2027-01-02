@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Card from '@/components/ui/Card'
+import { EMAIL_RECLAMI, FAX } from '@/lib/contatti'
 
 export const metadata: Metadata = {
   title: 'Note Legali',
@@ -14,7 +15,7 @@ export default function NoteLegaliPage() {
       <div className="container-custom">
         <Card padding="lg" className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-black text-primary mb-2">Note Legali</h1>
-          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: agosto 2026 — Modulo Unico Precontrattuale (Provv. IVASS n. 147/2024) aggiornato ai Provv. n. 163/2025 (Arbitro Assicurativo) e n. 169/2026 (diritto all&apos;oblio oncologico)</p>
+          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: dicembre 2026 — Modulo Unico Precontrattuale (Provv. IVASS n. 147/2024) aggiornato ai Provv. n. 163/2025 (Arbitro Assicurativo) e n. 169/2026 (diritto all&apos;oblio oncologico)</p>
 
           <div className="prose-fim space-y-8">
             <section>
@@ -26,7 +27,8 @@ export default function NoteLegaliPage() {
                 REA: LT - 187466<br />
                 PEC: fiminsurancebrokersas@pec.it<br />
                 Email: info@fimbroker.it<br />
-                Telefono: +39 06 96883381
+                Telefono: +39 06 96883381<br />
+                Fax: {FAX}
               </p>
             </section>
 
@@ -39,7 +41,7 @@ export default function NoteLegaliPage() {
               </p>
               <p>
                 L&apos;iscrizione è verificabile sul sito IVASS:{' '}
-                <a href="https://servizi.ivass.it/RuirPubblica/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                <a href="https://servizi.ivass.it/RuirPubblica/" target="_blank" rel="noopener noreferrer" className="text-primary underline">
                   servizi.ivass.it/RuirPubblica
                 </a>.
               </p>
@@ -55,14 +57,16 @@ export default function NoteLegaliPage() {
                 qualità di <strong>broker</strong> ai sensi del D.Lgs. 209/2005 (Codice delle Assicurazioni Private) e del
                 D.Lgs. 68/2018 (recepimento Direttiva IDD). Non rappresenta alcuna compagnia assicurativa: agisce
                 nell&apos;esclusivo interesse dei propri clienti nella ricerca, comparazione e negoziazione di
-                coperture assicurative su un&apos;ampia analisi del mercato.
+                coperture assicurative. L&apos;elenco delle imprese di cui distribuisce i contratti è nella
+                pagina{' '}
+                <Link href="/trasparenza#imprese" className="text-primary underline font-medium">Trasparenza</Link>.
               </p>
               <p>
                 L&apos;informativa precontrattuale completa &mdash; il <strong>Modulo Unico Precontrattuale
                 (MUP)</strong> previsto dall&apos;Allegato 3 al Regolamento IVASS n. 40/2018, che dal
                 Provvedimento n. 147/2024 ha sostituito i precedenti Allegati 3, 4, 4-bis e 4-ter &mdash;
                 è disponibile nella sezione{' '}
-                <Link href="/trasparenza" className="text-primary hover:underline font-medium">Trasparenza</Link>{' '}
+                <Link href="/trasparenza" className="text-primary underline font-medium">Trasparenza</Link>{' '}
                 e viene consegnata al cliente prima della sottoscrizione di ogni contratto.
               </p>
             </section>
@@ -116,7 +120,9 @@ export default function NoteLegaliPage() {
                 <li>
                   <strong>Reclamo all&apos;intermediario.</strong> Il cliente invia reclamo scritto a
                   FIM Insurance Broker S.a.s. — PEC{' '}
-                  <a href="mailto:fiminsurancebrokersas@pec.it" className="text-primary hover:underline">fiminsurancebrokersas@pec.it</a>{' '}
+                  <a href="mailto:fiminsurancebrokersas@pec.it" className="text-primary underline">fiminsurancebrokersas@pec.it</a>,
+                  email{' '}
+                  <a href={`mailto:${EMAIL_RECLAMI}`} className="text-primary underline">{EMAIL_RECLAMI}</a>{' '}
                   o raccomandata A/R a Via Roma 41, 04012 Cisterna di Latina (LT). Riscontro entro{' '}
                   <strong>45 giorni</strong> dalla ricezione.
                 </li>
@@ -130,10 +136,11 @@ export default function NoteLegaliPage() {
                 <li>
                   <strong>Ricorso all&apos;Arbitro Assicurativo.</strong> Decorsi i 45 giorni senza riscontro o in
                   caso di risposta ritenuta non soddisfacente, il cliente può presentare ricorso
-                  all&apos;Arbitro Assicurativo entro <strong>12 mesi</strong> dalla data del reclamo all&apos;impresa.
+                  all&apos;Arbitro Assicurativo entro <strong>12 mesi</strong> dalla data del reclamo
+                  all&apos;impresa o all&apos;intermediario.
                   Il ricorso si presenta online (contributo di 20 euro, rimborsato in caso di
                   accoglimento) sul portale{' '}
-                  <a href="https://www.arbitroassicurativo.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">arbitroassicurativo.org</a>.
+                  <a href="https://www.arbitroassicurativo.org" target="_blank" rel="noopener noreferrer" className="text-primary underline font-medium">arbitroassicurativo.org</a>.
                   La decisione dell&apos;Arbitro non è vincolante per il cliente, che resta libero di
                   adire l&apos;Autorità Giudiziaria.
                 </li>
@@ -144,7 +151,7 @@ export default function NoteLegaliPage() {
               <ul className="list-disc pl-5 space-y-1 my-3">
                 <li>
                   Presentare segnalazione a IVASS per violazioni della normativa di settore —{' '}
-                  <a href="https://www.ivass.it/consumatori/reclami/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ivass.it/consumatori/reclami</a>.
+                  <a href="https://www.ivass.it/consumatori/reclami/" target="_blank" rel="noopener noreferrer" className="text-primary underline">ivass.it/consumatori/reclami</a>.
                 </li>
                 <li>
                   Attivare la <strong>mediazione obbligatoria</strong> ex D.Lgs. 28/2010 in materia di contratti assicurativi,
@@ -157,7 +164,7 @@ export default function NoteLegaliPage() {
               </ul>
               <p className="bg-accent/10 border-l-4 border-accent p-4 rounded-r">
                 Per la procedura completa, la modulistica e i riferimenti normativi visita la pagina dedicata{' '}
-                <Link href="/reclami" className="text-primary hover:underline font-semibold">Reclami e Arbitro Assicurativo</Link>.
+                <Link href="/reclami" className="text-primary underline font-semibold">Reclami e Arbitro Assicurativo</Link>.
               </p>
             </section>
 
@@ -165,8 +172,8 @@ export default function NoteLegaliPage() {
               <h2>Contatti</h2>
               <p>
                 Per qualsiasi informazione:{' '}
-                <a href="mailto:info@fimbroker.it" className="text-primary hover:underline">info@fimbroker.it</a>{' '}
-                | <a href="tel:+390696883381" className="text-primary hover:underline">+39 06 96883381</a>
+                <a href="mailto:info@fimbroker.it" className="text-primary underline">info@fimbroker.it</a>{' '}
+                | <a href="tel:+390696883381" className="text-primary underline">+39 06 96883381</a>
               </p>
             </section>
           </div>

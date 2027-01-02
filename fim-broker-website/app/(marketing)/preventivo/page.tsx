@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import Image from 'next/image'
-import PreventivoForm from '@/components/forms/PreventivoForm'
+import PreventivoForm, { PreventivoFormDaUrl } from '@/components/forms/PreventivoForm'
 import Card from '@/components/ui/Card'
 import { EMAIL_RCA } from '@/lib/contatti'
 import { OG_BASE } from '@/lib/seo'
 import { RICONTATTO } from '@/lib/tempi'
+import { Icona } from '@/components/icons/TettoIcons'
+import { SPUNTA, TELEFONO } from '@/lib/icone'
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.fimbroker.it'
 
@@ -49,15 +52,13 @@ const howToSchema = {
   })),
 }
 
-interface PageProps {
-  searchParams: Promise<{ profilo?: string; tipo?: string; settore?: string }>
-}
-
-export default async function PreventivoPage({ searchParams }: PageProps) {
-  const params = await searchParams
-  const initialProfile = params.profilo ?? params.tipo ?? null
-  const initialSettore = params.settore ?? null
-
+// Pagina statica: i parametri dell'URL (?profilo=, ?tipo=, ?settore=) li legge
+// il form nel browser. Finché la pagina leggeva searchParams sul server era
+// dinamica, e Next mandava title e meta description in streaming in fondo al
+// body invece che nell'<head> (Lighthouse SEO: «Document does not have a meta
+// description»). Il fallback è lo stesso form senza preselezione: chi arriva
+// senza parametri vede da subito la pagina definitiva.
+export default function PreventivoPage() {
   return (
     <div>
       <script
@@ -91,7 +92,7 @@ export default async function PreventivoPage({ searchParams }: PageProps) {
                   {step.n}
                 </div>
                 <div>
-                  <h3 className="font-bold text-primary mb-1">{step.title}</h3>
+                  <h2 className="font-bold text-primary mb-1">{step.title}</h2>
                   <p className="text-gray-600 text-sm">{step.desc}</p>
                 </div>
               </div>
@@ -107,7 +108,9 @@ export default async function PreventivoPage({ searchParams }: PageProps) {
             <div className="lg:col-span-2">
               <h2 className="text-2xl font-black text-primary mb-6">Inserisci i tuoi dati</h2>
               <Card padding="lg">
-                <PreventivoForm initialProfile={initialProfile} initialSettore={initialSettore} />
+                <Suspense fallback={<PreventivoForm />}>
+                  <PreventivoFormDaUrl />
+                </Suspense>
               </Card>
             </div>
 
@@ -127,14 +130,17 @@ export default async function PreventivoPage({ searchParams }: PageProps) {
                 <h3 className="font-bold text-primary mb-4">Perché FIM?</h3>
                 <div className="space-y-3">
                   {[
-                    '✓ Confronto tra 20 compagnie',
-                    '✓ Consulenza gratuita e senza impegno',
-                    `✓ Ricontatto ${RICONTATTO}`,
-                    '✓ Assistenza post-vendita inclusa',
-                    '✓ Gestione sinistri dedicata',
-                    '✓ Il nostro compenso è la provvigione compresa nel premio',
+                    'Confronto tra le compagnie con cui lavoriamo',
+                    'Consulenza senza impegno',
+                    `Ricontatto ${RICONTATTO}`,
+                    'Assistenza post-vendita inclusa',
+                    'Gestione sinistri dedicata',
+                    'Il nostro compenso è la provvigione compresa nel premio',
                   ].map((item) => (
-                    <div key={item} className="text-gray-700 text-sm">{item}</div>
+                    <div key={item} className="flex items-start gap-2 text-gray-700 text-sm">
+                      <Icona forma={SPUNTA} size={14} className="mt-1 text-accent-cta" />
+                      {item}
+                    </div>
                   ))}
                 </div>
               </Card>
@@ -144,7 +150,8 @@ export default async function PreventivoPage({ searchParams }: PageProps) {
                 <h3 className="font-bold mb-3">Preferisci chiamare?</h3>
                 <p className="text-white/80 text-sm mb-4">Siamo disponibili dal lunedì al venerdì 9:30-13:00 e 15:30-18:30.</p>
                 <a href="tel:+390696883381" className="btn-primary w-full text-center block">
-                  📞 06 96883381
+                  <Icona forma={TELEFONO} size={18} className="mr-2 inline-block align-[-0.15em]" />
+                  06 96883381
                 </a>
                 <p className="text-white/80 text-sm mt-4">
                   Per un preventivo auto (RCA) scrivici a{' '}

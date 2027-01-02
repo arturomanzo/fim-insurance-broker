@@ -19,6 +19,7 @@ import { fetchFeed, type RssItem } from '@/lib/ivass-watcher/rss'
 import { triageItem } from '@/lib/ivass-watcher/triage'
 import { getKnownIds, insertRows, getRecentRows, makeId, type InsertPayload } from '@/lib/ivass-watcher/state'
 import { sendDigest, sendWeeklyHeartbeat, type DigestItem } from '@/lib/ivass-watcher/email'
+import { cronAutorizzato } from '@/lib/secrets'
 
 const CRON_SECRET = process.env.CRON_SECRET
 
@@ -53,7 +54,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Cron non configurato' }, { status: 503 })
   }
   const auth = req.headers.get('authorization') ?? ''
-  if (auth !== `Bearer ${CRON_SECRET}`) {
+  if (!cronAutorizzato(auth, CRON_SECRET)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

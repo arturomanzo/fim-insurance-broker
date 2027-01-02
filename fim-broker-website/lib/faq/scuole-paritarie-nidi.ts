@@ -1,5 +1,4 @@
 import type { FaqCategory } from '.'
-import { SCUOLE_EMAIL } from '@/lib/scuole'
 import { BENI_DA_ASSICURARE, CHI_E_OBBLIGATO, EVENTI_CATASTROFALI, NORMA_CATASTROFALE } from '@/lib/catastrofale'
 
 // Domande della pagina P13 (/soluzioni/scuole/paritarie-asili-nido). Norme lette
@@ -13,8 +12,8 @@ export const scuoleParitarieNidiFaq: FaqCategory = {
     text: 'Gestite una paritaria o un nido?',
     description:
       'Mandateci le polizze che avete. Le leggiamo per intero e vi diciamo per iscritto cosa copre, cosa manca e cosa si paga due volte.',
-    primary: { label: 'Scrivi al Dipartimento Scuole', href: `mailto:${SCUOLE_EMAIL}` },
-    secondary: { label: '📞 06 96883381', href: 'tel:+390696883381' },
+    primary: { label: 'Scrivi al Dipartimento Scuole', href: '/soluzioni/scuole#check-up' },
+    secondary: { label: '06 96883381', href: 'tel:+390696883381' },
   },
   items: [
     {

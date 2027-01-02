@@ -11,7 +11,7 @@ export const cyberRiskFaq: FaqCategory = {
     text: 'Quant\'è esposta la tua azienda al rischio cyber?',
     description: 'Scarica il Cyber Health Check gratuito o richiedi una consulenza dedicata.',
     primary: { label: 'Richiedi preventivo cyber', href: '/preventivo?profilo=azienda&tipo=cyber' },
-    secondary: { label: '📞 06 96883381', href: 'tel:+390696883381' },
+    secondary: { label: '06 96883381', href: 'tel:+390696883381' },
   },
   items: [
     {
@@ -32,7 +32,7 @@ export const cyberRiskFaq: FaqCategory = {
     {
       question: 'Quanto costa una polizza cyber per una PMI?',
       answer:
-        'Il premio lo calcola la compagnia su cinque fattori: fatturato, settore di attività, numero di dipendenti, tipologia di dati trattati e misure di sicurezza già in atto (backup, 2FA, formazione del personale).\n\nApprofondimento. Scegliendo una franchigia più alta il premio scende: di quanto, lo dice la quotazione. Anche le buone prassi di sicurezza pesano a favore. FIM chiede le quotazioni sul mercato cyber, a partire da DUAL con cui ha un mandato diretto, e le confronta sul profilo di rischio dell\'azienda.',
+        'Il premio lo calcola la compagnia su cinque fattori: fatturato, settore di attività, numero di dipendenti, tipologia di dati trattati e misure di sicurezza già in atto (backup, 2FA, formazione del personale).\n\nApprofondimento. Scegliendo una franchigia più alta il premio scende: di quanto, lo dice la quotazione. Anche le buone prassi di sicurezza pesano a favore. FIM chiede le quotazioni sul mercato cyber, a partire da DUAL con cui ha un accordo diretto, e le confronta sul profilo di rischio dell\'azienda.',
     },
     {
       question: 'Cosa significa "claims made" e "retroattività illimitata"?',

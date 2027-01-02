@@ -3,16 +3,24 @@
  * Works in both Edge runtime (middleware) and Node.js (API routes).
  *
  * Token format: base64url(JSON payload) + "." + base64url(HMAC signature)
- * Payload: { email: string, exp: number (unix seconds) }
+ * Payload: { email: string, exp: number (unix seconds), scope: 'area-cliente' }
+ *
+ * Il segreto è AREA_CLIENTE_SECRET, solo dell'Area Cliente. Fino al 07/12/2026
+ * era CLIENT_AUTH_SECRET, lo stesso di `lib/tokenFirmato.ts`, e qui non si
+ * controllava lo scope: il link «disiscriviti» della newsletter (senza scadenza)
+ * apriva l'Area Cliente di quell'indirizzo. Per questo `verifyToken` vuole
+ * scope, email e scadenza, e il segreto è separato.
  */
 
+const SCOPE = 'area-cliente'
+
 function getSecret(): string {
-  const envSecret = process.env.CLIENT_AUTH_SECRET
+  const envSecret = process.env.AREA_CLIENTE_SECRET
   if (envSecret) return envSecret
   if (process.env.NODE_ENV === 'production') {
-    throw new Error('CLIENT_AUTH_SECRET non configurato in produzione')
+    throw new Error('AREA_CLIENTE_SECRET non configurato in produzione')
   }
-  return 'fim-dev-secret-DO-NOT-USE-IN-PRODUCTION'
+  return 'fim-dev-area-cliente-DO-NOT-USE-IN-PRODUCTION'
 }
 
 export const SESSION_COOKIE = 'fim_session'
@@ -40,7 +48,7 @@ async function getKey(): Promise<CryptoKey> {
 }
 
 export async function generateToken(email: string, ttlSeconds = SESSION_TTL_SECONDS): Promise<string> {
-  const payload = b64urlEncode(JSON.stringify({ email, exp: Math.floor(Date.now() / 1000) + ttlSeconds }))
+  const payload = b64urlEncode(JSON.stringify({ email, exp: Math.floor(Date.now() / 1000) + ttlSeconds, scope: SCOPE }))
   const key = await getKey()
   const sigBuf = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload))
   const sig = b64urlEncode(String.fromCharCode(...new Uint8Array(sigBuf)))
@@ -49,6 +57,8 @@ export async function generateToken(email: string, ttlSeconds = SESSION_TTL_SECO
 
 /**
  * Returns the email embedded in the token if valid and not expired, otherwise null.
+ * Rifiuta i token di altri usi: scope diverso da 'area-cliente', email o
+ * scadenza mancanti (un token senza `exp` non deve mai valere per sempre).
  */
 export async function verifyToken(token: string): Promise<string | null> {
   if (!token) return null
@@ -61,9 +71,11 @@ export async function verifyToken(token: string): Promise<string | null> {
     const valid = await crypto.subtle.verify('HMAC', key, sigBytes, new TextEncoder().encode(payload))
     if (!valid) return null
 
-    const { email, exp } = JSON.parse(b64urlDecode(payload)) as { email: string; exp: number }
-    if (exp < Math.floor(Date.now() / 1000)) return null
-    return email
+    const body = JSON.parse(b64urlDecode(payload)) as { email?: unknown; exp?: unknown; scope?: unknown }
+    if (body.scope !== SCOPE) return null
+    if (typeof body.email !== 'string' || !body.email) return null
+    if (typeof body.exp !== 'number' || body.exp < Math.floor(Date.now() / 1000)) return null
+    return body.email
   } catch {
     return null
   }

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { services } from '@/lib/services'
 import Card from '@/components/ui/Card'
 import { OG_BASE } from '@/lib/seo'
+import { Icona } from '@/components/icons/TettoIcons'
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.fimbroker.it'
 
@@ -17,7 +18,7 @@ const collectionSchema = {
   url: `${BASE_URL}/servizi`,
   name: 'Servizi Assicurativi FIM Insurance Broker',
   description:
-    'Catalogo completo dei servizi assicurativi: auto, vita, casa, salute, polizze aziendali, viaggio, cauzioni, tutela legale, risk management.',
+    'Catalogo completo dei servizi assicurativi: auto, vita, casa, salute, polizze aziendali, viaggio, cauzioni, assicurazione dei crediti, tutela legale, risk management.',
   inLanguage: 'it-IT',
   isPartOf: { '@id': `${BASE_URL}/#website` },
   about: { '@id': `${BASE_URL}/#organization` },
@@ -101,7 +102,7 @@ export default function ServiziPage() {
             {services.map((service) => (
               <Link key={service.slug} href={`/servizi/${service.slug}`} className="group">
                 <Card hover className="h-full">
-                  <div className="text-5xl mb-4">{service.icon}</div>
+                  <Icona forma={service.icon} size={64} className="mb-4 text-primary" />
                   <h2 className="text-xl font-bold text-primary mb-3 group-hover:text-primary-light transition-colors">
                     {service.title}
                   </h2>
@@ -138,7 +139,7 @@ export default function ServiziPage() {
         <div className="container-custom text-center">
           <h2 className="text-3xl font-black text-white mb-4">Non trovi quello che cerchi?</h2>
           <p className="text-white/80 mb-8">
-            Contattaci per una consulenza gratuita. Troviamo la soluzione giusta per te.
+            Contattaci per una consulenza. Troviamo la soluzione giusta per te.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/preventivo" className="btn-primary text-lg px-8 py-4">

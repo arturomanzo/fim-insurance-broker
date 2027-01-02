@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Button from '@/components/ui/Button'
 import { trackContactSubmit } from '@/lib/analytics'
 import { metaLeadFields } from '@/lib/metaLead'
+import { campagnaPerInvio } from '@/lib/campagnaBrowser'
 
 const UTM_SESSION_KEY = 'fim_utm'
 
@@ -37,6 +38,7 @@ export default function ContactForm() {
     website: '',
   })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
   const [utmSource, setUtmSource] = useState<string | undefined>()
 
   useEffect(() => {
@@ -48,14 +50,20 @@ export default function ContactForm() {
     if (!formData.nome || !formData.email || !formData.messaggio || !formData.privacy) return
 
     setStatus('loading')
+    setErrorMsg('')
     // Stesso event_id per Pixel browser e Conversions API server → Meta deduplica.
     const meta = metaLeadFields()
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, ...meta }),
+        body: JSON.stringify({ ...formData, ...meta, campagna: campagnaPerInvio() }),
       })
+      if (res.status === 400) {
+        // Dato da correggere: la route dice quale
+        const { error } = await res.json().catch(() => ({ error: '' }))
+        setErrorMsg(typeof error === 'string' ? error : '')
+      }
       if (!res.ok) throw new Error()
       trackContactSubmit(utmSource, meta.eventId)
       setStatus('success')
@@ -106,6 +114,7 @@ export default function ContactForm() {
           <label htmlFor="contact-nome" className="label-field">Nome e Cognome *</label>
           <input
             id="contact-nome"
+            autoComplete="name"
             type="text"
             name="nome"
             value={formData.nome}
@@ -119,7 +128,8 @@ export default function ContactForm() {
           <label htmlFor="contact-email" className="label-field">Email *</label>
           <input
             id="contact-email"
-            type="email"
+            autoComplete="email"
+            type="email" spellCheck={false}
             name="email"
             value={formData.email}
             onChange={handleChange}
@@ -135,6 +145,7 @@ export default function ContactForm() {
           <label htmlFor="contact-telefono" className="label-field">Telefono</label>
           <input
             id="contact-telefono"
+            autoComplete="tel"
             type="tel"
             name="telefono"
             value={formData.telefono}
@@ -166,7 +177,7 @@ export default function ContactForm() {
           onChange={handleChange}
           required
           rows={5}
-          placeholder="Scrivi il tuo messaggio..."
+          placeholder="Scrivi il tuo messaggio…"
           className="input-field resize-none"
         />
       </div>
@@ -181,17 +192,16 @@ export default function ContactForm() {
           className="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
         />
         <span className="text-sm text-gray-600">
-          Accetto la{' '}
-          <a href="/privacy-policy" className="text-primary hover:underline" target="_blank">
-            Privacy Policy
-          </a>{' '}
-          e il trattamento dei dati personali. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline" target="_blank">
+            informativa privacy
+          </a>.{' '}
+          I dati servono a FIM per risponderti. *
         </span>
       </label>
 
       {status === 'error' && (
         <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
-          Errore nell&apos;invio. Riprova o contattaci al +39 06 96883381.
+          {errorMsg || "Errore nell'invio. Riprova o contattaci al +39 06 96883381."}
         </div>
       )}
 

@@ -5,6 +5,9 @@ import Button from '@/components/ui/Button'
 import { trackSecondOpinionSubmit } from '@/lib/analytics'
 import { metaLeadFields } from '@/lib/metaLead'
 import { RICONTATTO } from '@/lib/tempi'
+import { campagnaPerInvio } from '@/lib/campagnaBrowser'
+import { Icona } from '@/components/icons/TettoIcons'
+import { CROCE } from '@/lib/icone'
 
 const UTM_SESSION_KEY = 'fim_utm'
 
@@ -31,7 +34,7 @@ interface FormData {
 }
 
 const SETTORI = [
-  { value: '', label: 'Seleziona settore...' },
+  { value: '', label: 'Seleziona settore…' },
   { value: 'artigianato', label: 'Artigianato / Manifattura' },
   { value: 'commercio', label: 'Commercio / Retail' },
   { value: 'edilizia', label: 'Edilizia / Costruzioni' },
@@ -40,6 +43,9 @@ const SETTORI = [
   { value: 'ristorazione', label: 'Ristorazione / Turismo' },
   { value: 'altro', label: 'Altro' },
 ]
+
+const MAX_FILE = 5
+const MAX_TOTALE_BYTE = 4 * 1024 * 1024
 
 export default function SecondOpinionForm() {
   const [formData, setFormData] = useState<FormData>({
@@ -57,6 +63,7 @@ export default function SecondOpinionForm() {
   const [files, setFiles] = useState<File[]>([])
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState<string>('')
+  const [fileAvviso, setFileAvviso] = useState('')
   const [utmSource, setUtmSource] = useState<string | undefined>()
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -74,17 +81,30 @@ export default function SecondOpinionForm() {
     }))
   }
 
+  // Vercel rifiuta le richieste sopra 4,5 MB: i PDF passano nel corpo della
+  // richiesta, quindi il tetto è sul totale, non sul singolo file. Chi ha
+  // polizze più pesanti le manda per mail.
   const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = Array.from(e.target.files ?? [])
-    const valid = selected.filter((f) => f.type === 'application/pdf' && f.size <= 10 * 1024 * 1024)
-    setFiles((prev) => {
-      const combined = [...prev, ...valid]
-      return combined.slice(0, 5) // max 5 file
-    })
+    const selected = Array.from(e.target.files ?? []).filter((f) => f.type === 'application/pdf')
+    const tenuti = [...files]
+    let scartati = 0
+    for (const f of selected) {
+      const totale = tenuti.reduce((s, x) => s + x.size, 0)
+      if (tenuti.length < MAX_FILE && totale + f.size <= MAX_TOTALE_BYTE) tenuti.push(f)
+      else scartati++
+    }
+    setFiles(tenuti)
+    setFileAvviso(
+      scartati > 0
+        ? `${scartati === 1 ? 'Un file non è stato aggiunto' : `${scartati} file non sono stati aggiunti`}: si possono caricare al massimo ${MAX_FILE} PDF e 4 MB in tutto. Le polizze più pesanti mandale a info@fimbroker.it.`
+        : '',
+    )
+    e.target.value = ''
   }
 
   const removeFile = (index: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== index))
+    setFileAvviso('')
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -112,6 +132,8 @@ export default function SecondOpinionForm() {
       payload.append('eventId', meta.eventId)
       if (meta.eventSourceUrl) payload.append('eventSourceUrl', meta.eventSourceUrl)
       payload.append('marketingConsent', String(meta.marketingConsent))
+      const campagna = campagnaPerInvio()
+      if (campagna) payload.append('campagna', JSON.stringify(campagna))
       files.forEach((f) => payload.append('polizze', f))
 
       const res = await fetch('/api/second-opinion', { method: 'POST', body: payload })
@@ -140,7 +162,7 @@ export default function SecondOpinionForm() {
         <p className="text-gray-600 mb-1">
           Un consulente FIM analizzerà le tue polizze e ti contatterà <strong>{RICONTATTO}</strong>.
         </p>
-        <p className="text-gray-400 text-sm">Controlla anche la casella spam.</p>
+        <p className="text-gray-500 text-sm">Controlla anche la casella spam.</p>
       </div>
     )
   }
@@ -169,6 +191,7 @@ export default function SecondOpinionForm() {
           <label htmlFor="so-nome" className="label-field">Nome e Cognome *</label>
           <input
             id="so-nome"
+            autoComplete="name"
             type="text"
             name="nome"
             value={formData.nome}
@@ -182,6 +205,7 @@ export default function SecondOpinionForm() {
           <label htmlFor="so-azienda" className="label-field">Azienda / Ragione sociale</label>
           <input
             id="so-azienda"
+            autoComplete="organization"
             type="text"
             name="azienda"
             value={formData.azienda}
@@ -197,7 +221,8 @@ export default function SecondOpinionForm() {
           <label htmlFor="so-email" className="label-field">Email *</label>
           <input
             id="so-email"
-            type="email"
+            autoComplete="email"
+            type="email" spellCheck={false}
             name="email"
             value={formData.email}
             onChange={handleChange}
@@ -210,6 +235,7 @@ export default function SecondOpinionForm() {
           <label htmlFor="so-telefono" className="label-field">Telefono *</label>
           <input
             id="so-telefono"
+            autoComplete="tel"
             type="tel"
             name="telefono"
             value={formData.telefono}
@@ -244,7 +270,7 @@ export default function SecondOpinionForm() {
             name="compagnieAttuali"
             value={formData.compagnieAttuali}
             onChange={handleChange}
-            placeholder="Generali, AXA, ..."
+            placeholder="Generali, AXA…"
             className="input-field"
           />
         </div>
@@ -252,7 +278,7 @@ export default function SecondOpinionForm() {
 
       {/* Upload polizze */}
       <div>
-        <label className="label-field">Polizze da analizzare (PDF, max 5 file · 10 MB ciascuno)</label>
+        <label className="label-field">Polizze da analizzare (PDF, massimo 5 file e 4 MB in tutto)</label>
         <div
           className="mt-1 border-2 border-dashed border-gray-200 rounded-xl p-5 text-center cursor-pointer hover:border-primary/40 transition-colors"
           onClick={() => fileInputRef.current?.click()}
@@ -267,7 +293,7 @@ export default function SecondOpinionForm() {
           <p className="text-sm text-gray-500">
             <span className="font-medium text-primary">Clicca per caricare</span> i PDF delle tue polizze
           </p>
-          <p className="text-xs text-gray-400 mt-1">Puoi oscurare i premi prima di inviare — non ci interessa il costo, ma le coperture</p>
+          <p className="text-xs text-gray-500 mt-1">Puoi oscurare i premi prima di inviare — non ci interessa il costo, ma le coperture</p>
           <input
             ref={fileInputRef}
             type="file"
@@ -277,6 +303,12 @@ export default function SecondOpinionForm() {
             className="hidden"
           />
         </div>
+
+        {fileAvviso && (
+          <p role="alert" className="mt-2 text-sm text-red-700">
+            {fileAvviso}
+          </p>
+        )}
 
         {files.length > 0 && (
           <ul className="mt-3 space-y-2">
@@ -289,7 +321,7 @@ export default function SecondOpinionForm() {
                   className="text-gray-400 hover:text-red-500 ml-2 transition-colors"
                   aria-label={`Rimuovi ${f.name}`}
                 >
-                  ✕
+                  <Icona forma={CROCE} size={14} className="inline-block align-[-0.1em]" />
                 </button>
               </li>
             ))}
@@ -316,7 +348,7 @@ export default function SecondOpinionForm() {
           value={formData.note}
           onChange={handleChange}
           rows={3}
-          placeholder="Specificità del tuo settore, sinistri recenti, coperture che ritieni critiche..."
+          placeholder="Specificità del tuo settore, sinistri recenti, coperture che ritieni critiche…"
           className="input-field resize-none"
         />
       </div>
@@ -331,11 +363,10 @@ export default function SecondOpinionForm() {
           className="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
         />
         <span className="text-sm text-gray-600">
-          Accetto la{' '}
-          <a href="/privacy-policy" className="text-primary hover:underline" target="_blank" rel="noreferrer">
-            Privacy Policy
-          </a>{' '}
-          e il trattamento dei dati personali, inclusi i documenti allegati. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline" target="_blank" rel="noreferrer">
+            informativa privacy
+          </a>.{' '}
+          I dati e i documenti allegati servono a FIM per la seconda opinione. *
         </span>
       </label>
 
@@ -349,7 +380,7 @@ export default function SecondOpinionForm() {
         Invia richiesta di Second Opinion
       </Button>
 
-      <p className="text-xs text-gray-400 text-center">
+      <p className="text-xs text-gray-500 text-center">
         Ricontatto {RICONTATTO} · Servizio gratuito e senza impegno
       </p>
     </form>

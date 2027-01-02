@@ -8,6 +8,7 @@ import {
   NORMATIVA_LABEL,
   PROVVEDIMENTO_VIGENTE,
   RC_PROFESSIONALE_MASSIMALE,
+  RUI_ARTURO,
   RUI_DATA_ISCRIZIONE,
   RUI_NUMERO,
   ULTIMA_REVISIONE,
@@ -37,8 +38,8 @@ const SEZIONI_MUP = [
         <p><strong>P.IVA / C.F.:</strong> 02637640596 — <strong>REA:</strong> LT - 187466</p>
         <p>
           <strong>Recapiti:</strong> tel. {TEL} — email{' '}
-          <a href={`mailto:${EMAIL_INFO}`} className="text-primary hover:underline">{EMAIL_INFO}</a>{' '}
-          — PEC <a href={`mailto:${PEC}`} className="text-primary hover:underline">{PEC}</a>
+          <a href={`mailto:${EMAIL_INFO}`} className="text-primary underline">{EMAIL_INFO}</a>{' '}
+          — PEC <a href={`mailto:${PEC}`} className="text-primary underline">{PEC}</a>
         </p>
         <p>
           <strong>Sito internet</strong> attraverso cui avviene la promozione dei contratti di
@@ -50,18 +51,21 @@ const SEZIONI_MUP = [
           {RUI_DATA_ISCRIZIONE ? <>, iscrizione decorrente dal {RUI_DATA_ISCRIZIONE}</> : null}.
           Gli estremi identificativi e la decorrenza dell&apos;iscrizione possono essere verificati
           consultando il RUI su{' '}
-          <a href="https://servizi.ivass.it/RuirPubblica" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">servizi.ivass.it/RuirPubblica</a>.
+          <a href="https://servizi.ivass.it/RuirPubblica" target="_blank" rel="noopener noreferrer" className="text-primary underline">servizi.ivass.it/RuirPubblica</a>.
         </p>
         <p>
           <strong>Tipologia di attività di distribuzione svolta:</strong> distribuzione assicurativa
           e riassicurativa svolta a titolo principale. FIM Insurance Broker non è iscritta alla
           Sezione E del RUI e non opera per conto o su incarico di un altro intermediario.
         </p>
-        <p><strong>Legale rappresentante:</strong> Arturo Manzo (socio accomandatario).</p>
+        <p>
+          <strong>Legale rappresentante:</strong> Arturo Manzo (socio accomandatario), iscritto
+          alla Sezione B del RUI con il numero {RUI_ARTURO.numero} dal {RUI_ARTURO.data}.
+        </p>
         <p>
           <strong>Autorità di vigilanza:</strong> IVASS — Istituto per la Vigilanza sulle
           Assicurazioni, Via del Quirinale 21, 00187 Roma —{' '}
-          <a href="https://www.ivass.it" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">www.ivass.it</a>.
+          <a href="https://www.ivass.it" target="_blank" rel="noopener noreferrer" className="text-primary underline">www.ivass.it</a>.
         </p>
       </>
     ),
@@ -85,7 +89,7 @@ const SEZIONI_MUP = [
           l&apos;identità dell&apos;altro intermediario, la sezione del RUI a cui appartiene e il
           ruolo svolto sono indicati nel Modulo consegnato per quel contratto. L&apos;elenco delle
           imprese raggiunte tramite collaborazione è riportato{' '}
-          <a href="#imprese" className="text-primary hover:underline">più sotto in questa pagina</a>.
+          <a href="#imprese" className="text-primary underline">più sotto in questa pagina</a>.
         </p>
       </>
     ),
@@ -138,10 +142,10 @@ const SEZIONI_MUP = [
           FIM Insurance Broker <strong>non distribuisce in via esclusiva</strong> i contratti di una
           o più imprese di assicurazione e non è vincolata da obblighi contrattuali che le impongano
           di farlo. Per questo motivo la denominazione delle imprese di cui distribuisce i contratti
-          è <a href="#imprese" className="text-primary hover:underline">pubblicata in questa pagina</a>{' '}
+          è <a href="#imprese" className="text-primary underline">pubblicata in questa pagina</a>{' '}
           e tenuta aggiornata. Il contraente può in ogni momento chiederne la consegna o la
           trasmissione su supporto durevole scrivendo a{' '}
-          <a href={`mailto:${EMAIL_INFO}`} className="text-primary hover:underline">{EMAIL_INFO}</a>.
+          <a href={`mailto:${EMAIL_INFO}`} className="text-primary underline">{EMAIL_INFO}</a>.
         </p>
         <p>
           Prima di ogni proposta vengono raccolte — anche mediante questionario scritto — le
@@ -208,12 +212,13 @@ const SEZIONI_MUP = [
           (art. 117, comma 3-bis, del Codice). <strong>FIM Insurance Broker non si avvale di questa
           facoltà</strong> e opera con il regime del conto corrente separato.
         </p>
+        {/* Condizionato dal 23/12/2026: con X Underwriting (accordo del 04/11/2026) il premio
+            lo incassa a titolo liberatorio solo X Underwriting (art. 118, c. 2). */}
         <p>
-          <strong>Efficacia liberatoria.</strong> Il premio pagato a FIM Insurance Broker si
-          considera pagato direttamente all&apos;impresa di assicurazione solo se l&apos;accordo
-          sottoscritto tra FIM Insurance Broker e quell&apos;impresa lo prevede (art. 118, comma 2,
-          del Codice delle Assicurazioni Private). Per ogni contratto il contraente lo sa prima
-          della firma, nell&apos;informativa precontrattuale.
+          <strong>Efficacia liberatoria.</strong> Il premio pagato a FIM Insurance Broker ha effetto
+          liberatorio per il contraente, cioè si considera pagato direttamente all&apos;impresa, se
+          l&apos;accordo con l&apos;impresa lo prevede (art. 118 del Codice delle Assicurazioni
+          Private). Lo indichiamo per ogni contratto nel Modulo Unico Precontrattuale.
         </p>
         <p><strong>Modalità di pagamento ammesse:</strong></p>
         <ol className="list-decimal pl-5 space-y-1 my-2">
@@ -252,9 +257,9 @@ const SEZIONI_MUP = [
           recapiti:
         </p>
         <ul className="list-disc pl-5 space-y-1 my-2">
-          <li>PEC: <a href={`mailto:${PEC}`} className="text-primary hover:underline">{PEC}</a></li>
+          <li>PEC: <a href={`mailto:${PEC}`} className="text-primary underline">{PEC}</a></li>
           <li>Raccomandata A/R: Ufficio Reclami — FIM Insurance Broker S.a.s., Via Roma 41, 04012 Cisterna di Latina (LT)</li>
-          <li>Email: <a href={`mailto:${EMAIL_RECLAMI}`} className="text-primary hover:underline">{EMAIL_RECLAMI}</a></li>
+          <li>Email: <a href={`mailto:${EMAIL_RECLAMI}`} className="text-primary underline">{EMAIL_RECLAMI}</a></li>
         </ul>
         <p>Il riscontro scritto arriva entro <strong>45 giorni</strong> dalla ricezione del reclamo.</p>
         <p>
@@ -271,14 +276,14 @@ const SEZIONI_MUP = [
           Assicurazioni Private e dell&apos;art. 141, comma 7, del Codice del Consumo, e
           disciplinato dal Decreto interministeriale MIMIT 6 novembre 2024, n. 215. Il ricorso si
           presenta esclusivamente online tramite il portale{' '}
-          <a href="https://www.arbitroassicurativo.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">arbitroassicurativo.org</a>,
+          <a href="https://www.arbitroassicurativo.org" target="_blank" rel="noopener noreferrer" className="text-primary underline font-medium">arbitroassicurativo.org</a>,
           dove sono consultabili i requisiti di ammissibilità e le modalità di presentazione. La
           procedura è operativa dal 15 gennaio 2026.
         </p>
         <p>
           <strong>Altri rimedi.</strong> Restano disponibili la segnalazione a IVASS per violazioni
           della normativa di settore (
-          <a href="https://www.ivass.it/consumatori/reclami/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ivass.it/consumatori/reclami</a>
+          <a href="https://www.ivass.it/consumatori/reclami/" target="_blank" rel="noopener noreferrer" className="text-primary underline">ivass.it/consumatori/reclami</a>
           ), gli altri sistemi alternativi di risoluzione delle controversie indicati nei DIP
           Aggiuntivi, la mediazione in materia di contratti assicurativi (D.Lgs. 28/2010) e, in ogni
           caso, il ricorso all&apos;Autorità Giudiziaria.
@@ -298,12 +303,12 @@ const SEZIONI_MUP = [
           contraente può rivolgersi al Fondo di garanzia gestito da{' '}
           {FONDO_GARANZIA_BROKER.gestore} — {FONDO_GARANZIA_BROKER.indirizzo}, tel.{' '}
           {FONDO_GARANZIA_BROKER.telefono},{' '}
-          <a href={`mailto:${FONDO_GARANZIA_BROKER.email}`} className="text-primary hover:underline">{FONDO_GARANZIA_BROKER.email}</a>{' '}
-          (<a href={FONDO_GARANZIA_BROKER.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">consap.it/fondo-brokers</a>).
+          <a href={`mailto:${FONDO_GARANZIA_BROKER.email}`} className="text-primary underline">{FONDO_GARANZIA_BROKER.email}</a>{' '}
+          (<a href={FONDO_GARANZIA_BROKER.url} target="_blank" rel="noopener noreferrer" className="text-primary underline">consap.it/fondo-brokers</a>).
         </p>
         <p className="text-sm bg-accent/10 border-l-4 border-accent p-3 rounded-r">
           Procedura dettagliata, modulistica e canali di contatto sulla pagina{' '}
-          <Link href="/reclami" className="text-primary hover:underline font-semibold">Reclami e Arbitro Assicurativo</Link>.
+          <Link href="/reclami" className="text-primary underline font-semibold">Reclami e Arbitro Assicurativo</Link>.
         </p>
       </>
     ),
@@ -337,7 +342,9 @@ const SEZIONI_MUP = [
         </p>
         <p>
           <strong>Clausole nulle.</strong> Le clausole contrattuali in contrasto con l&apos;art. 2,
-          commi da 1 a 5, della Legge n. 193 del 2023 sono nulle, e le informazioni eventualmente
+          commi da 1 a 5, della Legge n. 193 del 2023 sono nulle, fatta salva l&apos;efficacia e la
+          validità del contratto. La nullità opera soltanto a vantaggio del contraente o
+          dell&apos;assicurato ed è rilevabile d&apos;ufficio. Le informazioni eventualmente
           acquisite in violazione del diritto all&apos;oblio non possono incidere sulle condizioni
           del rapporto contrattuale.
         </p>
@@ -357,7 +364,7 @@ export default function TrasparenzaPage() {
         <div className="max-w-4xl mx-auto space-y-8">
           {/* Header */}
           <Card padding="lg">
-            <p className="text-accent text-sm font-semibold tracking-wider uppercase mb-2">
+            <p className="text-accent-cta text-sm font-semibold tracking-wider uppercase mb-2">
               Trasparenza · {NORMATIVA_LABEL}
             </p>
             <h1 className="text-3xl md:text-4xl font-black text-primary mb-3">
@@ -394,7 +401,7 @@ export default function TrasparenzaPage() {
             <div className="space-y-8">
               {SEZIONI_MUP.map((s) => (
                 <div key={s.n}>
-                  <p className="text-xs uppercase tracking-wider text-accent font-semibold mb-1">{s.n}</p>
+                  <p className="text-xs uppercase tracking-wider text-accent-cta font-semibold mb-1">{s.n}</p>
                   <h3 className="text-lg font-semibold text-primary mb-3">{s.title}</h3>
                   <div className="prose-fim text-sm text-gray-700 space-y-2">{s.body}</div>
                 </div>
@@ -425,10 +432,11 @@ export default function TrasparenzaPage() {
                 ))}
               </div>
               <p className="text-gray-500 text-xs mt-4">
-                Le imprese indicate come &laquo;collaborazione tramite agenzia&raquo; sono raggiunte
-                attraverso accordi di collaborazione orizzontale con altri intermediari iscritti al
-                RUI: per il singolo contratto gli estremi dell&apos;intermediario coinvolto sono
-                indicati nel Modulo che ti consegniamo.
+                Alcuni nomi in elenco non sono imprese ma intermediari iscritti al RUI: agenzie
+                tradizionali e agenzie di sottoscrizione, con cui lavoriamo in collaborazione
+                orizzontale. Accanto trovi l&apos;agenzia o l&apos;impresa che assume il rischio. Per
+                il singolo contratto, gli estremi dell&apos;intermediario coinvolto e dell&apos;impresa
+                sono indicati nel Modulo che ti consegniamo.
               </p>
             </div>
           </Card>
@@ -475,7 +483,7 @@ export default function TrasparenzaPage() {
             <p className="text-gray-700 mt-4 text-sm">
               Per ricevere copia dei documenti relativi a una specifica compagnia o a un prodotto,
               chiedila in fase di preventivo o scrivici a{' '}
-              <a href={`mailto:${EMAIL_INFO}`} className="text-primary hover:underline">{EMAIL_INFO}</a>.
+              <a href={`mailto:${EMAIL_INFO}`} className="text-primary underline">{EMAIL_INFO}</a>.
             </p>
           </Card>
 
@@ -521,7 +529,7 @@ export default function TrasparenzaPage() {
               è datata, sottoscritta dalle parti e integrata con le informazioni specifiche del
               rapporto e del contratto proposto. Per la copia controfirmata o per qualsiasi
               chiarimento, scrivi a{' '}
-              <a href={`mailto:${EMAIL_INFO}`} className="text-primary hover:underline">{EMAIL_INFO}</a>.
+              <a href={`mailto:${EMAIL_INFO}`} className="text-primary underline">{EMAIL_INFO}</a>.
             </p>
           </Card>
         </div>

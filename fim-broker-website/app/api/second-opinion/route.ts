@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { rateLimit } from '@/lib/rateLimit'
+import { contieneLink, ERRORE_LINK_NEL_NOME } from '@/lib/linkNeiCampi'
 import { sendLeadFromRequest } from '@/lib/metaCapi'
+import { inviaLead } from '@/lib/codaLead'
+import { pulisciCampagna } from '@/lib/campagna'
+import { leadSecondOpinion } from '@/lib/leadModuli'
 import { RICONTATTO } from '@/lib/tempi'
 
 function validateEmail(email: string): boolean {
@@ -155,8 +159,7 @@ function buildTeamEmailHtml(data: {
 </html>`
 }
 
-function buildClientConfirmHtml(rawNome: string): string {
-  const nome = escapeHtml(rawNome)
+function buildClientConfirmHtml(): string {
   return `
 <!DOCTYPE html>
 <html lang="it">
@@ -171,7 +174,7 @@ function buildClientConfirmHtml(rawNome: string): string {
       <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0; font-size: 15px;">Second Opinion Assicurativa — FIM Insurance Broker</p>
     </div>
     <div style="padding: 32px;">
-      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Gentile <strong>${nome}</strong>,</p>
+      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Buongiorno,</p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 20px;">
         Abbiamo ricevuto la tua richiesta di <strong>Second Opinion assicurativa</strong>.
         Un nostro consulente analizzerà le tue polizze e ti contatterà <strong>${RICONTATTO}</strong>
@@ -237,14 +240,30 @@ export async function POST(req: NextRequest) {
     if (!validateEmail(email)) {
       return NextResponse.json({ error: 'Indirizzo email non valido' }, { status: 400 })
     }
+    // Prima di lead, CAPI e mail: un link nel nome è spam (vedi lib/linkNeiCampi.ts)
+    if (contieneLink(nome)) {
+      return NextResponse.json({ error: ERRORE_LINK_NEL_NOME }, { status: 400 })
+    }
     if (!privacy) {
       return NextResponse.json({ error: 'Consenso privacy obbligatorio' }, { status: 400 })
     }
 
     const rawFiles = formData.getAll('polizze') as File[]
-    const validFiles = rawFiles.filter(
-      (f) => f instanceof File && f.size > 0 && f.type === 'application/pdf' && f.size <= 10 * 1024 * 1024
+    // Il modulo tiene il totale sotto i 4 MB (Vercel rifiuta oltre 4,5 MB):
+    // qui resta il filtro sul tipo e sul numero.
+    const candidati = rawFiles.filter(
+      (f) => f instanceof File && f.size > 0 && f.type === 'application/pdf'
     ).slice(0, 5)
+    // Il tipo lo dichiara il browser: si controlla anche che il file cominci
+    // davvero con «%PDF-» (revisione di sicurezza del 07/12/2026).
+    const validFiles = (
+      await Promise.all(
+        candidati.map(async (f) => {
+          const testa = new Uint8Array(await f.slice(0, 5).arrayBuffer())
+          return String.fromCharCode(...testa) === '%PDF-' ? f : null
+        })
+      )
+    ).filter((f): f is File => f !== null)
 
     const requestData = {
       id: `SO-${Date.now()}`,
@@ -267,6 +286,32 @@ export async function POST(req: NextRequest) {
       contentCategory: 'second_opinion',
     })
 
+    // Prima l'archivio del gestionale (lib/codaLead.ts: se non risponde il lead
+    // va in coda), poi le mail, che restano come prima. inviaLead non lancia mai.
+    // Il modulo è multipart: la campagna arriva come stringa JSON.
+    let campagnaGrezza: unknown
+    try {
+      campagnaGrezza = JSON.parse(String(formData.get('campagna') ?? ''))
+    } catch {
+      campagnaGrezza = undefined
+    }
+    await inviaLead(
+      leadSecondOpinion({
+        id: requestData.id,
+        nome,
+        email,
+        telefono,
+        azienda,
+        settore,
+        compagnieAttuali,
+        note,
+        numPolizze: validFiles.length,
+        oscuraPremio,
+        campagna: pulisciCampagna(campagnaGrezza),
+      }),
+      'seconda opinione',
+    )
+
     if (resend) {
       const attachments = await Promise.all(
         validFiles.map(async (f) => ({
@@ -287,7 +332,7 @@ export async function POST(req: NextRequest) {
           from: FIM_FROM,
           to: [email],
           subject: 'Second Opinion ricevuta — FIM Insurance Broker',
-          html: buildClientConfirmHtml(nome),
+          html: buildClientConfirmHtml(),
         }),
       ])
     } else if (process.env.NODE_ENV !== 'production') {

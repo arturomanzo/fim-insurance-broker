@@ -15,6 +15,9 @@ import {
   type PreventivoAutoPrefill,
 } from '@/lib/preventivoDocumenti'
 import { RICONTATTO } from '@/lib/tempi'
+import { campagnaPerInvio } from '@/lib/campagnaBrowser'
+import { Icona } from '@/components/icons/TettoIcons'
+import { DOCUMENTO } from '@/lib/icone'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
@@ -67,12 +70,12 @@ function SlotUploader({
     <div>
       <label className="block text-sm font-semibold text-primary mb-1">
         {slot.label}
-        {slot.required ? <span className="text-red-500"> *</span> : <span className="text-gray-400 font-normal"> (opzionale)</span>}
+        {slot.required ? <span className="text-red-500"> *</span> : <span className="text-gray-500 font-normal"> (opzionale)</span>}
       </label>
 
       {file ? (
         <div className="flex items-center gap-3 p-3 border-2 border-accent/40 bg-accent/5 rounded-xl">
-          <span className="text-xl flex-shrink-0" aria-hidden="true">📄</span>
+          <Icona forma={DOCUMENTO} size={32} className="text-primary" />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-primary truncate">{file.name}</p>
             <p className="text-xs text-gray-500">{formatSize(file.size)}</p>
@@ -111,6 +114,7 @@ function SlotUploader({
         ref={inputRef}
         type="file"
         accept={DOC_ACCEPT}
+        aria-label={`Carica ${slot.hint}`}
         className="sr-only"
         onChange={(e) => onSelect(slot.key, e.target.files?.[0])}
       />
@@ -243,6 +247,7 @@ export default function PreventivoAutoDocumenti() {
           website: formData.website,
           utmSource,
           documenti,
+          campagna: campagnaPerInvio(),
         }),
       })
       const completeData = await completeRes.json()
@@ -310,7 +315,7 @@ export default function PreventivoAutoDocumenti() {
         </div>
         <div>
           <label htmlFor="pad-email" className="label-field">Email *</label>
-          <input id="pad-email" type="email" required value={formData.email}
+          <input id="pad-email" type="email" spellCheck={false} required value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="input-field" autoComplete="email" />
         </div>
         <div>
@@ -338,9 +343,8 @@ export default function PreventivoAutoDocumenti() {
           onChange={(e) => setFormData({ ...formData, privacy: e.target.checked })}
           className="mt-1 w-4 h-4 accent-accent flex-shrink-0" />
         <span>
-          Acconsento al trattamento dei documenti caricati (inclusi documenti d&apos;identità) ai soli fini
-          della preventivazione assicurativa, secondo la{' '}
-          <a href="/privacy-policy" className="text-primary underline hover:text-accent" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. *
+          Ho letto l&apos;<a href="/privacy-policy" className="text-primary underline hover:text-accent" target="_blank" rel="noopener noreferrer">informativa privacy</a>.{' '}
+          I documenti caricati, compresi quelli d&apos;identità, servono a FIM solo per il preventivo. *
         </span>
       </label>
 

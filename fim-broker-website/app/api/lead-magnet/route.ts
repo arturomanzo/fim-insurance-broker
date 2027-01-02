@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { inviaLead } from '@/lib/codaLead'
+import { pulisciCampagna } from '@/lib/campagna'
+import { leadGuidaPmi } from '@/lib/leadModuli'
 import { Resend } from 'resend'
 import { rateLimit } from '@/lib/rateLimit'
+import { contieneLink, ERRORE_LINK_NEL_NOME } from '@/lib/linkNeiCampi'
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
 const FIM_EMAIL = process.env.FIM_EMAIL || 'info@fimbroker.it'
@@ -16,9 +20,7 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;')
 }
 
-function buildGuideEmailHtml(nome: string, tipo: string): string {
-  const safeName = escapeHtml(nome)
-  const safeType = escapeHtml(tipo)
+function buildGuideEmailHtml(): string {
   const guideUrl = `${BASE_URL}/risorse/guida-pmi`
   return `
 <!DOCTYPE html>
@@ -31,13 +33,12 @@ function buildGuideEmailHtml(nome: string, tipo: string): string {
         <span style="color: white; font-weight: 900; font-size: 28px;">📋</span>
       </div>
       <h1 style="color: white; margin: 0; font-size: 22px; font-weight: 900;">La tua guida è pronta!</h1>
-      <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0; font-size: 15px;">Guida alle Assicurazioni per PMI 2025</p>
+      <p style="color: rgba(255,255,255,0.8); margin: 8px 0 0; font-size: 15px;">Guida alle Assicurazioni per PMI</p>
     </div>
     <div style="padding: 32px;">
-      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Ciao <strong>${safeName}</strong>,</p>
+      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Buongiorno,</p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 20px;">
-        Grazie per aver richiesto la <strong>Guida Completa alle Assicurazioni per PMI 2025</strong>.
-        ${safeType ? `La guida è pensata per ${safeType} come te, con informazioni pratiche e aggiornate.` : ''}
+        Grazie per aver richiesto la <strong>Guida Completa alle Assicurazioni per PMI</strong>.
       </p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 24px;">
         Troverai risposte a domande come:
@@ -46,7 +47,7 @@ function buildGuideEmailHtml(nome: string, tipo: string): string {
         <li>Quali assicurazioni sono obbligatorie per la tua attività?</li>
         <li>Come scegliere il giusto massimale?</li>
         <li>Come funziona la gestione sinistri?</li>
-        <li>Quanto costano mediamente le polizze principali?</li>
+        <li>Cosa fa variare il premio delle polizze principali?</li>
         <li>RC Impresa, All-risk, Cyber: cosa serve davvero?</li>
       </ul>
       <div style="text-align: center; margin: 0 0 32px;">
@@ -58,7 +59,7 @@ function buildGuideEmailHtml(nome: string, tipo: string): string {
       <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 20px; margin-bottom: 28px;">
         <p style="margin: 0 0 10px; font-size: 14px; color: #0369a1; font-weight: 600;">💡 Un consiglio gratuito da FIM</p>
         <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">
-          Dopo aver letto la guida, contattaci per una consulenza gratuita personalizzata.
+          Dopo aver letto la guida, contattaci per una consulenza personalizzata.
           Analizziamo i rischi specifici della tua attività e confrontiamo le offerte di più compagnie sulla copertura che ti serve davvero.
         </p>
       </div>
@@ -128,13 +129,36 @@ export async function POST(req: NextRequest) {
     if (!nome || nome.length < 2) {
       return NextResponse.json({ error: 'Inserisci il tuo nome.' }, { status: 400 })
     }
+    // Prima di lead, CAPI e mail: un link nel nome è spam (vedi lib/linkNeiCampi.ts)
+    if (contieneLink(nome)) {
+      return NextResponse.json({ error: ERRORE_LINK_NEL_NOME }, { status: 400 })
+    }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Inserisci un indirizzo email valido.' }, { status: 400 })
     }
 
-    // Add to newsletter audience
+    // Consenso marketing: casella separata, facoltativa e spenta di default.
+    // Fino al 01/11/2026 chi scaricava la guida finiva nella newsletter senza
+    // averlo chiesto; ora ci entra solo chi spunta la casella, come nel
+    // calcolatore.
+    const marketing = body?.marketing === true
+
+    // Prima l'archivio del gestionale (lib/codaLead.ts: se non risponde il lead
+    // va in coda), poi le mail, che restano come prima. inviaLead non lancia mai.
+    await inviaLead(
+      leadGuidaPmi({
+        id: `GUIDA-${Date.now()}`,
+        nome,
+        email,
+        attivita: tipo,
+        marketing,
+        campagna: pulisciCampagna(body?.campagna),
+      }),
+      'guida PMI',
+    )
+
     const audienceId = process.env.RESEND_AUDIENCE_ID
-    if (resend && audienceId) {
+    if (resend && audienceId && marketing) {
       await resend.contacts.create({ audienceId, email, firstName: nome, unsubscribed: false }).catch(() => {
         // Ignore 409 (already exists)
       })
@@ -146,8 +170,8 @@ export async function POST(req: NextRequest) {
         resend.emails.send({
           from: FIM_FROM,
           to: [email],
-          subject: '📋 La tua Guida Assicurazioni PMI 2025 — FIM Insurance Broker',
-          html: buildGuideEmailHtml(nome, tipo),
+          subject: '📋 La tua Guida Assicurazioni PMI — FIM Insurance Broker',
+          html: buildGuideEmailHtml(),
         }),
         resend.emails.send({
           from: FIM_FROM,

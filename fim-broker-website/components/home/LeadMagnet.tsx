@@ -2,6 +2,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { campagnaPerInvio } from '@/lib/campagnaBrowser'
+import { trackGuidaPmiSubmit } from '@/lib/analytics'
+import { Icona } from '@/components/icons/TettoIcons'
+import { ELENCO, SPUNTA } from '@/lib/icone'
 
 const tipoOptions = [
   'Artigiano / commerciante',
@@ -15,6 +19,9 @@ export default function LeadMagnet() {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [tipo, setTipo] = useState('')
+  // Consenso commerciale: separato, facoltativo, spento di default. Senza, la
+  // guida arriva lo stesso ma l'indirizzo non entra nella newsletter.
+  const [marketing, setMarketing] = useState(false)
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -27,13 +34,14 @@ export default function LeadMagnet() {
       const res = await fetch('/api/lead-magnet', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome, email, tipo }),
+        body: JSON.stringify({ nome, email, tipo, marketing, campagna: campagnaPerInvio() }),
       })
       const data = await res.json()
       if (!res.ok) {
         setError(data.error || 'Si è verificato un errore.')
         setStatus('error')
       } else {
+        trackGuidaPmiSubmit(tipo)
         setStatus('success')
       }
     } catch {
@@ -56,8 +64,9 @@ export default function LeadMagnet() {
 
           {/* Left: offer */}
           <div className="text-white">
-            <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/40 rounded-full px-4 py-1.5 text-sm font-semibold mb-5 text-accent">
-              📋 Guida gratuita — Scarica ora
+            <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/40 rounded-full px-4 py-1.5 text-sm font-semibold mb-5 text-accent-light">
+              <Icona forma={ELENCO} size={16} />
+              Guida gratuita — Scarica ora
             </div>
             <h2 className="text-3xl md:text-4xl font-black mb-5 leading-tight">
               Guida Completa alle<br />
@@ -65,7 +74,7 @@ export default function LeadMagnet() {
             </h2>
             <p className="text-white/80 text-lg leading-relaxed mb-8">
               Tutto quello che un imprenditore, artigiano o professionista deve sapere sulle assicurazioni —
-              spiegato in modo chiaro, senza gergo tecnico, con prezzi indicativi inclusi.
+              spiegato in modo chiaro, senza gergo tecnico.
             </p>
             {/* What's inside */}
             <div className="space-y-3">
@@ -74,12 +83,12 @@ export default function LeadMagnet() {
                 'Come calcolare i massimali giusti per la tua attività',
                 'RC Impresa, Cyber, D&O: quando servono davvero',
                 'Come funziona la gestione di un sinistro',
-                'Prezzi indicativi per le coperture principali',
+                'Cosa fa variare il premio delle coperture principali',
                 'La checklist dei rischi per PMI italiane',
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
                   <span className="w-5 h-5 bg-accent-cta rounded-full flex items-center justify-center text-white text-xs font-black flex-shrink-0">
-                    ✓
+                    <Icona forma={SPUNTA} size={12} />
                   </span>
                   <span className="text-white/90 text-sm">{item}</span>
                 </div>
@@ -103,7 +112,7 @@ export default function LeadMagnet() {
                 </p>
                 <Link
                   href="/risorse/guida-pmi"
-                  className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
+                  className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-[gap]"
                 >
                   Leggi la guida direttamente →
                 </Link>
@@ -124,6 +133,7 @@ export default function LeadMagnet() {
                     </label>
                     <input
                       id="lm-nome"
+                      autoComplete="name"
                       type="text"
                       required
                       value={nome}
@@ -140,7 +150,8 @@ export default function LeadMagnet() {
                     </label>
                     <input
                       id="lm-email"
-                      type="email"
+                      autoComplete="email"
+                      type="email" spellCheck={false}
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -168,6 +179,20 @@ export default function LeadMagnet() {
                     </select>
                   </div>
 
+                  <div className="flex items-start gap-3">
+                    <input
+                      id="lm-marketing"
+                      type="checkbox"
+                      checked={marketing}
+                      onChange={(e) => setMarketing(e.target.checked)}
+                      className="mt-1 w-4 h-4 rounded border-gray-300 text-primary accent-primary cursor-pointer"
+                      disabled={status === 'loading'}
+                    />
+                    <label htmlFor="lm-marketing" className="text-sm text-gray-600 cursor-pointer">
+                      Facoltativo: voglio ricevere guide e aggiornamenti assicurativi da FIM. Posso disiscrivermi quando voglio.
+                    </label>
+                  </div>
+
                   {error && (
                     <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-lg p-3">
                       {error}
@@ -188,16 +213,18 @@ export default function LeadMagnet() {
                         Invio in corso…
                       </span>
                     ) : (
-                      '📋 Inviami la Guida Gratis'
+                      <span className="flex items-center justify-center gap-2">
+                        <Icona forma={ELENCO} size={18} />
+                        Inviami la Guida Gratis
+                      </span>
                     )}
                   </button>
 
-                  <p className="text-center text-xs text-gray-400 leading-relaxed">
-                    Inviando accetti la nostra{' '}
-                    <Link href="/privacy-policy" className="underline hover:text-gray-600">
-                      Privacy Policy
+                  <p className="text-center text-xs text-gray-500 leading-relaxed">
+                    Usiamo i tuoi dati come spiega l&apos;<Link href="/privacy-policy" className="underline hover:text-gray-600">
+                      informativa privacy
                     </Link>
-                    . Nessuno spam, disiscrizione facile.
+                    . La guida arriva per email anche senza la casella qui sopra.
                   </p>
                 </form>
               </>

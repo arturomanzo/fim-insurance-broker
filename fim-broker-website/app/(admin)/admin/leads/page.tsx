@@ -54,14 +54,14 @@ export default async function AdminLeadsPage() {
           <div className="text-2xl font-black mb-1 text-red-600">
             {leads.filter((l) => l.ai_priority === 'alta').length}
           </div>
-          <div className="text-sm font-medium text-red-700">🔴 Alta priorità</div>
+          <div className="text-sm font-medium text-red-700"><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-red-500" aria-hidden="true" />Alta priorità</div>
         </div>
       </div>
 
       {leads.length === 0 ? (
         <div className="bg-gray-50 border border-gray-200 rounded-2xl p-10 text-center">
           <p className="font-semibold text-gray-500">Nessuna richiesta di preventivo ancora ricevuta.</p>
-          <p className="text-sm text-gray-400 mt-1">Apparirà qui ogni volta che un utente compila il form sul sito.</p>
+          <p className="text-sm text-gray-500 mt-1">Apparirà qui ogni volta che un utente compila il form sul sito.</p>
         </div>
       ) : (
         <LeadsTable leads={leads} statoColors={STATO_COLORS} />

@@ -3,8 +3,9 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { campagnaPerInvio } from '@/lib/campagnaBrowser'
-
-type Profile = 'privato' | 'professionista' | 'pmi' | 'impresa'
+import { Icona } from '@/components/icons/TettoIcons'
+import { getCoperture, type Copertura, type Profile } from '@/lib/coperture'
+import { BARRE, BORSA, FABBRICA, PALAZZO, PERSONA } from '@/lib/icone'
 
 interface FormState {
   profile: Profile | null
@@ -15,13 +16,6 @@ interface FormState {
   privacy: boolean
   marketing: boolean
   website: string // honeypot
-}
-
-interface Copertura {
-  nome: string
-  priorita: 'urgente' | 'alta' | 'consigliata'
-  motivo: string
-  slug: string
 }
 
 interface RiskResult {
@@ -35,32 +29,32 @@ interface RiskResult {
 const PROFILES = [
   {
     id: 'privato' as Profile,
-    emoji: '👤',
+    emoji: PERSONA,
     label: 'Privato',
     desc: 'Proteggere me stesso e la mia famiglia',
   },
   {
     id: 'professionista' as Profile,
-    emoji: '💼',
+    emoji: BORSA,
     label: 'Libero Professionista',
     desc: 'Consulente, medico, avvocato, ingegnere…',
   },
   {
     id: 'pmi' as Profile,
-    emoji: '🏢',
+    emoji: PALAZZO,
     label: 'PMI / Artigiano',
     desc: 'Azienda con 1–50 dipendenti',
   },
   {
     id: 'impresa' as Profile,
-    emoji: '🏭',
+    emoji: FABBRICA,
     label: 'Grande Impresa',
     desc: 'Struttura con 50+ dipendenti',
   },
 ]
 
 const SECTORS: Record<Profile, string[]> = {
-  privato: ['Casa e Famiglia', 'Auto e Mobilità', 'Salute e Previdenza', 'Copertura completa'],
+  privato: ['Casa e Famiglia', 'Auto e Mobilità', 'Salute e Vita', 'Copertura completa'],
   professionista: ['Consulente / Manager', 'Medico / Sanitario', 'Avvocato / Notaio', 'Ingegnere / Architetto', 'IT / Tecnologia', 'Commercialista / Fiscalista', 'Altro'],
   pmi: ['Commercio / Retail', 'Artigianato / Produzione', 'Servizi Professionali', 'Edilizia / Costruzioni', 'Tecnologia / IT', 'Ristorazione / Turismo', 'Altro'],
   impresa: ['Manifatturiero / Industria', 'Commercio / GDO', 'Servizi / Consulting', 'Tecnologia / Software', 'Edilizia / Infrastrutture', 'Sanità / Pharma', 'Altro'],
@@ -87,79 +81,6 @@ const QUESTIONS: Record<Profile, Array<{ id: string; label: string; yesLabel: st
     { id: 'dati', label: 'Gestisci dati digitali di clienti o fornitori?', yesLabel: 'Sì', noLabel: 'Limitatamente' },
     { id: 'manager', label: 'Hai già un risk manager o consulente assicurativo dedicato?', yesLabel: 'Sì', noLabel: 'No' },
   ],
-}
-
-function getCoperture(profile: Profile, settore: string | null, answers: Record<string, boolean>): Copertura[] {
-  const res: Copertura[] = []
-
-  if (profile === 'privato') {
-    if (answers.casa) {
-      res.push({ nome: 'Assicurazione Casa', priorita: 'urgente', motivo: 'Protegge il tuo immobile da incendio, furto e responsabilità civile del proprietario.', slug: 'casa' })
-    }
-    if (answers.carico) {
-      res.push({ nome: 'Polizza Vita / Caso Morte', priorita: 'alta', motivo: 'Con familiari a carico, proteggere il reddito familiare è una priorità assoluta.', slug: 'vita' })
-    }
-    res.push({
-      nome: 'RC Auto + Kasko',
-      priorita: answers.auto ? 'alta' : 'consigliata',
-      motivo: answers.auto
-        ? "Usi l'auto per lavoro: verifica che la polizza includa l'uso professionale e non solo privato."
-        : 'Ottimizza costo e copertura della tua polizza auto confrontando le offerte delle compagnie con cui lavoriamo.',
-      slug: 'auto',
-    })
-    res.push({ nome: 'Assicurazione Salute', priorita: 'consigliata', motivo: "Accesso rapido a visite specialistiche e cure private, senza lunghe liste d'attesa del SSN.", slug: 'salute' })
-  }
-
-  if (profile === 'professionista') {
-    res.push({
-      nome: 'RC Professionale',
-      priorita: !answers.rc ? 'urgente' : 'alta',
-      motivo: !answers.rc
-        ? 'Non hai una RC professionale attiva: è obbligatoria per molte categorie e protegge il tuo patrimonio personale da richieste di risarcimento.'
-        : 'Ottimizza massimali e condizioni della tua RC professionale in base al volume di attività.',
-      slug: 'aziendali',
-    })
-    if (answers.dati) {
-      res.push({ nome: 'Polizza Cyber & Privacy', priorita: 'alta', motivo: 'Tratti dati sensibili: sei esposto a rischi GDPR e data breach. La cyber insurance copre sanzioni, ripristino dati e danni ai clienti.', slug: 'aziendali' })
-    }
-    res.push({ nome: 'Tutela Legale Professionale', priorita: 'consigliata', motivo: 'Copre le spese legali in caso di controversie con clienti, fornitori o autorità di vigilanza.', slug: 'aziendali' })
-    res.push({ nome: 'Previdenza Complementare', priorita: 'consigliata', motivo: 'Da autonomo, la pensione pubblica sarà ridotta. Un piano previdenziale complementare è indispensabile.', slug: 'vita' })
-  }
-
-  if (profile === 'pmi') {
-    res.push({
-      nome: 'RC Impresa / RC Prodotti',
-      priorita: !answers.coperture ? 'urgente' : 'alta',
-      motivo: !answers.coperture
-        ? "Non hai coperture aziendali: la RC impresa è il primo passo per tutelare l'attività da danni causati a terzi."
-        : 'Verifica che la RC copra adeguatamente tutti i prodotti e servizi erogati.',
-      slug: 'aziendali',
-    })
-    res.push({ nome: 'All Risk Aziendale (Property)', priorita: 'alta', motivo: 'Protegge locali, macchinari, attrezzature e merci da incendio, furto e danni accidentali.', slug: 'aziendali' })
-    if (settore === 'Tecnologia / IT' || settore === 'Servizi Professionali') {
-      res.push({ nome: 'Cyber Risk Insurance', priorita: 'alta', motivo: 'Nel tuo settore il rischio informatico è elevato. La cyber insurance è diventata imprescindibile per le PMI digitali.', slug: 'aziendali' })
-    }
-    if (answers.veicoli) {
-      res.push({ nome: 'Flotta Aziendale', priorita: 'alta', motivo: 'Una polizza flotta unica ottimizza i costi e semplifica la gestione di tutti i veicoli aziendali.', slug: 'auto' })
-    }
-    if (answers.dipendenti) {
-      res.push({ nome: 'Welfare & Salute Dipendenti', priorita: 'consigliata', motivo: 'Polizze sanitarie e infortuni per i dipendenti: benefit molto apprezzato e fiscalmente agevolato.', slug: 'salute' })
-    }
-  }
-
-  if (profile === 'impresa') {
-    res.push({ nome: 'Programma Assicurativo Integrato', priorita: 'urgente', motivo: "Un'impresa strutturata necessita di un programma coordinato: property, liability, D&O, cyber, fleet.", slug: 'aziendali' })
-    if (answers.dati) {
-      res.push({ nome: 'Cyber Insurance Enterprise', priorita: 'urgente', motivo: 'Gestisci dati digitali: il rischio cyber è classificato come top risk globale per le imprese. La copertura deve essere adeguata alla scala.', slug: 'aziendali' })
-    }
-    res.push({ nome: 'D&O (Directors & Officers)', priorita: 'alta', motivo: 'Protegge dirigenti e amministratori da responsabilità personali per decisioni aziendali e nei confronti di azionisti/terzi.', slug: 'aziendali' })
-    if (answers.sedi) {
-      res.push({ nome: 'All Risk Property Multi-Sede', priorita: 'alta', motivo: 'Con più sedi, una polizza centralizzata garantisce copertura coerente e riduce i costi complessivi.', slug: 'aziendali' })
-    }
-    res.push({ nome: 'Welfare & Benefits Aziendali', priorita: 'consigliata', motivo: "Programmi sanitari e previdenziali strutturati: fattore chiave nell'attrarre e trattenere talenti.", slug: 'salute' })
-  }
-
-  return res
 }
 
 function calcola(form: FormState): RiskResult {
@@ -256,7 +177,7 @@ export default function RiskCalculator() {
     if (form.website) return // honeypot
     if (!form.nome.trim() || form.nome.trim().length < 2) { setError('Inserisci il tuo nome.'); return }
     if (!form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) { setError("Inserisci un'email valida."); return }
-    if (!form.privacy) { setError('Accetta la privacy policy per continuare.'); return }
+    if (!form.privacy) { setError('Conferma di aver letto l\'informativa privacy per continuare.'); return }
 
     setIsSubmitting(true)
     setError('')
@@ -318,14 +239,14 @@ export default function RiskCalculator() {
               return (
                 <div key={label} className="flex items-center gap-1 flex-1">
                   <div className={`flex items-center gap-1.5 ${i < 3 ? 'flex-1' : ''}`}>
-                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 transition-all ${done ? 'bg-accent-cta text-white' : active ? 'bg-primary text-white' : 'bg-gray-200 text-gray-500'}`}>
+                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 transition ${done ? 'bg-accent-cta text-white' : active ? 'bg-primary text-white' : 'bg-gray-200 text-gray-500'}`}>
                       {done ? (
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                         </svg>
                       ) : s}
                     </div>
-                    <span className={`text-xs font-medium hidden sm:block ${active ? 'text-primary' : done ? 'text-accent' : 'text-gray-400'}`}>{label}</span>
+                    <span className={`text-xs font-medium hidden sm:block ${active ? 'text-primary' : done ? 'text-accent-cta' : 'text-gray-500'}`}>{label}</span>
                     {i < 3 && <div className={`flex-1 h-0.5 mx-2 rounded ${done ? 'bg-accent' : 'bg-gray-200'}`} />}
                   </div>
                 </div>
@@ -345,9 +266,9 @@ export default function RiskCalculator() {
               <button
                 key={p.id}
                 onClick={() => handleProfileSelect(p.id)}
-                className="group text-left p-5 rounded-2xl border-2 border-gray-100 hover:border-primary/40 bg-white hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                className="group text-left p-5 rounded-2xl border-2 border-gray-100 hover:border-primary/40 bg-white hover:shadow-md transition duration-200 hover:-translate-y-0.5"
               >
-                <div className="text-3xl mb-3">{p.emoji}</div>
+                <Icona forma={p.emoji} size={48} className="mb-3 text-primary" />
                 <div className="font-bold text-primary text-lg mb-1 group-hover:text-primary-light transition-colors">{p.label}</div>
                 <div className="text-gray-500 text-sm">{p.desc}</div>
               </button>
@@ -374,7 +295,7 @@ export default function RiskCalculator() {
               <button
                 key={s}
                 onClick={() => handleSectorSelect(s)}
-                className="px-5 py-3 rounded-xl border-2 border-gray-200 hover:border-primary hover:bg-primary/5 text-gray-700 hover:text-primary font-medium text-sm transition-all duration-200"
+                className="px-5 py-3 rounded-xl border-2 border-gray-200 hover:border-primary hover:bg-primary/5 text-gray-700 hover:text-primary font-medium text-sm transition duration-200"
               >
                 {s}
               </button>
@@ -404,13 +325,13 @@ export default function RiskCalculator() {
                 <div className="flex gap-3">
                   <button
                     onClick={() => handleAnswer(q.id, true)}
-                    className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold border-2 transition-all ${form.answers[q.id] === true ? 'border-primary bg-primary text-white' : 'border-gray-200 text-gray-700 hover:border-primary/50'}`}
+                    className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold border-2 transition ${form.answers[q.id] === true ? 'border-primary bg-primary text-white' : 'border-gray-200 text-gray-700 hover:border-primary/50'}`}
                   >
                     {q.yesLabel}
                   </button>
                   <button
                     onClick={() => handleAnswer(q.id, false)}
-                    className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold border-2 transition-all ${form.answers[q.id] === false ? 'border-primary bg-primary text-white' : 'border-gray-200 text-gray-700 hover:border-primary/50'}`}
+                    className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold border-2 transition ${form.answers[q.id] === false ? 'border-primary bg-primary text-white' : 'border-gray-200 text-gray-700 hover:border-primary/50'}`}
                   >
                     {q.noLabel}
                   </button>
@@ -438,7 +359,7 @@ export default function RiskCalculator() {
             Indietro
           </button>
           <div className="bg-primary/5 border border-primary/20 rounded-2xl p-5 mb-6 flex items-start gap-3">
-            <div className="text-2xl flex-shrink-0">📊</div>
+            <Icona forma={BARRE} size={40} className="text-primary" />
             <div>
               <div className="font-bold text-primary mb-1">La tua analisi è pronta!</div>
               <p className="text-gray-600 text-sm">Inserisci i tuoi dati per visualizzare il profilo di rischio personalizzato e le coperture raccomandate.</p>
@@ -449,9 +370,11 @@ export default function RiskCalculator() {
             <input type="text" name="website" value={form.website} onChange={(e) => setForm((p) => ({ ...p, website: e.target.value }))} className="hidden" tabIndex={-1} autoComplete="off" />
 
             <div>
-              <label className="label-field">Nome *</label>
+              <label htmlFor="calc-nome" className="label-field">Nome *</label>
               <input
+                id="calc-nome"
                 type="text"
+                autoComplete="name"
                 value={form.nome}
                 onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                 placeholder="Il tuo nome"
@@ -460,9 +383,11 @@ export default function RiskCalculator() {
               />
             </div>
             <div>
-              <label className="label-field">Email *</label>
+              <label htmlFor="calc-email" className="label-field">Email *</label>
               <input
-                type="email"
+                id="calc-email"
+                type="email" spellCheck={false}
+                autoComplete="email"
                 value={form.email}
                 onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
                 placeholder="tua@email.com"
@@ -479,8 +404,7 @@ export default function RiskCalculator() {
                 className="mt-1 w-4 h-4 rounded border-gray-300 text-primary accent-primary cursor-pointer"
               />
               <label htmlFor="calc-privacy" className="text-sm text-gray-600 cursor-pointer">
-                Acconsento al trattamento dei dati personali secondo la{' '}
-                <Link href="/privacy-policy" className="text-primary hover:underline" target="_blank">Privacy Policy</Link>. Riceverò via email il riepilogo dell&apos;analisi.
+                Ho letto l&apos;<Link href="/privacy-policy" className="text-primary underline" target="_blank">informativa privacy</Link>. Riceverò via email il riepilogo dell&apos;analisi.
               </label>
             </div>
             {/* Consenso commerciale: separato, facoltativo, spento di default.
@@ -512,7 +436,7 @@ export default function RiskCalculator() {
                 'Visualizza la mia analisi del rischio →'
               )}
             </button>
-            <p className="text-xs text-gray-400 text-center">Nessun impegno. La consulenza iniziale è sempre gratuita.</p>
+            <p className="text-xs text-gray-500 text-center">Nessun impegno.</p>
           </form>
         </div>
       )}
@@ -521,7 +445,7 @@ export default function RiskCalculator() {
       {step === 5 && result && (
         <div className="animate-fade-in">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 bg-accent/10 text-accent text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+            <div className="inline-flex items-center gap-2 bg-accent/10 text-accent-cta text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
               Analisi completata per {form.nome}
             </div>
             <h2 className="text-2xl font-black text-primary mb-2">Il tuo profilo di rischio</h2>
@@ -548,7 +472,7 @@ export default function RiskCalculator() {
             <div className="relative h-3 bg-gray-200 rounded-full overflow-hidden mb-3">
               <div className="absolute inset-0 bg-gradient-to-r from-green-400 via-amber-400 to-red-500 rounded-full" />
               <div
-                className="absolute top-0 bottom-0 right-0 bg-gray-200 rounded-r-full transition-all duration-700"
+                className="absolute top-0 bottom-0 right-0 bg-gray-200 rounded-r-full transition-[width] duration-700"
                 style={{ width: `${100 - result.punteggio}%` }}
               />
             </div>
@@ -597,7 +521,7 @@ export default function RiskCalculator() {
               Prenota consulenza
             </Link>
           </div>
-          <p className="text-center text-xs text-gray-400 mt-4">
+          <p className="text-center text-xs text-gray-500 mt-4">
             Un consulente FIM analizzerà il tuo profilo e ti presenterà le offerte delle compagnie con cui lavoriamo. Nessun impegno.
           </p>
 

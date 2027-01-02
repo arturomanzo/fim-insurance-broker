@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import Badge from '@/components/ui/Badge'
@@ -8,9 +9,13 @@ import AiNotice from '@/components/ui/AiNotice'
 import { AI_DISCLOSURE } from '@/lib/ai-disclosure'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { getAllPosts, getPostBySlug, parseItalianDate } from '@/lib/blog'
+import { leggiSegno } from '@/lib/senzaEmoji'
 import { getAuthor, buildPersonSchema } from '@/lib/authors'
 import { OG_BASE } from '@/lib/seo'
 import { RICONTATTO } from '@/lib/tempi'
+import { Icona } from '@/components/icons/TettoIcons'
+import { ALLERTA, CROCE, TELEFONO } from '@/lib/icone'
+import { MAX_SOTTOTITOLO_OG, tagliaTesto } from '@/lib/ogTesto'
 
 const BASE_URL = 'https://www.fimbroker.it'
 
@@ -33,17 +38,26 @@ export async function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }))
 }
 
+// Solo gli slug di generateStaticParams esistono: un indirizzo sconosciuto
+// prende 404 dal router, prima del rendering. Fino al 07/11/2026 qualunque
+// /blog/qualcosa rispondeva 200 con un finto articolo indicizzabile, e il
+// notFound() nella pagina da solo non bastava: il loading.tsx che allora stava
+// in (marketing) avviava lo streaming e lo status restava 200.
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
-  if (!post) return { title: 'Articolo non trovato' }
+  if (!post) notFound()
   const author = getAuthor(post.author)
-  const ogImageUrl = `/api/og?title=${encodeURIComponent(post.title)}&tag=${encodeURIComponent(post.category)}&sub=${encodeURIComponent(post.excerpt.slice(0, 90))}`
+  const ogImageUrl = `/api/og?title=${encodeURIComponent(post.title)}&tag=${encodeURIComponent(post.category)}&sub=${encodeURIComponent(tagliaTesto(post.excerpt, MAX_SOTTOTITOLO_OG))}`
   const publishedTime = parseItalianDate(post.date)
   const modifiedTime = parseItalianDate(post.updatedDate ?? post.date)
   return {
-    title: post.title,
-    description: post.excerpt,
+    // Con seoTitle il suffisso è quello corto ("| FIM Broker") per restare
+    // entro i ~60 caratteri che Google mostra; senza, vale il template del layout.
+    title: post.seoTitle ? { absolute: `${post.seoTitle} | FIM Broker` } : post.title,
+    description: post.seoDescription ?? post.excerpt,
     alternates: {
       canonical: `/blog/${slug}`,
     },
@@ -67,15 +81,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
   const post = getPostBySlug(slug)
+  if (!post) notFound()
   const allPosts = getAllPosts()
 
-  const title = post?.title ?? slug.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())
-  const category = post?.category ?? 'Assicurazioni'
-  const date = post?.date ?? ''
-  const readTime = post?.readTime ?? '5 min'
-  const author = getAuthor(post?.author)
+  const { title, category, date, readTime } = post
+  const author = getAuthor(post.author)
   const datePublishedIso = parseItalianDate(date)
-  const dateModifiedIso = parseItalianDate(post?.updatedDate ?? date)
+  const dateModifiedIso = parseItalianDate(post.updatedDate ?? date)
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -174,17 +186,31 @@ export default async function BlogPostPage({ params }: Props) {
                         {section.heading && (
                           <h2 className="text-xl font-black text-primary mb-3">{section.heading}</h2>
                         )}
-                        <p className="text-gray-700 leading-relaxed">{section.body}</p>
+                        <p className="whitespace-pre-line text-gray-700 leading-relaxed">{section.body}</p>
                         {section.list && (
                           <ul className="mt-3 space-y-2">
-                            {section.list.map((item, j) => (
-                              <li key={j} className="flex items-start gap-2 text-gray-700">
-                                <svg className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span className="text-sm leading-relaxed">{item}</span>
-                              </li>
-                            ))}
+                            {section.list.map((item, j) => {
+                              // ✅ e ❌ nel testo valgono «coperto» ed «escluso»: mai spunta verde su un'esclusione
+                              const { segno, testo } = leggiSegno(item)
+                              return (
+                                <li key={j} className="flex items-start gap-2 text-gray-700">
+                                  {segno === 'no' ? (
+                                    <Icona forma={CROCE} size={16} className="mx-0.5 mt-1 text-red-600" />
+                                  ) : segno === 'attenzione' ? (
+                                    <Icona forma={ALLERTA} size={16} className="mx-0.5 mt-1 text-amber-700" />
+                                  ) : (
+                                    <svg className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                    </svg>
+                                  )}
+                                  <span className="text-sm leading-relaxed">
+                                    {segno === 'si' && <span className="sr-only">Coperto: </span>}
+                                    {segno === 'no' && <span className="sr-only">Escluso: </span>}
+                                    {testo}
+                                  </span>
+                                </li>
+                              )
+                            })}
                           </ul>
                         )}
                       </div>
@@ -207,14 +233,15 @@ export default async function BlogPostPage({ params }: Props) {
                 <div className="mt-10 p-6 bg-primary/5 border border-primary/10 rounded-xl">
                   <h3 className="font-bold text-primary mb-2">Hai bisogno di una consulenza?</h3>
                   <p className="text-gray-600 text-sm mb-4">
-                    Il nostro team di esperti è a tua disposizione per una consulenza gratuita e senza impegno.
+                    Il nostro team di esperti è a tua disposizione per una consulenza senza impegno.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Link href="/preventivo" className="btn-primary text-sm px-5 py-2.5">
                       Richiedi Preventivo Gratuito
                     </Link>
                     <a href="tel:+390696883381" className="btn-secondary text-sm px-5 py-2.5">
-                      📞 06 96883381
+                      <Icona forma={TELEFONO} size={16} />
+                      06 96883381
                     </a>
                   </div>
                 </div>
@@ -235,13 +262,14 @@ export default async function BlogPostPage({ params }: Props) {
               <Card className="gradient-primary text-white" padding="lg">
                 <h3 className="font-bold mb-3">Hai domande?</h3>
                 <p className="text-white/80 text-sm mb-4">
-                  Il nostro team ti ricontatta {RICONTATTO}, senza costi.
+                  Il nostro team ti ricontatta {RICONTATTO}, senza impegno.
                 </p>
                 <Link href="/preventivo" className="btn-primary w-full text-center block mb-3 text-sm">
                   Richiedi Preventivo
                 </Link>
                 <a href="tel:+390696883381" className="btn-outline-white w-full text-center block text-sm">
-                  📞 06 96883381
+                  <Icona forma={TELEFONO} size={16} className="inline-block align-[-0.15em] mr-2" />
+                  06 96883381
                 </a>
               </Card>
 
@@ -258,7 +286,7 @@ export default async function BlogPostPage({ params }: Props) {
                         </span>
                       </Link>
                     ))}
-                  <Link href="/blog" className="block text-sm text-primary hover:underline mt-2">
+                  <Link href="/blog" className="block text-sm text-primary underline mt-2">
                     Tutti gli articoli →
                   </Link>
                 </div>

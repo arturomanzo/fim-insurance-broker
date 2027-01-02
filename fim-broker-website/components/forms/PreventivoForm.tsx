@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import Button from '@/components/ui/Button'
 import { PREFILL_SESSION_KEY, type PreventivoAutoPrefill } from '@/lib/preventivoDocumenti'
 import {
@@ -14,6 +15,8 @@ import {
 import { metaLeadFields } from '@/lib/metaLead'
 import { campagnaPerInvio } from '@/lib/campagnaBrowser'
 import { RICONTATTO } from '@/lib/tempi'
+import { Icona } from '@/components/icons/TettoIcons'
+import { AUTO, BORSA, FABBRICA, PALAZZO, PERSONA, TELEFONO } from '@/lib/icone'
 
 interface UtmData {
   utm_source?: string
@@ -55,15 +58,15 @@ interface Props {
 type Profile = 'privato' | 'professionista' | 'pmi' | 'impresa'
 
 const PROFILES = [
-  { id: 'privato' as Profile, emoji: '👤', label: 'Privato', desc: 'Auto, casa, vita, salute, viaggio' },
-  { id: 'professionista' as Profile, emoji: '💼', label: 'Libero Professionista', desc: 'RC professionale, cyber, previdenza' },
-  { id: 'pmi' as Profile, emoji: '🏢', label: 'PMI / Artigiano', desc: 'RC impresa, all-risk, flotta, welfare' },
-  { id: 'impresa' as Profile, emoji: '🏭', label: 'Grande Impresa', desc: 'Programma assicurativo integrato' },
+  { id: 'privato' as Profile, emoji: PERSONA, label: 'Privato', desc: 'Auto, casa, vita, salute, viaggio' },
+  { id: 'professionista' as Profile, emoji: BORSA, label: 'Libero Professionista', desc: 'RC professionale, cyber, vita' },
+  { id: 'pmi' as Profile, emoji: PALAZZO, label: 'PMI / Artigiano', desc: 'RC impresa, all-risk, flotta, welfare' },
+  { id: 'impresa' as Profile, emoji: FABBRICA, label: 'Grande Impresa', desc: 'Programma assicurativo integrato' },
 ]
 
 const COPERTURE: Record<Profile, string[]> = {
   privato: ['Assicurazione Auto', 'Assicurazione Casa', 'Assicurazione Vita', 'Assicurazione Salute', 'Assicurazione Viaggio', 'Più coperture / Altro'],
-  professionista: ['RC Professionale', 'Polizza Cyber & Privacy', 'Tutela Legale', 'Previdenza Complementare', 'Assicurazione Vita', 'Più coperture / Altro'],
+  professionista: ['RC Professionale', 'Polizza Cyber & Privacy', 'Tutela Legale', 'Assicurazione Vita', 'Più coperture / Altro'],
   pmi: ['RC Impresa / Prodotti', 'All Risk Aziendale', 'Flotta Aziendale', 'Cyber Risk Insurance', 'Welfare & Salute Dipendenti', 'Polizza Catastrofale', 'Più coperture / Altro'],
   impresa: ['Programma Assicurativo Integrato', 'Cyber Insurance Enterprise', 'D&O (Directors & Officers)', 'All Risk Multi-Sede', 'Welfare & Benefits Aziendali', 'Altro'],
 }
@@ -100,6 +103,7 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
   const [website, setWebsite] = useState('') // honeypot
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
   const [utm, setUtm] = useState<UtmData>({})
   // Ref per tracciare l'abbandono senza stale closures
   const abandonRef = useRef({ step, profile })
@@ -136,8 +140,11 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
     if (!cognome.trim()) e.cognome = 'Campo obbligatorio'
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "Email non valida"
     if (!telefono.trim()) e.telefono = 'Campo obbligatorio'
-    if (!privacy) e.privacy = 'Accetta la privacy policy per continuare'
+    if (!privacy) e.privacy = 'Conferma di aver letto l\'informativa privacy per continuare'
     setErrors(e)
+    // Porta il cursore sul primo campo da correggere, nell'ordine del modulo.
+    const primo = ['nome', 'cognome', 'email', 'telefono', 'privacy'].find((k) => e[k])
+    if (primo) document.getElementById(`prev-${primo}`)?.focus()
     return Object.keys(e).length === 0
   }
 
@@ -147,6 +154,7 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
     if (!validateStep3()) return
 
     setStatus('loading')
+    setErrorMsg('')
     // Stesso event_id per Pixel browser e Conversions API server → Meta deduplica.
     const meta = metaLeadFields()
     try {
@@ -169,6 +177,10 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
           campagna: campagnaPerInvio(),
         }),
       })
+      if (res.status === 400) {
+        const { error } = await res.json()
+        setErrorMsg(typeof error === 'string' ? error : '')
+      }
       if (!res.ok) throw new Error()
       trackPreventivoSubmit(profile ?? 'unknown', copertura || 'generico', utm.utm_source, meta.eventId)
       // Per le coperture auto, prepara il pre-riempimento del flusso di upload
@@ -203,7 +215,7 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
         <p className="text-gray-600 mb-6">Ti ricontattiamo <strong>{RICONTATTO}</strong> per il preventivo personalizzato.</p>
         {isAutoCopertura(copertura) && (
           <div className="max-w-md mx-auto mb-6 p-5 rounded-2xl border-2 border-accent/30 bg-accent/5 text-left">
-            <p className="font-bold text-primary mb-1">🚗 Vuoi accelerare il preventivo auto?</p>
+            <p className="font-bold text-primary mb-1"><Icona forma={AUTO} size={18} className="inline-block align-[-0.15em] mr-2" />Vuoi accelerare il preventivo auto?</p>
             <p className="text-sm text-gray-600 mb-4">
               Carica subito libretto, documento e patente: prepariamo il preventivo senza email avanti e indietro.
             </p>
@@ -213,11 +225,11 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
           </div>
         )}
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="tel:+390696883381" className="btn-primary">📞 Chiama subito: 06 96883381</a>
+          <a href="tel:+390696883381" className="btn-primary"><Icona forma={TELEFONO} size={18} />Chiama subito: 06 96883381</a>
           <Link href="/prenota-consulenza" className="btn-secondary">Prenota una slot</Link>
         </div>
         <button onClick={() => { setStatus('idle'); setStep(1); setProfile(null); setCopertura(''); setNome(''); setCognome(''); setEmail(''); setTelefono(''); setTarga('') }}
-          className="mt-6 text-sm text-gray-400 hover:text-gray-600 transition-colors">
+          className="mt-6 text-sm text-gray-500 hover:text-gray-600 transition-colors">
           ↺ Invia un&apos;altra richiesta
         </button>
       </div>
@@ -230,14 +242,14 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
       <div className="flex items-center gap-2 mb-8">
         {([1, 2, 3] as const).map((s, i) => (
           <div key={s} className="flex items-center gap-2 flex-1">
-            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 transition-all ${step === s ? 'bg-primary text-white' : step > s ? 'bg-accent-cta text-white' : 'bg-gray-200 text-gray-500'}`}>
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 transition ${step === s ? 'bg-primary text-white' : step > s ? 'bg-accent-cta text-white' : 'bg-gray-200 text-gray-500'}`}>
               {step > s ? (
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                 </svg>
               ) : s}
             </div>
-            <span className={`text-xs font-medium hidden sm:block ${step === s ? 'text-primary' : step > s ? 'text-accent' : 'text-gray-400'}`}>
+            <span className={`text-xs font-medium hidden sm:block ${step === s ? 'text-primary' : step > s ? 'text-accent-cta' : 'text-gray-500'}`}>
               {['Profilo', 'Copertura', 'Dati'][i]}
             </span>
             {i < 2 && <div className={`flex-1 h-0.5 mx-1 rounded ${step > s ? 'bg-accent' : 'bg-gray-200'}`} />}
@@ -253,10 +265,10 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {PROFILES.map((p) => (
               <button key={p.id} onClick={() => { setProfile(p.id); setStep(2); trackPreventivoStep1(p.id) }}
-                className="group text-left p-4 rounded-xl border-2 border-gray-100 hover:border-primary/40 bg-white hover:shadow-md transition-all duration-200">
-                <div className="text-2xl mb-2">{p.emoji}</div>
+                className="group text-left p-4 rounded-xl border-2 border-gray-100 hover:border-primary/40 bg-white hover:shadow-md transition duration-200">
+                <Icona forma={p.emoji} size={40} className="mb-2 text-primary" />
                 <div className="font-bold text-primary text-sm mb-0.5 group-hover:text-primary-light">{p.label}</div>
-                <div className="text-gray-400 text-xs">{p.desc}</div>
+                <div className="text-gray-500 text-xs">{p.desc}</div>
               </button>
             ))}
           </div>
@@ -266,7 +278,7 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
       {/* Step 2 — Copertura */}
       {step === 2 && profile && (
         <div className="animate-fade-in">
-          <button onClick={() => setStep(1)} className="flex items-center gap-1 text-sm text-gray-400 hover:text-primary mb-5 transition-colors">
+          <button onClick={() => setStep(1)} className="flex items-center gap-1 text-sm text-gray-500 hover:text-primary mb-5 transition-colors">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
@@ -279,15 +291,15 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
           <div className="flex flex-wrap gap-2 mb-5">
             {COPERTURE[profile].map((c) => (
               <button key={c} onClick={() => setCopertura(c)}
-                className={`px-4 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all ${copertura === c ? 'border-primary bg-primary text-white' : 'border-gray-200 text-gray-600 hover:border-primary/50 hover:text-primary'}`}>
+                className={`px-4 py-2.5 rounded-xl text-sm font-semibold border-2 transition ${copertura === c ? 'border-primary bg-primary text-white' : 'border-gray-200 text-gray-600 hover:border-primary/50 hover:text-primary'}`}>
                 {c}
               </button>
             ))}
           </div>
           <div className="mb-5">
-            <label className="label-field">Note aggiuntive (facoltativo)</label>
-            <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3}
-              placeholder="Descrivi brevemente le tue esigenze o situazione attuale..."
+            <label htmlFor="prev-note" className="label-field">Note aggiuntive (facoltativo)</label>
+            <textarea id="prev-note" value={note} onChange={(e) => setNote(e.target.value)} rows={3}
+              placeholder="Descrivi brevemente le tue esigenze o situazione attuale…"
               className="input-field resize-none text-sm" maxLength={600} />
           </div>
           <button onClick={() => { setStep(3); trackPreventivoStep2(profile, copertura || 'non selezionata') }}
@@ -304,7 +316,7 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
           <div style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }} aria-hidden="true">
             <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" />
           </div>
-          <button type="button" onClick={() => setStep(2)} className="flex items-center gap-1 text-sm text-gray-400 hover:text-primary mb-5 transition-colors">
+          <button type="button" onClick={() => setStep(2)} className="flex items-center gap-1 text-sm text-gray-500 hover:text-primary mb-5 transition-colors">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
@@ -317,65 +329,80 @@ export default function PreventivoForm({ initialProfile, initialSettore }: Props
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="label-field">Nome *</label>
-                <input type="text" value={nome} onChange={(e) => { setNome(e.target.value); setErrors((p) => ({ ...p, nome: '' })) }}
+                <label htmlFor="prev-nome" className="label-field">Nome *</label>
+                <input id="prev-nome" aria-invalid={!!errors.nome} aria-describedby={errors.nome ? "prev-nome-errore" : undefined} type="text" autoComplete="given-name" value={nome} onChange={(e) => { setNome(e.target.value); setErrors((p) => ({ ...p, nome: '' })) }}
                   placeholder="Mario" className="input-field" maxLength={100} />
-                {errors.nome && <p className="text-red-500 text-xs mt-1">{errors.nome}</p>}
+                {errors.nome && <p id="prev-nome-errore" className="text-red-600 text-xs mt-1">{errors.nome}</p>}
               </div>
               <div>
-                <label className="label-field">Cognome *</label>
-                <input type="text" value={cognome} onChange={(e) => { setCognome(e.target.value); setErrors((p) => ({ ...p, cognome: '' })) }}
+                <label htmlFor="prev-cognome" className="label-field">Cognome *</label>
+                <input id="prev-cognome" aria-invalid={!!errors.cognome} aria-describedby={errors.cognome ? "prev-cognome-errore" : undefined} type="text" autoComplete="family-name" value={cognome} onChange={(e) => { setCognome(e.target.value); setErrors((p) => ({ ...p, cognome: '' })) }}
                   placeholder="Rossi" className="input-field" maxLength={100} />
-                {errors.cognome && <p className="text-red-500 text-xs mt-1">{errors.cognome}</p>}
+                {errors.cognome && <p id="prev-cognome-errore" className="text-red-600 text-xs mt-1">{errors.cognome}</p>}
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="label-field">Email *</label>
-                <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setErrors((p) => ({ ...p, email: '' })) }}
+                <label htmlFor="prev-email" className="label-field">Email *</label>
+                <input id="prev-email" aria-invalid={!!errors.email} aria-describedby={errors.email ? "prev-email-errore" : undefined} type="email" spellCheck={false} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setErrors((p) => ({ ...p, email: '' })) }}
                   placeholder="mario@email.it" className="input-field" maxLength={200} />
-                {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                {errors.email && <p id="prev-email-errore" className="text-red-600 text-xs mt-1">{errors.email}</p>}
               </div>
               <div>
-                <label className="label-field">Telefono *</label>
-                <input type="tel" value={telefono} onChange={(e) => { setTelefono(e.target.value); setErrors((p) => ({ ...p, telefono: '' })) }}
+                <label htmlFor="prev-telefono" className="label-field">Telefono *</label>
+                <input id="prev-telefono" aria-invalid={!!errors.telefono} aria-describedby={errors.telefono ? "prev-telefono-errore" : undefined} type="tel" autoComplete="tel" value={telefono} onChange={(e) => { setTelefono(e.target.value); setErrors((p) => ({ ...p, telefono: '' })) }}
                   placeholder="+39 333 1234567" className="input-field" maxLength={30} />
-                {errors.telefono && <p className="text-red-500 text-xs mt-1">{errors.telefono}</p>}
+                {errors.telefono && <p id="prev-telefono-errore" className="text-red-600 text-xs mt-1">{errors.telefono}</p>}
               </div>
             </div>
             {isAutoCopertura(copertura) && (
               <div>
-                <label className="label-field">Targa del veicolo (facoltativo)</label>
-                <input type="text" value={targa}
+                <label htmlFor="prev-targa" className="label-field">Targa del veicolo (facoltativo)</label>
+                <input id="prev-targa" type="text" value={targa}
                   onChange={(e) => setTarga(e.target.value.toUpperCase())}
-                  placeholder="AB123CD" className="input-field uppercase" maxLength={15} autoComplete="off" />
-                <p className="text-xs text-gray-400 mt-1">Indicandola ora ci permetti di preparare il preventivo più velocemente.</p>
+                  placeholder="AB123CD" className="input-field uppercase" maxLength={15} autoComplete="off"
+                  autoCapitalize="characters" spellCheck={false} />
+                <p className="text-xs text-gray-500 mt-1">Indicandola ora ci permetti di preparare il preventivo più velocemente.</p>
               </div>
             )}
             <div>
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" checked={privacy} onChange={(e) => { setPrivacy(e.target.checked); setErrors((p) => ({ ...p, privacy: '' })) }}
+                <input id="prev-privacy" type="checkbox" checked={privacy} aria-invalid={!!errors.privacy} aria-describedby={errors.privacy ? 'prev-privacy-errore' : undefined} onChange={(e) => { setPrivacy(e.target.checked); setErrors((p) => ({ ...p, privacy: '' })) }}
                   className="mt-1 w-4 h-4 rounded border-gray-300 text-primary accent-primary" />
                 <span className="text-sm text-gray-600">
-                  Ho letto e accetto la{' '}
-                  <Link href="/privacy-policy" className="text-primary hover:underline" target="_blank">Privacy Policy</Link>{' '}
-                  e acconsento al trattamento dei miei dati per ricevere il preventivo. *
+                  Ho letto l&apos;<Link href="/privacy-policy" className="text-primary underline" target="_blank">informativa privacy</Link>.{' '}
+                  I dati servono a FIM per preparare il preventivo. *
                 </span>
               </label>
-              {errors.privacy && <p className="text-red-500 text-xs mt-1">{errors.privacy}</p>}
+              {errors.privacy && <p id="prev-privacy-errore" className="text-red-600 text-xs mt-1">{errors.privacy}</p>}
             </div>
             {status === 'error' && (
               <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
-                Si è verificato un errore. Riprova o contattaci direttamente al 06 96883381.
+                {errorMsg || 'Si è verificato un errore. Riprova o contattaci direttamente al 06 96883381.'}
               </div>
             )}
             <Button type="submit" loading={status === 'loading'} size="lg" className="w-full">
-              {status === 'loading' ? 'Invio in corso...' : 'Richiedi Preventivo Gratuito'}
+              {status === 'loading' ? 'Invio in corso…' : 'Richiedi Preventivo Gratuito'}
             </Button>
-            <p className="text-center text-xs text-gray-400">Ricontatto {RICONTATTO} · Nessun impegno</p>
+            <p className="text-center text-xs text-gray-500">Ricontatto {RICONTATTO} · Nessun impegno</p>
           </div>
         </form>
       )}
     </div>
+  )
+}
+
+/**
+ * Il form con la preselezione presa dall'URL: ?profilo= (o ?tipo=) sceglie il
+ * profilo e porta al passo 2, ?settore= preseleziona la copertura. Va dentro un
+ * <Suspense>, così la pagina /preventivo resta statica.
+ */
+export function PreventivoFormDaUrl() {
+  const params = useSearchParams()
+  return (
+    <PreventivoForm
+      initialProfile={params.get('profilo') ?? params.get('tipo')}
+      initialSettore={params.get('settore')}
+    />
   )
 }

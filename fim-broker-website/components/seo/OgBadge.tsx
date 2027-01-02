@@ -4,7 +4,7 @@
 // scaricare da Google. Col "✓" quel download rispondeva 400 (errore in
 // produzione da giugno 2026): qui la spunta è un SVG.
 
-export const OG_BADGES = ['Broker indipendente', '20 compagnie partner', 'Preventivo gratuito'] as const
+export const OG_BADGES = ['Broker indipendente', 'Più compagnie a confronto', 'Preventivo gratuito'] as const
 
 interface OgBadgeProps {
   testo: string

@@ -4,6 +4,22 @@ import Card from '@/components/ui/Card'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { OG_BASE } from '@/lib/seo'
 import { RICONTATTO } from '@/lib/tempi'
+import RcaProvinciaLatina from '@/components/osservatorio/RcaProvinciaLatina'
+import { Icona } from '@/components/icons/TettoIcons'
+import {
+  AUTO,
+  BARRE,
+  BILANCIA,
+  CASA,
+  CONDOMINIO,
+  CRONOMETRO,
+  CUORE,
+  PALAZZO,
+  PERSONE,
+  POSTA,
+  SEGNAPOSTO,
+  TELEFONO,
+} from '@/lib/icone'
 
 const CITY = 'Aprilia'
 const SLUG = 'broker-assicurativo-aprilia'
@@ -34,29 +50,29 @@ const pageSchema = {
 
 export const metadata: Metadata = {
   title: `Broker Assicurativo a ${CITY}`,
-  description: `Cerchi un broker assicurativo a ${CITY}? FIM Insurance Broker confronta 20 compagnie per trovare la polizza giusta per te. Preventivo gratuito, consulenza personalizzata.`,
+  description: `Cerchi un broker assicurativo a ${CITY}? FIM Insurance Broker confronta più compagnie per trovare la polizza giusta per te. Preventivo gratuito, consulenza personalizzata.`,
   openGraph: {
     ...OG_BASE,
     url: '/broker-assicurativo-aprilia',
-    images: [{ url: `/api/og?title=Broker+Assicurativo+a+${CITY}&tag=FIM+Insurance+Broker&sub=Confrontiamo+20+compagnie.+Preventivo+gratuito.`, width: 1200, height: 630 }],
+    images: [{ url: `/api/og?title=Broker+Assicurativo+a+${CITY}&tag=FIM+Insurance+Broker&sub=Confrontiamo+più+compagnie.+Preventivo+gratuito.`, width: 1200, height: 630 }],
   },
   alternates: { canonical: `/${SLUG}` },
 }
 
 const servizi = [
-  { icon: '🚗', title: 'RC Auto e Moto', desc: `Polizze auto e moto con le offerte di più compagnie a confronto, per chi abita a ${CITY} e provincia.` },
-  { icon: '🏠', title: 'Assicurazione Casa', desc: 'Protezione completa per il tuo immobile: incendio, furto, calamità naturali.' },
-  { icon: '❤️', title: 'Polizze Vita e Salute', desc: 'Coperture vita, infortuni e spese mediche per te e la tua famiglia.' },
-  { icon: '🏢', title: 'Polizze Aziendali', desc: `RC professionale, cyber risk, D&O e welfare per aziende della provincia di ${CITY}.` },
-  { icon: '🏗️', title: 'Condomini e Fabbricati', desc: 'Polizze globale fabbricati, RC condominio e copertura catastrofale.' },
-  { icon: '⚖️', title: 'Tutela Legale', desc: 'Protezione legale per privati e professionisti in caso di controversie.' },
+  { icon: AUTO, title: 'RC Auto e Moto', desc: `Polizze auto e moto con le offerte di più compagnie a confronto, per chi abita a ${CITY} e provincia.` },
+  { icon: CASA, title: 'Assicurazione Casa', desc: 'Protezione completa per il tuo immobile: incendio, furto, calamità naturali.' },
+  { icon: CUORE, title: 'Polizze Vita e Salute', desc: 'Coperture vita, infortuni e spese mediche per te e la tua famiglia.' },
+  { icon: PALAZZO, title: 'Polizze Aziendali', desc: `RC professionale, cyber risk, D&O e welfare per aziende della provincia di ${CITY}.` },
+  { icon: CONDOMINIO, title: 'Condomini e Fabbricati', desc: 'Polizze globale fabbricati, RC condominio e copertura catastrofale.' },
+  { icon: BILANCIA, title: 'Tutela Legale', desc: 'Protezione legale per privati e professionisti in caso di controversie.' },
 ]
 
 const vantaggi = [
-  { icon: '🎯', title: 'Indipendenza totale', desc: `Non rappresentiamo nessuna compagnia: a ${CITY} lavoriamo solo per il tuo interesse.` },
-  { icon: '📊', title: '20 compagnie partner', desc: 'Allianz, Generali, AXA, HDI, Unipol, Prima e molte altre.' },
-  { icon: '🤝', title: 'Consulente dedicato', desc: 'Un professionista che conosce il tuo nome, non un call center.' },
-  { icon: '⚡', title: 'Gestione sinistri', desc: 'Ti seguiamo dalla denuncia alla liquidazione e teniamo noi i contatti con la compagnia.' },
+  { icon: BILANCIA, title: 'Indipendenza totale', desc: `Non rappresentiamo nessuna compagnia: a ${CITY} lavoriamo solo per il tuo interesse.` },
+  { icon: BARRE, title: 'Più compagnie a confronto', desc: 'Allianz, Generali, AXA, HDI, Unipol, Prima e le altre con cui collaboriamo.' },
+  { icon: PERSONE, title: 'Consulente dedicato', desc: 'Un professionista che conosce il tuo nome, non un call center.' },
+  { icon: CRONOMETRO, title: 'Gestione sinistri', desc: 'Ti seguiamo dalla denuncia alla liquidazione e teniamo noi i contatti con la compagnia.' },
 ]
 
 export default function BrokerAprilia() {
@@ -69,22 +85,23 @@ export default function BrokerAprilia() {
         <div className="container-custom">
           <div className="max-w-3xl">
             <span className="inline-block bg-white/10 border border-white/20 text-sm px-4 py-1.5 rounded-full mb-4">
-              📍 {CITY} e provincia
+              <Icona forma={SEGNAPOSTO} size={16} className="inline-block align-[-0.15em] mr-2" />{CITY} e provincia
             </span>
             <h1 className="text-4xl md:text-5xl font-black mb-6">
               Broker assicurativo a <span className="text-accent">{CITY}</span>
             </h1>
             <p className="text-xl text-white/80 leading-relaxed mb-8">
               FIM Insurance Broker è il tuo broker assicurativo indipendente nella provincia di {CITY}.
-              Confrontiamo le offerte delle compagnie del mercato per trovare la polizza perfetta per te,
-              al prezzo più competitivo del mercato.
+              Confrontiamo le offerte di più compagnie, cerchiamo la copertura adatta a te
+              e ti spieghiamo da cosa dipende il premio.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/preventivo" className="btn-primary px-6 py-3">
                 Preventivo Gratuito
               </Link>
               <a href="tel:+390696883381" className="btn-outline-white px-6 py-3">
-                📞 06 96883381
+                <Icona forma={TELEFONO} size={18} />
+                06 96883381
               </a>
             </div>
           </div>
@@ -95,7 +112,7 @@ export default function BrokerAprilia() {
       <section className="section-padding bg-white">
         <div className="container-custom">
           <div className="text-center mb-14">
-            <span className="inline-block bg-accent/10 text-accent text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
+            <span className="inline-block bg-accent/10 text-accent-cta text-sm font-semibold px-4 py-1.5 rounded-full mb-3">
               I nostri servizi
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-primary mb-4">
@@ -109,7 +126,7 @@ export default function BrokerAprilia() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {servizi.map((s) => (
               <Card key={s.title} hover className="h-full">
-                <div className="text-4xl mb-4" aria-hidden="true">{s.icon}</div>
+                <Icona forma={s.icon} size={56} className="mb-4 text-primary" />
                 <h3 className="font-black text-primary text-lg mb-2">{s.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{s.desc}</p>
               </Card>
@@ -118,11 +135,14 @@ export default function BrokerAprilia() {
         </div>
       </section>
 
+      {/* RC auto in provincia: dato IVASS dell'Osservatorio */}
+      <RcaProvinciaLatina citta={CITY} />
+
       {/* Dipartimento Scuole */}
       <section className="py-10 bg-primary/5 border-y border-primary/10">
         <div className="container-custom flex flex-col md:flex-row md:items-center md:justify-between gap-5">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold text-accent uppercase tracking-widest mb-1">Dipartimento Scuole</p>
+            <p className="text-xs font-bold text-accent-cta uppercase tracking-widest mb-1">Dipartimento Scuole</p>
             <h2 className="text-xl md:text-2xl font-black text-primary mb-1">Istituti scolastici di {CITY} e provincia</h2>
             <p className="text-gray-600 text-sm leading-relaxed">
               Check-up gratuito delle polizze in essere, capitolato tecnico e confronto delle offerte.
@@ -166,7 +186,7 @@ export default function BrokerAprilia() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {vantaggi.map((v) => (
                 <Card key={v.title} className="h-full">
-                  <div className="text-3xl mb-3" aria-hidden="true">{v.icon}</div>
+                  <Icona forma={v.icon} size={48} className="mb-3 text-primary" />
                   <h3 className="font-bold text-primary mb-1">{v.title}</h3>
                   <p className="text-gray-600 text-sm">{v.desc}</p>
                 </Card>
@@ -185,22 +205,22 @@ export default function BrokerAprilia() {
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
               La nostra sede è a Cisterna di Latina, facilmente raggiungibile da {CITY},
-              Aprilia, Velletri e Latina, Cisterna, Pomezia, Nettuno e tutto il litorale. Offriamo anche consulenze telefoniche e in videocall.
+              Velletri, Latina, Pomezia, Nettuno e dal litorale. Offriamo anche consulenze telefoniche e in videocall.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card className="text-center">
-              <div className="text-3xl mb-3" aria-hidden="true">📍</div>
+              <Icona forma={SEGNAPOSTO} size={48} className="mb-3 mx-auto text-primary" />
               <h3 className="font-bold text-primary mb-1">Sede</h3>
               <p className="text-gray-600 text-sm">Via Roma 41<br />04012 Cisterna di Latina (LT)</p>
             </Card>
             <Card className="text-center">
-              <div className="text-3xl mb-3" aria-hidden="true">📞</div>
+              <Icona forma={TELEFONO} size={48} className="mb-3 mx-auto text-primary" />
               <h3 className="font-bold text-primary mb-1">Telefono</h3>
               <p className="text-gray-600 text-sm">+39 06 96883381<br />Lun-Ven 9:30-13:00 / 15:30-18:30</p>
             </Card>
             <Card className="text-center">
-              <div className="text-3xl mb-3" aria-hidden="true">📧</div>
+              <Icona forma={POSTA} size={48} className="mb-3 mx-auto text-primary" />
               <h3 className="font-bold text-primary mb-1">Email</h3>
               <p className="text-gray-600 text-sm">info@fimbroker.it<br />Ti ricontattiamo {RICONTATTO}</p>
             </Card>

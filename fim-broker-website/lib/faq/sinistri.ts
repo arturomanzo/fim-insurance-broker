@@ -9,7 +9,7 @@ export const sinistriFaq: FaqCategory = {
   cta: {
     text: 'Hai un sinistro aperto adesso?',
     description: 'Contattaci subito — ogni ora conta nella gestione di un sinistro.',
-    primary: { label: '📞 06 96883381', href: 'tel:+390696883381' },
+    primary: { label: '06 96883381', href: 'tel:+390696883381' },
     secondary: { label: 'Apri pratica online', href: '/sinistri' },
   },
   items: [
@@ -31,7 +31,7 @@ export const sinistriFaq: FaqCategory = {
     {
       question: 'Posso gestire il sinistro anche se la polizza non è stata stipulata con FIM?',
       answer:
-        'Sì. Possiamo affiancarti anche in questo caso, in particolare quando la compagnia oppone resistenza al pagamento o quando il sinistro è di rilievo. Contattaci per una consulenza preliminare gratuita: valuteremo insieme la situazione e ti indicheremo il percorso più efficace.\n\nApprofondimento. In questi casi possiamo intervenire come consulenti tecnici di parte, predisporre lettere formali, organizzare perizie e gestire la procedura di mediazione. Per situazioni che richiedono assistenza legale ti mettiamo in contatto con avvocati specializzati in diritto assicurativo del nostro network. Se la polizza è recente e male impostata, ti suggeriamo anche se conviene spostarla al rinnovo.',
+        'Sì. Possiamo affiancarti anche in questo caso, in particolare quando la compagnia oppone resistenza al pagamento o quando il sinistro è di rilievo. Contattaci per una consulenza preliminare: valuteremo insieme la situazione e ti indicheremo il percorso più efficace.\n\nApprofondimento. In questi casi possiamo intervenire come consulenti tecnici di parte, predisporre lettere formali, organizzare perizie e gestire la procedura di mediazione. Per situazioni che richiedono assistenza legale ti mettiamo in contatto con avvocati specializzati in diritto assicurativo del nostro network. Se la polizza è recente e male impostata, ti suggeriamo anche se conviene spostarla al rinnovo.',
     },
   ],
 }

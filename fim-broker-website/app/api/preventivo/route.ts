@@ -3,6 +3,7 @@ import { Resend } from 'resend'
 import { inviaLead } from '@/lib/codaLead'
 import { pulisciCampagna } from '@/lib/campagna'
 import { rateLimit } from '@/lib/rateLimit'
+import { contieneLink, ERRORE_LINK_NEL_NOME } from '@/lib/linkNeiCampi'
 import { saveLead } from '@/lib/leadStore'
 import { sendLeadFromRequest } from '@/lib/metaCapi'
 import { RICONTATTO } from '@/lib/tempi'
@@ -80,7 +81,7 @@ function getDocumentiDaRichiedere(tipo: string): string[] {
     return ['Indirizzo immobile e anno di costruzione', 'Valore stimato di ricostruzione (€)', 'Proprietario o conduttore?', 'Polizze casa in essere (compagnia + massimale)']
   }
   if (t.includes('vita') || t.includes('caso morte') || t.includes('previdenza')) {
-    return ['Data di nascita e professione', 'Reddito annuo lordo indicativo', 'Familiari a carico e loro età', 'Polizze vita/previdenza già attive']
+    return ['Data di nascita e professione', 'Reddito annuo lordo indicativo', 'Familiari a carico e loro età', 'Polizze vita già attive']
   }
   if (t.includes('salute') || t.includes('infortun') || t.includes('welfare')) {
     return ['Data di nascita', 'Stato di salute generale (patologie rilevanti)', 'Professione e attività svolta', 'Polizze sanitarie in essere']
@@ -251,9 +252,7 @@ function buildTeamEmailHtml(data: {
 </html>`
 }
 
-function buildClientEmailHtml(rawNome: string, rawTipo: string): string {
-  const nome = escapeHtml(rawNome)
-  const tipo = escapeHtml(rawTipo)
+function buildClientEmailHtml(): string {
   return `
 <!DOCTYPE html>
 <html lang="it">
@@ -269,9 +268,9 @@ function buildClientEmailHtml(rawNome: string, rawTipo: string): string {
     </div>
 
     <div style="padding: 32px;">
-      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Gentile <strong>${nome}</strong>,</p>
+      <p style="font-size: 16px; color: #1e293b; margin: 0 0 16px;">Buongiorno,</p>
       <p style="font-size: 15px; color: #475569; line-height: 1.7; margin: 0 0 20px;">
-        Abbiamo ricevuto la tua richiesta di preventivo per <strong style="color: #0B1F3A;">${tipo}</strong>.
+        Abbiamo ricevuto la tua richiesta di preventivo.
         Il nostro team la analizzerà e ti ricontatterà <strong>${RICONTATTO}</strong>.
       </p>
 
@@ -308,9 +307,7 @@ function buildClientEmailHtml(rawNome: string, rawTipo: string): string {
 </html>`
 }
 
-function buildFollowUpEmailHtml(rawNome: string, rawTipo: string): string {
-  const nome = escapeHtml(rawNome)
-  const tipo = escapeHtml(rawTipo)
+function buildFollowUpEmailHtml(): string {
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.fimbroker.it'
   const GOOGLE_REVIEW_URL = 'https://g.page/r/CavV7RV_K7S6EBE/review'
   return `<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
@@ -320,19 +317,19 @@ function buildFollowUpEmailHtml(rawNome: string, rawTipo: string): string {
       <h1 style="color:white;margin:0;font-size:20px;font-weight:900;">Un aggiornamento sulla tua richiesta</h1>
     </div>
     <div style="padding:32px;">
-      <p style="font-size:15px;color:#1e293b;margin:0 0 16px;">Ciao <strong>${nome}</strong>,</p>
+      <p style="font-size:15px;color:#1e293b;margin:0 0 16px;">Buongiorno,</p>
       <p style="font-size:14px;color:#475569;line-height:1.7;margin:0 0 20px;">
-        Ci tenevi al preventivo per <strong>${tipo}</strong> che hai richiesto qualche giorno fa.
+        ti scriviamo per il preventivo che hai richiesto qualche giorno fa.
         Speriamo che tu abbia già sentito uno dei nostri consulenti!
       </p>
       <p style="font-size:14px;color:#475569;line-height:1.7;margin:0 0 24px;">
         Se non ti abbiamo ancora contattato, o se hai nuove domande, puoi prenotare direttamente
-        una consulenza gratuita nel momento che preferisci:
+        una consulenza nel momento che preferisci:
       </p>
       <div style="text-align:center;margin:0 0 28px;">
         <a href="${BASE_URL}/prenota-consulenza"
            style="display:inline-block;background:#2FA36B;color:white;padding:14px 32px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;">
-          Prenota consulenza gratuita →
+          Prenota una consulenza →
         </a>
       </div>
       <p style="font-size:13px;color:#94a3b8;text-align:center;margin:0 0 32px;">
@@ -396,6 +393,10 @@ export async function POST(req: NextRequest) {
     }
     if (!validateEmail(email)) {
       return NextResponse.json({ error: 'Indirizzo email non valido' }, { status: 400 })
+    }
+    // Prima di lead, CAPI e mail: un link nel nome è spam (vedi lib/linkNeiCampi.ts)
+    if (contieneLink(nome) || contieneLink(cognome)) {
+      return NextResponse.json({ error: ERRORE_LINK_NEL_NOME }, { status: 400 })
     }
     if (!body.privacy) {
       return NextResponse.json({ error: 'Consenso privacy obbligatorio' }, { status: 400 })
@@ -481,14 +482,14 @@ export async function POST(req: NextRequest) {
           from: FIM_FROM,
           to: [email],
           subject: 'Richiesta preventivo ricevuta — FIM Insurance Broker',
-          html: buildClientEmailHtml(nome, tipo),
+          html: buildClientEmailHtml(),
         }),
         // Follow-up schedulato a 72 ore
         resend.emails.send({
           from: FIM_FROM,
           to: [email],
-          subject: `Aggiornamento preventivo ${tipo} — FIM Insurance Broker`,
-          html: buildFollowUpEmailHtml(nome, tipo),
+          subject: 'Aggiornamento sul tuo preventivo — FIM Insurance Broker',
+          html: buildFollowUpEmailHtml(),
           scheduledAt: followUpAt,
         }),
       ])

@@ -36,7 +36,13 @@ const RE_CODICE_CIVILE = /art(?:icolo|\.)\s*(\d+)(?:\s*(?:bis|ter|quater))?\s*(?
 const PAROLE_AI = [
   'fondamentale', 'fondamentali', 'inoltre', 'panorama', 'in conclusione',
   'cruciale', 'cruciali', 'in sintesi', 'è importante notare', 'al fine di',
+  // Aggiunte il 02/11/2026: le vietano le preferenze di Arturo, qui mancavano.
+  'sinergia', 'sinergie', 'in un mondo in cui',
 ]
+
+// «non solo... ma (anche)» nella stessa frase: lo schema da testo generato che
+// le preferenze di Arturo vietano. «Non solo» da solo («non solo d'estate») va bene.
+const RE_NON_SOLO_MA = /\bnon solo\b[^.;:!?]{0,140}?\bma\b/i
 
 // Frasi che prendono un impegno: sono le più pericolose, perché un errore qui
 // non è un'imprecisione ma una promessa che il cliente può pretendere.
@@ -46,8 +52,30 @@ const PROMESSE = [
   { re: /\bgarantisce\s+(?:un\s+)?risparmio\b/i, cosa: 'promessa di risparmio' },
   { re: /\bsenza\s+sorprese\b/i, cosa: 'promessa implicita di copertura' },
   { re: /\bsempre\s+copert[oiae]\b/i, cosa: 'promessa implicita di copertura' },
+  { re: /\bconsulenz[ae]\b[^.:;!?]{0,40}\b(?:gratuit|gratis)|\bgratuit[aei]\s+consulenz/i, cosa: 'consulenza «gratuita»: FIM è pagata con la provvigione compresa nel premio' },
   { re: /\bnessun\s+rischio\b/i, cosa: 'promessa implicita di copertura' },
-  { re: /(?:oltre|più\s+di)\s+(?:30|trenta)\s+compagnie|\b30\+\s*compagnie/i, cosa: 'claim «30+ compagnie» (i mandati e le collaborazioni sono 20)' },
+  { re: /\bmiglior[ei]?\s+rapporto\s+(?:qualità|copertura|costi|protezione|prezzo|garanzie|tra\b|fra\b)/i, cosa: 'superlativo sul prezzo non verificabile' },
+  { re: /\b(?:prezz[oi]|premi[o]?|tariff[ae])\s+(?:più\s+)?competitiv[oaie]\b/i, cosa: 'promessa di prezzo competitivo' },
+  { re: /\b(?:intero|tutto il) mercato\b/i, cosa: 'copertura del mercato non documentata' },
+  { re: /\b(?:20|30|venti|trenta)\+?\s+(?:compagnie|partner)\b/i, cosa: 'numero di compagnie: vale solo l\'elenco di /trasparenza (lib/compagnie.ts)' },
+  { re: /\bmandat[oi]\s+dirett[oi]\b/i, cosa: 'il mandato al broker lo dà il cliente: con le compagnie sono «accordi diretti»' },
+]
+
+// Dal 22/11/2026 il sito non ha emoji. © ® ™ sono testo, non emoji.
+const RE_EMOJI = /(?![©®™↔↕])\p{Extended_Pictographic}|[✓✔✕✖✗✘]/u
+
+// Esperienza di FIM raccontata come fatto: «nella mia esperienza le chiamate
+// arrivano per tre motivi», «scenari che vediamo tra i nostri clienti». Il
+// modello non conosce né lo studio né i clienti, e mette in bocca ad Arturo una
+// casistica che nessuno ha contato. Nato il 02/11/2026 dall'articolo sulle
+// imprese agricole: è lo stesso errore delle testimonianze inventate (#152).
+const ESPERIENZE = [
+  /\bnella\s+(?:mia|nostra)\s+esperienza\b/i,
+  /\b(?:tra|fra)\s+i\s+nostri\s+clienti\b/i,
+  /\bi\s+nostri\s+clienti\s+ci\b/i,
+  /\b(?:vedo|vediamo)\s+(?:spesso|sempre|ripetersi)\b/i,
+  /\ble\s+chiamate\s+(?:ci\s+)?arrivano\b/i,
+  /\b(?:mi|ci)\s+capita\b/i,
 ]
 
 export function caricaRegistro(percorso = REGISTRO) {
@@ -65,7 +93,7 @@ function normalizza(chiave) {
 
 /** Tutto il testo di un post, in un colpo solo. */
 export function testoDi(post) {
-  const pezzi = [post.title, post.excerpt]
+  const pezzi = [post.title, post.excerpt, post.seoTitle, post.seoDescription]
   for (const s of post.sections ?? []) {
     pezzi.push(s.heading, s.body, ...(s.list ?? []))
   }
@@ -121,10 +149,31 @@ export function controllaPost(post, registro, { severo = false } = {}) {
     }
   }
 
+  if (RE_NON_SOLO_MA.test(testo)) {
+    const msg = `"${dove}" — costruzione vietata dalle regole di stile: «non solo... ma».`
+    if (severo) errori.push(msg)
+    else avvisi.push(msg)
+  }
+
+  // Gli articoli vecchi usano ✅ e ❌ per coperto/escluso e la pagina li disegna come icone:
+  // quelli restano, un articolo nuovo non ha nessuna emoji.
+  if (severo && RE_EMOJI.test(testo)) {
+    errori.push(`"${dove}" — emoji nel testo: il sito non ne usa.`)
+  }
+
   for (const { re, cosa } of PROMESSE) {
     const m = testo.match(re)
     if (m) {
       const msg = `"${dove}" — ${cosa}: «${m[0]}».`
+      if (severo) errori.push(msg)
+      else avvisi.push(msg)
+    }
+  }
+
+  for (const re of ESPERIENZE) {
+    const m = testo.match(re)
+    if (m) {
+      const msg = `"${dove}" — esperienza di FIM data per fatto, senza che nessuno l'abbia contata: «${m[0]}».`
       if (severo) errori.push(msg)
       else avvisi.push(msg)
     }
