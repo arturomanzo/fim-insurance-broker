@@ -628,15 +628,26 @@
     },
     {
       "slug": "assicurazione-inquilino-rischio-locativo-ricorso-terzi-2026",
-      "title": "Assicurazione per chi vive in affitto: rischio locativo e ricorso terzi vicini",
-      "excerpt": "Chi abita in una casa in affitto risponde dei danni all'immobile e può essere chiamato a rispondere anche verso i vicini. Ecco come funzionano rischio locativo e ricorso terzi, e cosa serve davvero a un inquilino.",
-      "seoTitle": "Assicurazione inquilino: rischio locativo",
-      "seoDescription": "In affitto rispondi dei danni alla casa e verso i vicini. Come funzionano rischio locativo e ricorso terzi e cosa serve davvero a un inquilino.",
+      "title": "Rischio locativo: cos'è, cosa copre e quando serve a chi vive in affitto",
+      "excerpt": "Chi abita in una casa in affitto risponde dei danni all'immobile, e a volte anche di quelli ai vicini. Cos'è il rischio locativo, in cosa è diverso dal ricorso terzi e cosa serve davvero a un inquilino.",
+      "seoTitle": "Rischio locativo: cos'è e cosa copre",
+      "seoDescription": "La garanzia che paga i danni dell'inquilino alla casa in affitto, di solito per incendio o scoppio. Chi la paga, cosa resta fuori, quale massimale chiedere.",
       "category": "Casa",
       "date": "19 Ottobre 2026",
-      "readTime": "6 min",
+      "updatedDate": "2 Gennaio 2027",
+      "readTime": "4 min",
       "image": "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=1200&q=80&fit=crop&auto=format",
       "sections": [
+        {
+          "heading": "Cos'è il rischio locativo",
+          "body": "Il rischio locativo è la responsabilità dell'inquilino per i danni che la casa in affitto subisce durante la locazione. La garanzia che porta lo stesso nome paga quei danni al posto suo, di regola quando nascono da incendio, esplosione o scoppio. La polizza incendio del proprietario è un'altra cosa: protegge lui. La sua compagnia, dopo averlo risarcito, può chiedere i soldi all'inquilino responsabile, a meno che nel contratto abbia rinunciato a farlo.",
+          "list": [
+            "Rischio locativo: i danni alla casa in affitto, verso il proprietario",
+            "Ricorso terzi: i danni di un incendio che si allarga alle case o ai negozi vicini",
+            "RC della vita privata: i danni che causi ad altri nella vita di tutti i giorni",
+            "Polizza sul contenuto: i mobili e gli oggetti tuoi, che le altre tre non coprono"
+          ]
+        },
         {
           "heading": "Il punto che quasi nessun inquilino conosce",
           "body": "Quando firmi un contratto di locazione ricevi un immobile in consegna e sei tenuto a restituirlo nello stato in cui lo hai ricevuto, salvo il normale deterioramento d'uso. La legge pone a carico del conduttore i danni e la perdita della cosa locata avvenuti durante la locazione, a meno che riesca a dimostrare che non dipendono da causa a lui imputabile. Tradotto: se parte un incendio dalla tua cucina e l'appartamento va distrutto, la richiesta arriva a te, non al proprietario. E arriva per il valore di ricostruzione, non per il deposito cauzionale che hai versato."
@@ -667,6 +678,10 @@
             "Uso dell'immobile diverso da quello dichiarato in polizza",
             "Dolo o colpa grave, con perimetri che variano da contratto a contratto"
           ]
+        },
+        {
+          "heading": "È obbligatoria? E chi la paga?",
+          "body": "In generale non c'è una legge che obblighi l'inquilino ad assicurarsi. L'obbligo può però nascere dal contratto di affitto: molti proprietari lo chiedono, e firmando lo accetti. In quel caso conta quello che c'è scritto, cioè quali garanzie, con quale massimale e se devi consegnare una copia della polizza. La paga di solito l'inquilino, perché copre la sua responsabilità. Se il proprietario ha già una polizza sull'immobile, chiedi se la compagnia ha rinunciato a rivalersi sull'inquilino: cambia quello che serve a te."
         },
         {
           "heading": "Parliamone prima di firmare il contratto di locazione",
@@ -1351,21 +1366,23 @@
     },
     {
       "slug": "assicurazione-furto-rapina-negozi-piccole-imprese-2026",
-      "title": "Assicurazione Furto e Rapina per Negozi e Piccole Imprese: Guida 2026",
-      "excerpt": "Scopri come proteggere il tuo negozio o la tua piccola impresa dai rischi di furto, rapina e atti vandalici. Una guida completa per scegliere la copertura giusta nel 2026.",
+      "title": "Assicurazione negozio contro furto e rapina: cosa copre e cosa resta fuori",
+      "excerpt": "Furto con scasso, rapina, incasso, vetrine rotte: cosa copre la polizza di un negozio, quali difese chiede la compagnia e da cosa dipende il costo.",
+      "seoTitle": "Assicurazione negozio contro furto e rapina",
+      "seoDescription": "Furto con scasso, rapina, incasso, vetrine: cosa copre la polizza di un negozio, quali difese chiede la compagnia e da cosa dipende il costo.",
       "category": "Aziendale",
       "date": "27 Luglio 2026",
-      "updatedDate": "22 Novembre 2026",
-      "readTime": "7 min",
+      "updatedDate": "2 Gennaio 2027",
+      "readTime": "5 min",
       "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80&fit=crop&auto=format",
       "sections": [
         {
-          "heading": "Perché un negozio o una piccola impresa non può fare a meno di questa copertura",
-          "body": "In Italia, secondo i dati delle forze dell'ordine, i furti in esercizi commerciali rimangono tra i reati più diffusi a danno delle imprese, con una recrudescenza segnalata negli ultimi anni anche nelle aree periferiche e nelle città di medie dimensioni. Per un negozio, un laboratorio artigianale o un piccolo magazzino, un furto notturno o una rapina durante l'orario di apertura possono causare danni economici devastanti: la perdita della merce, il danneggiamento delle attrezzature, degli arredi e delle strutture. Spesso i titolari sottovalutano questi rischi finché non si trovano ad affrontare un sinistro in prima persona, scoprendo troppo tardi di non essere adeguatamente tutelati. Dotarsi di una polizza furto e rapina specifica non è un lusso, ma una scelta di buon senso imprenditoriale.",
+          "heading": "Cosa rischia un negozio, tra furto e rapina",
+          "body": "Furto e rapina per l'assicurazione sono due cose diverse. Il furto è la merce portata via, di solito a negozio chiuso e forzando porte o vetrine. La rapina avviene con violenza o minaccia, di solito a negozio aperto, e colpisce soprattutto l'incasso. Una polizza può coprire bene il primo e poco la seconda, quindi vanno guardati separatamente. Al valore della merce si sommano i danni a porte, vetrine e arredi, che spesso costano quanto quello che è stato rubato.",
           "list": [
             "Furto con scasso durante la chiusura notturna o festiva",
             "Rapina a mano armata o con violenza durante l'orario di apertura",
-            "Taccheggio sistematico che supera le franchigie previste",
+            "Taccheggio: molte polizze lo escludono, va chiesto prima di firmare",
             "Atti vandalici conseguenti a tentato furto",
             "Danni alle serrature, vetrine e porte blindate"
           ]
@@ -1394,8 +1411,18 @@
           ]
         },
         {
+          "heading": "Boutique, gioielleria, tabaccheria: cosa cambia",
+          "body": "La stessa polizza non va bene per tutti i negozi. Conta cosa vendi, quanto vale in poco spazio e quanto contante gira in cassa. Prima di chiedere un preventivo, fai due conti su questi punti.",
+          "list": [
+            "Abbigliamento e articoli sportivi: la merce in magazzino cambia con la stagione, quindi il capitale assicurato va fissato sul momento dell'anno in cui ne hai di più",
+            "Gioiellerie e ottici: valore alto in poco spazio, e le compagnie chiedono difese precise come cassaforte e allarme collegato",
+            "Tabaccherie e bar: conta il contante, in cassa e durante il trasporto in banca, con limiti separati",
+            "Negozi con vetrine grandi: controlla se la rottura del vetro è compresa o va aggiunta"
+          ]
+        },
+        {
           "heading": "Come si calcola il premio e quali fattori influenzano il costo",
-          "body": "Il costo di una polizza furto e rapina per un'attività commerciale varia in funzione di numerosi fattori che le compagnie assicurative valutano in fase di assunzione del rischio. In generale, un'attività dotata di impianto antifurto certificato, cassaforte a norma e porte blindate beneficerà di premi sensibilmente più bassi rispetto a un locale privo di tali protezioni passive. La localizzazione geografica incide anch'essa: zone con maggiore incidenza di reati comportano premi più elevati. Richiedere più preventivi comparabili, con le stesse garanzie e massimali, è il modo migliore per capire cosa stai pagando e per cosa. FIM Insurance Broker, grazie all'accesso a un ampio panel di compagnie, è in grado di confrontare le offerte del mercato e identificare la soluzione più adatta per la tua specifica attività.",
+          "body": "Il costo di una polizza furto e rapina per un'attività commerciale varia in funzione di numerosi fattori che le compagnie assicurative valutano in fase di assunzione del rischio. In generale, un'attività dotata di impianto antifurto certificato, cassaforte a norma e porte blindate ottiene di solito condizioni migliori rispetto a un locale senza protezioni. La localizzazione geografica incide anch'essa: zone con maggiore incidenza di reati comportano premi più elevati. Richiedere più preventivi comparabili, con le stesse garanzie e massimali, è il modo migliore per capire cosa stai pagando e per cosa. FIM Insurance Broker confronta le offerte delle compagnie con cui collabora, pubblicate nella pagina Trasparenza, e ti spiega le differenze.",
           "list": [
             "Tipologia di attività e merceologia trattata (alto valore = premio maggiore)",
             "Ubicazione e zona di rischio del locale",
@@ -1407,7 +1434,7 @@
         },
         {
           "heading": "Furto e rapina all'interno di una polizza multirischio aziendale: conviene?",
-          "body": "Molti piccoli imprenditori si chiedono se sia meglio stipulare una polizza furto dedicata oppure inserire questa garanzia all'interno di una polizza multirischio commercianti o artigiani. La risposta dipende dalle specifiche esigenze dell'attività, ma in generale la polizza multirischio offre il vantaggio di riunire in un unico contratto più coperture (incendio, RC verso terzi, furto, danni elettrici, tutela legale) con un'unica compagnia, spesso a condizioni economiche più vantaggiose rispetto all'acquisto di polizze separate. Tuttavia, è importante verificare che i massimali previsti per il furto nella multirischio siano adeguati al reale valore del contenuto del locale: talvolta le soluzioni pacchettizzate offrono coperture standard che non si adattano alle specificità dell'attività. Contatta FIM Insurance Broker per una valutazione gratuita del tuo profilo di rischio: i nostri consulenti sono a Cisterna di Latina e operano su tutto il territorio nazionale per aiutarti a trovare la protezione più adatta alla tua impresa.",
+          "body": "Molti piccoli imprenditori si chiedono se sia meglio stipulare una polizza furto dedicata oppure inserire questa garanzia all'interno di una polizza multirischio commercianti o artigiani. La risposta dipende dalle specifiche esigenze dell'attività, ma in generale la polizza multirischio offre il vantaggio di riunire in un unico contratto più coperture (incendio, RC verso terzi, furto, danni elettrici, tutela legale) con un'unica compagnia e una sola scadenza. Va però verificato che i massimali previsti per il furto nella multirischio siano adeguati al reale valore del contenuto del locale: talvolta le soluzioni pacchettizzate offrono coperture standard che non si adattano alle specificità dell'attività. Se hai già una polizza, mandacela: FIM Insurance Broker la legge e ti dice cosa copre davvero su furto e rapina. Siamo a Cisterna di Latina e lavoriamo in tutta Italia, al +39 06 96883381 o su info@fimbroker.it.",
           "list": [
             "Polizza multirischio commercianti: ideale per piccoli esercizi con rischi diversificati",
             "Polizza furto dedicata: consigliata per attività con merci di alto valore o elevato rischio",
@@ -2182,29 +2209,29 @@
     },
     {
       "slug": "assicurazione-monopattini-elettrici-obbligo-luglio-2026",
-      "title": "Assicurazione Monopattini Elettrici Obbligatoria dal 16 Luglio 2026: Cosa Cambia e Come Mettersi in Regola",
-      "excerpt": "Dal 16 luglio 2026 circolare senza RC sul monopattino elettrico è illegale. Ecco la guida completa: contrassegno, massimali, sanzioni e come scegliere la polizza giusta.",
-      "seoTitle": "Assicurazione monopattino obbligatoria",
-      "seoDescription": "Dal 16 luglio 2026 il monopattino elettrico deve avere la RC. Contrassegno, sanzioni, cosa copre la polizza e come mettersi in regola.",
+      "title": "Assicurazione monopattino elettrico: obbligo, multa e contrassegno",
+      "excerpt": "Dal 16 luglio 2026 il monopattino elettrico privato deve avere la RC. Chi è obbligato, quanto rischia chi gira senza, come funziona il contrassegno e cosa copre la polizza.",
+      "seoTitle": "Assicurazione monopattino: obbligo e multa",
+      "seoDescription": "Dal 16 luglio 2026 il monopattino elettrico deve avere la RC. Chi gira senza rischia da 100 a 400 euro. Contrassegno, massimali e cosa copre la polizza.",
       "category": "Auto",
       "author": "sabrina-pazzaglini",
       "date": "10 Maggio 2026",
-      "updatedDate": "30 Ottobre 2026",
-      "readTime": "7 min",
+      "updatedDate": "2 Gennaio 2027",
+      "readTime": "6 min",
       "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80&fit=crop&auto=format",
       "sections": [
         {
-          "heading": "La Legge che Cambia Tutto: dal Codice della Strada all'Obbligo RC",
-          "body": "Il quadro normativo per i monopattini elettrici in Italia è cambiato con la Legge 25 novembre 2024, n. 177, la riforma del Codice della Strada entrata in vigore il 14 dicembre 2024. Le regole sui monopattini però non stanno nel Codice della Strada: stanno nell'art. 1 della L. 160/2019, e la riforma le ha cambiate con il suo art. 14. Il nuovo comma 75-vicies quinquies vieta di mettere in circolazione un monopattino elettrico senza l'assicurazione di responsabilità civile verso terzi dell'art. 2054 del codice civile, e rinvia alle regole dell'RC auto del Codice delle Assicurazioni Private (titolo X del D.Lgs. 209/2005). Per tutto il resto il monopattino resta equiparato alla bicicletta (comma 75-quinquies). Il casco è diventato obbligatorio per tutti i conducenti, non più solo per i minori, dal giorno in cui la legge è entrata in vigore (comma 75-novies). L'obbligo del contrassegno identificativo è invece scattato il 16 maggio 2026, a seguito del Decreto Direttoriale MIT n. 110 del 6 marzo 2026 che ha definito le regole tecniche della piattaforma digitale. Per quanto riguarda la polizza RC, la data da segnare in rosso sul calendario è il 16 luglio 2026: il termine originario del 16 maggio è stato posticipato di due mesi con circolare congiunta MIMIT-MIT di aprile 2026, a causa di criticità tecniche nell'integrazione tra la piattaforma del Ministero e il sistema SITA-ANIA delle coperture assicurative. Il messaggio è comunque chiaro: chi ha un monopattino elettrico e usa le strade pubbliche deve attivarsi adesso, non aspettare l'ultimo giorno.",
+          "heading": "Da quando è obbligatoria l'assicurazione del monopattino",
+          "body": "L'obbligo è in vigore dal 16 luglio 2026: un monopattino elettrico privato che gira su strada deve avere la RC. Le regole sono cambiate con la Legge 25 novembre 2024, n. 177, la riforma del Codice della Strada entrata in vigore il 14 dicembre 2024. Le regole sui monopattini però non stanno nel Codice della Strada: stanno nell'art. 1 della L. 160/2019, e la riforma le ha cambiate con il suo art. 14. Il nuovo comma 75-vicies quinquies vieta di mettere in circolazione un monopattino elettrico senza l'assicurazione di responsabilità civile verso terzi dell'art. 2054 del codice civile, e rinvia alle regole dell'RC auto del Codice delle Assicurazioni Private (titolo X del D.Lgs. 209/2005). Per tutto il resto il monopattino resta equiparato alla bicicletta (comma 75-quinquies). Il casco è diventato obbligatorio per tutti i conducenti, non più solo per i minori, dal giorno in cui la legge è entrata in vigore (comma 75-novies). L'obbligo del contrassegno identificativo è scattato il 16 maggio 2026, a seguito del Decreto Direttoriale MIT n. 110 del 6 marzo 2026 che ha definito le regole tecniche della piattaforma digitale. La polizza RC doveva partire lo stesso giorno, ma il termine è stato spostato di due mesi, al 16 luglio, con circolare congiunta MIMIT-MIT di aprile 2026, a causa di criticità tecniche nell'integrazione tra la piattaforma del Ministero e il sistema SITA-ANIA delle coperture assicurative. Oggi chi usa un monopattino elettrico su strada deve avere tutti e due: contrassegno e polizza.",
           "list": [
             "14 dicembre 2024 — Legge 177/2024 in vigore: casco obbligatorio per tutti i conducenti",
-            "16 maggio 2026 — Contrassegno identificativo obbligatorio (già operativo)",
+            "16 maggio 2026 — Contrassegno identificativo obbligatorio",
             "16 luglio 2026 — Assicurazione RC obbligatoria per tutti i monopattini elettrici su strada pubblica",
             "Riferimento normativo: L. 160/2019, art. 1, commi 75-quater, 75-vicies quater e 75-vicies quinquies, come modificati dall'art. 14 della Legge 25 novembre 2024 n. 177, e Decreto MIT n. 110 del 6 marzo 2026"
           ]
         },
         {
-          "heading": "Chi è Obbligato: Solo i Monopattini Elettrici (Hoverboard e Segway Esclusi)",
+          "heading": "Chi è obbligato e chi no",
           "body": "Una distinzione che in molti ignorano: l'obbligo assicurativo riguarda esclusivamente i monopattini a propulsione prevalentemente elettrica che circolano su strade pubbliche. La Legge 177/2024 è chirurgica in questa definizione, e lascia fuori dall'obbligo una serie di altri mezzi di micromobilità che spesso vengono confusi con i monopattini. Gli hoverboard — i dispositivi autoequilibranti a due ruote — rimangono in un regime di sperimentazione normativa: possono circolare solo nelle aree e nelle condizioni definite da decreti MIT territoriali, senza obbligo RC autonomo (la copertura può passare dalla polizza RC familiare o da prodotti volontari). Lo stesso vale per i Segway e per i monowheel: nessun obbligo RC specifico, regime di sperimentazione locale circoscritta. L'obbligo è per il monopattino elettrico privato usato su strade pubbliche: quello che si guida ogni giorno per andare al lavoro, fare la spesa o spostarsi in città. Sono esclusi anche i monopattini non elettrici (a spinta manuale) e i mezzi usati esclusivamente su proprietà privata. Un punto pratico importante: se utilizzi un servizio di monopattini in sharing (Lime, Bird, Tier e simili), la copertura RC è in capo all'operatore del servizio — non devi fare nulla. L'obbligo riguarda chi possiede un monopattino elettrico privato.",
           "list": [
             "Obbligati: proprietari di monopattini elettrici privati che circolano su strade pubbliche",
@@ -2214,8 +2241,8 @@
           ]
         },
         {
-          "heading": "Cosa Copre la Polizza RC e Quanto Costa",
-          "body": "I massimali minimi obbligatori per la RC monopattino sono gli stessi già previsti dal Codice delle Assicurazioni Private per auto e moto: 6.450.000 euro per danni alle persone e 1.300.000 euro per danni alle cose. Si tratta dei minimi europei, allineati alla Direttiva UE sulla RC auto. In pratica, se con il tuo monopattino investi un pedone che riporta danni fisici gravi, la polizza risarcisce fino a 6,45 milioni di euro. La RC copre i danni che il conducente causa a terzi — persone, altri veicoli, proprietà — ma non i danni riportati dal conducente stesso. Per proteggerti anche in caso di caduta o incidente in cui sei tu ad avere la peggio, esistono estensioni opzionali: infortuni conducente (fino a 100.000 euro), tutela legale (fino a 10.000 euro) e, su alcune polizze, copertura furto. Nel 2024 ACI e ISTAT hanno contato 3.895 incidenti con un monopattino elettrico, con 3.751 feriti e 23 morti. È un mezzo piccolo, ma il pedone investito si fa male come in un incidente vero, e il risarcimento lo paga chi guidava. Sul fronte dei costi, il mercato si sta strutturando in vista del 16 luglio. Non esistono prezzi fissati per legge: ogni compagnia calcola il premio con il proprio modello, e pesa molto cosa aggiungi alla sola RC.",
+          "heading": "Cosa copre la polizza RC e da cosa dipende il costo",
+          "body": "I massimali minimi obbligatori per la RC monopattino sono gli stessi già previsti dal Codice delle Assicurazioni Private per auto e moto: 6.450.000 euro per danni alle persone e 1.300.000 euro per danni alle cose. Si tratta dei minimi europei, allineati alla Direttiva UE sulla RC auto. In pratica, se con il tuo monopattino investi un pedone che riporta danni fisici gravi, la polizza risarcisce fino a 6,45 milioni di euro. La RC copre i danni che il conducente causa a terzi — persone, altri veicoli, proprietà — ma non i danni riportati dal conducente stesso. Per proteggerti anche in caso di caduta o incidente in cui sei tu ad avere la peggio, esistono estensioni opzionali: infortuni conducente (fino a 100.000 euro), tutela legale (fino a 10.000 euro) e, su alcune polizze, copertura furto. Nel 2024 ACI e ISTAT hanno contato 3.895 incidenti con un monopattino elettrico, con 3.751 feriti e 23 morti. È un mezzo piccolo, ma il pedone investito si fa male come in un incidente vero, e il risarcimento lo paga chi guidava. Quanto al costo, non esistono prezzi fissati per legge: ogni compagnia calcola il premio con il proprio modello, e pesa molto cosa aggiungi alla sola RC.",
           "list": [
             "Massimale minimo danni a persone: 6.450.000 euro (stesso delle auto)",
             "Massimale minimo danni a cose: 1.300.000 euro",
@@ -2225,19 +2252,19 @@
           ]
         },
         {
-          "heading": "Contrassegno, Sanzioni e Come Mettersi in Regola Prima del 16 Luglio",
-          "body": "Il contrassegno identificativo — già obbligatorio dal 16 maggio 2026 — non è una targa nel senso tradizionale. Si tratta di un adesivo plastificato (5 × 6 cm) prodotto dall'Istituto Poligrafico e Zecca dello Stato, con caratteri alfanumerici su fondo bianco riflettente, associato al codice fiscale del proprietario (non al numero di telaio). Per ottenerlo bisogna accedere al Portale dell'Automobilista (ilportaledellautomobilista.it) con SPID livello 2 o CIE, registrare il mezzo e pagare 8,66 euro tramite PagoPA. Il contrassegno arriva per posta. Il sistema è interoperabile con la piattaforma SITA-ANIA: le forze dell'ordine possono verificare in tempo reale, tramite il codice alfanumerico, sia la registrazione del mezzo sia l'esistenza di una polizza RC attiva. Per quanto riguarda le sanzioni: circolare senza contrassegno espone a una multa da 100 a 400 euro (già applicabile). Dal 16 luglio la stessa multa, da 100 a 400 euro, vale per chi circola senza assicurazione RC (L. 160/2019, art. 1, commi 75-quater e 75-undevicies). Un elemento chiave: non è sufficiente avere un documento cartaceo della polizza. La copertura deve essere registrata nella banca dati ANIA per essere giuridicamente valida. Controllate che la compagnia scelta aderisca al sistema di interoperabilità ANIA-MIT prima di acquistare.",
+          "heading": "Multa, contrassegno e come mettersi in regola",
+          "body": "Chi circola senza assicurazione rischia una multa da 100 a 400 euro, e la stessa cifra vale per chi non ha il contrassegno (L. 160/2019, art. 1, commi 75-quater e 75-undevicies). Il contrassegno identificativo, obbligatorio dal 16 maggio 2026, non è una targa nel senso tradizionale. Si tratta di un adesivo plastificato (5 × 6 cm) prodotto dall'Istituto Poligrafico e Zecca dello Stato, con caratteri alfanumerici su fondo bianco riflettente, associato al codice fiscale del proprietario (non al numero di telaio). Per ottenerlo bisogna accedere al Portale dell'Automobilista (ilportaledellautomobilista.it) con SPID livello 2 o CIE, registrare il mezzo e pagare 8,66 euro tramite PagoPA. Il contrassegno arriva per posta. Il sistema è interoperabile con la piattaforma SITA-ANIA: le forze dell'ordine possono verificare in tempo reale, tramite il codice alfanumerico, sia la registrazione del mezzo sia l'esistenza di una polizza RC attiva. Avere il documento cartaceo della polizza non basta. La copertura deve essere registrata nella banca dati ANIA per essere giuridicamente valida. Controlla che la compagnia scelta aderisca al sistema di interoperabilità ANIA-MIT prima di acquistare.",
           "list": [
             "Contrassegno: richiederlo su ilportaledellautomobilista.it con SPID/CIE — costo 8,66 euro",
-            "Sanzione senza contrassegno: da 100 a 400 euro (già in vigore dal 16 maggio)",
-            "Sanzione senza RC dal 16 luglio: da 100 a 400 euro",
+            "Multa senza contrassegno: da 100 a 400 euro",
+            "Multa senza RC: da 100 a 400 euro",
             "Verifica che la polizza sia registrata nella banca dati ANIA (non basta il documento cartaceo)",
             "Casco obbligatorio per tutti i conducenti dal 14 dicembre 2024: sanzione da 50 a 250 euro (comma 75-duodevicies)"
           ]
         },
         {
-          "heading": "FIM Insurance Broker Ti Aiuta a Trovare la Polizza Giusta per il Tuo Monopattino",
-          "body": "Il mercato delle polizze RC monopattino si sta formando adesso, e orientarsi tra le prime offerte non è semplice: non tutte le compagnie sono ancora aderenti alla piattaforma ANIA, i prodotti variano molto per massimali aggiuntivi e condizioni di esclusione, e il rischio di acquistare una copertura che non vale ai fini di legge è concreto. Come broker indipendente, il nostro lavoro è esattamente questo: confrontare le offerte di mercato, verificare che la polizza scelta sia pienamente conforme agli obblighi di legge e trovare la copertura adatta alla tua situazione. Non rappresentiamo nessuna compagnia — rappresentiamo solo il tuo interesse. Contattaci per un preventivo gratuito: analizziamo insieme la copertura più adatta, che tu abbia bisogno della sola RC base o di un pacchetto completo con infortuni e tutela legale. Puoi anche usare il nostro preventivo online o prenotare una consulenza telefonica.\n\nChiama: +39 06 96883381 (lun-ven 9:00-18:00)\nScrivi: info@fimbroker.it\nPreventivo online: www.fimbroker.it/preventivo\nPrenota consulenza: www.fimbroker.it/prenota-consulenza"
+          "heading": "Cerchi la polizza per il tuo monopattino?",
+          "body": "Le polizze per i monopattini sono un prodotto giovane e cambiano molto da una compagnia all'altra per garanzie aggiuntive ed esclusioni. Come broker indipendente, il nostro lavoro è questo: confrontare le offerte di mercato, verificare che la polizza scelta sia pienamente conforme agli obblighi di legge e trovare la copertura adatta alla tua situazione. Non rappresentiamo nessuna compagnia — rappresentiamo solo il tuo interesse. Chiedici un preventivo: analizziamo insieme la copertura più adatta, che tu abbia bisogno della sola RC base o di un pacchetto completo con infortuni e tutela legale. Puoi anche usare il nostro preventivo online o prenotare una consulenza telefonica.\n\nChiama: +39 06 96883381 (lun-ven 9:00-18:00)\nScrivi: info@fimbroker.it\nPreventivo online: www.fimbroker.it/preventivo\nPrenota consulenza: www.fimbroker.it/prenota-consulenza"
         }
       ]
     },
@@ -2685,20 +2712,24 @@
     },
     {
       "slug": "differenza-broker-agente-assicurativo",
-      "title": "Broker Assicurativo vs Agente: Le Differenze che Nessuno Ti Spiega",
-      "excerpt": "Broker e agente assicurativo non sono la stessa cosa: uno lavora per te, l'altro per la compagnia. Scopri le differenze concrete e perché la scelta cambia il tuo portafoglio e la tua protezione.",
+      "title": "Differenza tra broker e agente assicurativo: chi lavora per chi",
+      "excerpt": "L'agente lavora per la compagnia, il broker su incarico del cliente. Cosa fa un broker assicurativo, chi lo paga e quando conviene scegliere l'uno o l'altro.",
       "seoTitle": "Differenza tra broker e agente assicurativo",
-      "seoDescription": "L'agente lavora per la compagnia, il broker per te. Cosa cambia quando scegli la polizza e quando hai bisogno di assistenza, con esempi concreti.",
+      "seoDescription": "L'agente lavora per la compagnia, il broker per te. Cosa fa un broker assicurativo, chi lo paga e cosa cambia quando hai un sinistro.",
       "category": "Guide",
       "author": "arturo-manzo",
       "date": "12 Aprile 2026",
-      "updatedDate": "23 Dicembre 2026",
-      "readTime": "6 min",
+      "updatedDate": "2 Gennaio 2027",
+      "readTime": "5 min",
       "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80&fit=crop&auto=format",
       "sections": [
         {
-          "heading": "Due figure professionali, due interessi opposti",
-          "body": "Nel mondo assicurativo italiano esistono diverse figure professionali abilitate a vendere polizze, ma le due principali — il broker e l'agente — hanno ruoli fondamentalmente diversi che la maggior parte delle persone non conosce. La differenza non è di forma ma di sostanza, e capirla ti aiuta a scegliere una protezione davvero adeguata alle tue esigenze. Detto semplice: l'agente rappresenta una compagnia assicurativa e vende i suoi prodotti; il broker rappresenta te, il cliente, e cerca sul mercato la soluzione migliore per le tue esigenze. Questa distinzione è sancita dal Codice delle Assicurazioni Private (D.Lgs. 209/2005) e regolata dall'IVASS attraverso il Registro Unico degli Intermediari (RUI).",
+          "heading": "La differenza in breve",
+          "body": "L'agente lavora per una o più compagnie che gli hanno dato un mandato, e propone le loro polizze. Il broker lavora su incarico del cliente e cerca la polizza tra più compagnie. Tutti e due sono iscritti al RUI, il registro degli intermediari tenuto dall'IVASS: l'agente nella Sezione A, il broker nella Sezione B."
+        },
+        {
+          "heading": "Due figure professionali, due incarichi diversi",
+          "body": "Nel mondo assicurativo italiano esistono diverse figure professionali abilitate a vendere polizze, ma le due principali — il broker e l'agente — hanno ruoli diversi, e saperlo ti aiuta a scegliere una protezione adeguata alle tue esigenze. Detto semplice: l'agente rappresenta una compagnia assicurativa e vende i suoi prodotti; il broker rappresenta te, il cliente, e cerca sul mercato la soluzione migliore per le tue esigenze. Questa distinzione è sancita dal Codice delle Assicurazioni Private (D.Lgs. 209/2005) e regolata dall'IVASS attraverso il Registro Unico degli Intermediari (RUI).",
           "list": [
             "L'agente (RUI Sez. A) ha un mandato con una o più compagnie e ne distribuisce i prodotti",
             "Il broker (RUI Sez. B) agisce su incarico del cliente, non della compagnia",
@@ -2706,6 +2737,21 @@
             "Il broker è remunerato dalla compagnia scelta dal cliente, ma il suo dovere è verso il cliente",
             "Entrambi sono professionisti regolamentati e iscritti al RUI presso l'IVASS"
           ]
+        },
+        {
+          "heading": "Cosa fa un broker assicurativo",
+          "body": "Un broker parte dai tuoi rischi e solo dopo arriva alle polizze. Prima guarda cosa hai già e cosa ti può succedere, poi chiede le quotazioni e ti spiega le differenze. La scelta resta tua.",
+          "list": [
+            "Legge le polizze che hai già e cerca scoperture, doppioni e clausole critiche",
+            "Mette in fila i rischi da coprire, partendo da quelli che ti farebbero più male",
+            "Chiede le quotazioni a più compagnie e confronta garanzie, franchigie, esclusioni e prezzo",
+            "Segue il contratto nel tempo: scadenze, modifiche, rinnovi",
+            "Ti assiste nella denuncia del sinistro e nei rapporti con la compagnia"
+          ]
+        },
+        {
+          "heading": "Chi paga il broker",
+          "body": "Di norma lo paga la compagnia, con una provvigione compresa nel premio della polizza. Funziona così anche per l'agente. Se un intermediario chiede un compenso direttamente a te, deve dirtelo prima che tu firmi: come viene pagato è scritto nel Modulo Unico Precontrattuale che ricevi insieme alla proposta. FIM è pagata con la provvigione compresa nel premio."
         },
         {
           "heading": "Cosa cambia concretamente per te come cliente",
@@ -2716,7 +2762,7 @@
             "Personalizzazione: il broker costruisce la copertura sulle tue esigenze, non sul catalogo della compagnia",
             "Sinistri: il broker ti assiste nella gestione del sinistro e negozia con la compagnia per tuo conto",
             "Rinnovi: il broker verifica ogni anno se esistono condizioni migliori sul mercato",
-            "Conflitto di interessi: l'agente deve raggiungere obiettivi di vendita della compagnia; il broker no"
+            "A chi risponde: l'agente alla compagnia che gli ha dato il mandato, il broker al cliente che gli ha dato l'incarico"
           ]
         },
         {
