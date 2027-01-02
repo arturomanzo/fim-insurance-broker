@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
       <div className="container-custom">
         <Card padding="lg" className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-black text-primary mb-2">Privacy Policy</h1>
-          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: Dicembre 2026</p>
+          <p className="text-gray-500 text-sm mb-8">Ultimo aggiornamento: Gennaio 2027</p>
 
           <div className="prose-fim space-y-8">
             <section>
@@ -41,6 +41,15 @@ export default function PrivacyPolicyPage() {
                 <li><strong>Area Cliente</strong>: l&apos;indirizzo email con cui entri, che usiamo per mandarti il link di accesso e mostrarti le tue polizze e i relativi documenti (base giuridica: esecuzione del contratto)</li>
                 <li><strong>Questionario richieste ed esigenze</strong>: le risposte, la data, l&apos;indirizzo IP e il browser con cui lo compili, a prova della compilazione (base giuridica: obbligo legale)</li>
                 <li><strong>Richieste degli istituti scolastici</strong>: nome, ruolo e recapiti di chi ci scrive per conto della scuola</li>
+                <li>
+                  <strong>Check-up della polizza patrimoniale di Dirigenti scolastici e Direttori S.G.A.</strong>: nome,
+                  email personale, cellulare se lo lasci, ruolo, istituto e Comune, scadenza e compagnia, eventuali note e
+                  la polizza che scegli di inviarci. Servono solo a leggere la polizza e a risponderti (base giuridica:
+                  esecuzione di misure precontrattuali). Non comunichiamo nulla alla scuola. Non chiediamo
+                  l&apos;iscrizione a un sindacato: se il nome compare sulla polizza, coprilo prima di inviarla. Se resta
+                  visibile, trattiamo quel dato solo con il tuo consenso esplicito (art. 9, par. 2, lett. a, GDPR), che ti
+                  chiediamo per email
+                </li>
                 <li><strong>Candidature</strong>: i dati che invii dalla pagina &ldquo;Collabora con noi&rdquo;, usati solo per valutare la collaborazione (base giuridica: esecuzione di misure precontrattuali)</li>
               </ul>
               <p>Le finalità del trattamento sono:</p>
@@ -175,6 +184,7 @@ export default function PrivacyPolicyPage() {
               <ul>
                 <li>Dati contrattuali: 10 anni dall&apos;ultima operazione</li>
                 <li>Dati per preventivi non conclusi: 24 mesi</li>
+                <li>Richieste di check-up non concluse, compresa la polizza inviata: 24 mesi dall&apos;ultimo contatto utile</li>
                 <li>Documenti caricati per la preventivazione: cancellati al termine della preventivazione (al massimo 30 giorni dal caricamento)</li>
                 <li>Trascrizioni delle videochiamate di lavoro: cancellate entro 30 giorni dalla redazione del verbale; il verbale segue i tempi della pratica</li>
                 <li>Candidature da &ldquo;Collabora con noi&rdquo;: 12 mesi dalla ricezione, se non nasce una collaborazione</li>
