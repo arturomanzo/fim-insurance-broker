@@ -104,7 +104,7 @@ export const VIDEO_RC_PATRIMONIALE_ATTO_1: VideoScuola = {
     'Polizze patrimoniali a confronto: quali offrono una tutela realmente efficace e quali clausole rischiano di trasformare una garanzia assicurativa in una falsa sicurezza?',
   src: '/videos/scuole-colpa-grave-2027-atto-1.mp4',
   poster: '/videos/scuole-colpa-grave-2027-atto-1.jpg',
-  durata: 'PT4M28S',
+  durata: 'PT2M9S',
   pubblicato: '2026-12-10',
   pagina: '/soluzioni/scuole/rc-patrimoniale-dirigente-dsga',
 }
