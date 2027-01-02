@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   openGraph: {
     ...OG_BASE,
     url: '/soluzioni/condomini',
-    images: [{ url: '/api/og?title=Condomini&tag=Soluzioni&sub=Globale+fabbricato%2C+RC+Amministratore+(obbligatoria+L.+220%2F2012)%2C+tutela+legale.', width: 1200, height: 630 }],
+    images: [{ url: '/api/og?title=Condomini&tag=Soluzioni&sub=Globale+fabbricato%2C+RC+Amministratore%2C+tutela+legale.', width: 1200, height: 630 }],
   },
-  twitter: { images: ['/api/og?title=Condomini&tag=Soluzioni&sub=Globale+fabbricato%2C+RC+Amministratore+(obbligatoria+L.+220%2F2012)%2C+tutela+legale.'] },
+  twitter: { images: ['/api/og?title=Condomini&tag=Soluzioni&sub=Globale+fabbricato%2C+RC+Amministratore%2C+tutela+legale.'] },
 }
 
 const coverages = [

@@ -2649,64 +2649,100 @@
     },
     {
       "slug": "assicurazione-condominio-guida-completa",
-      "title": "Assicurazione Condominio 2026: Guida Completa per Amministratori e Condomini",
-      "excerpt": "Dalla polizza globale fabbricati alla copertura contro le catastrofi naturali: tutto quello che amministratori e condomini devono sapere per proteggere il proprio edificio nel 2026.",
+      "title": "Assicurazione condominio: cosa copre, cosa resta fuori e chi la paga",
+      "excerpt": "La globale fabbricati spiegata ad amministratori e condomini: le garanzie, le esclusioni da conoscere prima di un danno, il valore da assicurare e cosa cambia se al piano terra c'è un negozio.",
+      "seoTitle": "Assicurazione condominio: cosa copre e cosa no",
+      "seoDescription": "Cosa paga la globale fabbricati, cosa resta fuori, quale valore assicurare e chi paga. E cosa cambia se al piano terra c'è un negozio.",
       "category": "Casa",
       "author": "sabrina-pazzaglini",
       "date": "12 Aprile 2026",
-      "updatedDate": "23 Dicembre 2026",
-      "readTime": "7 min",
+      "updatedDate": "2 Gennaio 2027",
+      "readTime": "5 min",
       "image": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80&fit=crop&auto=format",
+      "aiAssisted": true,
       "sections": [
         {
-          "heading": "Perché l'assicurazione condominiale è diventata indispensabile nel 2026",
-          "body": "L'assicurazione condominiale non è un semplice adempimento burocratico: è la protezione di un patrimonio che spesso rappresenta l'investimento più importante nella vita di una famiglia. La Legge di Bilancio 2024 ha introdotto l'obbligo di polizza catastrofale per le imprese: riguarda le aziende, non i condomini residenziali. Parallelamente, la frequenza e l'intensità degli eventi climatici estremi in Italia — alluvioni in Emilia-Romagna, grandinate record in Veneto, frane in Liguria — hanno reso evidente che nessun edificio può considerarsi al sicuro senza una copertura adeguata. Un condominio senza assicurazione espone ogni singolo proprietario a responsabilità personali potenzialmente devastanti.",
+          "heading": "La risposta breve",
+          "body": "La polizza del condominio si chiama globale fabbricati. Paga i danni all'edificio, per esempio da incendio o da rottura dei tubi, e quelli che l'edificio causa ad altri, come una tegola che cade su un'auto. Di solito non copre quello che c'è dentro gli appartamenti, l'usura, gli errori dell'amministratore e, se nessuno le ha chieste, le catastrofi naturali. Sono i quattro punti da controllare per primi sulla polizza che avete già."
+        },
+        {
+          "heading": "Cosa copre la globale fabbricati",
+          "body": "È un contratto unico con dentro più garanzie, e ogni compagnia le compone a modo suo. Protegge muri, tetto, scale e impianti comuni, e di regola anche le parti dell'edificio che appartengono ai singoli. La garanzia che conta di più nei rapporti con gli altri è la responsabilità civile: per l'art. 2051 c.c. chi ha in custodia una cosa risponde dei danni che provoca, salvo il caso fortuito, e il condominio ha in custodia le parti comuni.",
           "list": [
-            "Il condominio è responsabile in solido per i danni a terzi causati dalle parti comuni",
-            "Senza polizza, ogni condomino risponde personalmente in proporzione ai millesimi",
-            "Gli eventi climatici estremi in Italia sono sempre più frequenti",
-            "La normativa si sta evolvendo verso l'obbligo di copertura catastrofale anche per i condomini",
-            "L'assicurazione tutela il valore dell'immobile e la tranquillità di tutti i residenti"
+            "Incendio, fulmine, esplosione e scoppio",
+            "Danni da acqua per la rottura di tubi e impianti",
+            "Ricerca del guasto: trovare la perdita, rompere e richiudere. Spesso ha un limite suo, basso",
+            "Eventi atmosferici come vento e grandine, con franchigie da leggere bene",
+            "Responsabilità civile del condominio verso terzi: calcinacci, tegole, cadute sulle scale",
+            "Ricorso terzi: l'incendio che parte dal palazzo e danneggia quelli vicini"
           ]
         },
         {
-          "heading": "Cosa copre la polizza globale fabbricati",
-          "body": "La polizza globale fabbricati è la copertura base di ogni condominio e protegge l'edificio nella sua interezza — struttura portante, parti comuni, impianti e pertinenze — dai principali rischi. Si tratta di una polizza multirischio che combina diverse garanzie in un unico contratto, semplificando la gestione per l'amministratore e garantendo una protezione organica. Il valore assicurato deve corrispondere al reale costo di ricostruzione a nuovo dell'intero fabbricato, per evitare la temuta clausola di sottossicurazione che ridurrebbe proporzionalmente ogni risarcimento.",
+          "heading": "Cosa resta fuori",
+          "body": "Dopo un danno è facile scoprire che una cosa data per compresa nel contratto non c'era. Queste sono le esclusioni e i limiti più comuni, da cercare con il testo in mano.",
           "list": [
-            "Incendio, fulmine, esplosione e scoppio: danni alla struttura e alle parti comuni",
-            "Danni da acqua: rottura di tubazioni, infiltrazioni, allagamenti da impianti condominiali",
-            "Responsabilità civile del condominio: danni a terzi causati da parti comuni (caduta calcinacci, ghiaccio, tegole)",
-            "Responsabilità civile dell'amministratore: errori e omissioni nella gestione condominiale",
-            "Ricorso terzi: danni subiti dai condomini a causa di eventi che colpiscono le parti comuni",
-            "Eventi atmosferici: grandine, vento forte, trombe d'aria, peso della neve",
-            "Atti vandalici e sociopolitici: danneggiamenti, graffiti, tumulti"
+            "Mobili, elettrodomestici e oggetti di chi ci abita: serve la polizza casa del singolo",
+            "Infiltrazioni lente, umidità, muffa e mancata manutenzione",
+            "Tubi molto vecchi: alcuni contratti alzano la franchigia o escludono la garanzia",
+            "I danni fra condomini, se il contratto non dice che sono terzi tra loro",
+            "Terremoto, alluvione e frana, se non sono stati aggiunti"
+          ],
+          "link": {
+            "frase": "Se in casa c'è un inquilino, risponde anche lui di certi danni:",
+            "testo": "cos'è il rischio locativo",
+            "href": "/blog/assicurazione-inquilino-rischio-locativo-ricorso-terzi-2026"
+          }
+        },
+        {
+          "heading": "La polizza dell'amministratore è un'altra",
+          "body": "Se l'amministratore lascia scadere un termine o sbaglia un pagamento, la globale fabbricati non è il contratto giusto. Serve la sua RC professionale, che assicura lui e non il palazzo. L'art. 1129 c.c. dà all'assemblea il potere di chiederla come condizione per la nomina, e vuole che il massimale venga adeguato quando si deliberano lavori straordinari. Chiedete una copia della polizza, con massimale e scadenza, e allegatela al verbale.",
+          "link": {
+            "frase": "Clausole, massimale e cosa chiedere:",
+            "testo": "la RC professionale dell'amministratore di condominio",
+            "href": "/blog/rc-professionale-amministratore-condominio-2026"
+          }
+        },
+        {
+          "heading": "Il valore assicurato: un errore che si paga caro",
+          "body": "Il palazzo va assicurato per quanto costerebbe ricostruirlo, non per il prezzo di vendita degli appartamenti. Se la cifra è troppo bassa, l'art. 1907 c.c. permette alla compagnia di pagare solo in proporzione, a meno che il contratto dica altro. Un esempio con numeri inventati: ricostruire costa 2 milioni, in polizza c'è scritto 1,5 milioni, un incendio fa 100.000 euro di danni. La compagnia ne riconosce 75.000, meno la franchigia, e gli altri 25.000 li mettono i condomini. Il valore va rivisto dopo un cappotto termico, un ascensore nuovo o il rifacimento del tetto. Chiedete anche se c'è una deroga alla regola proporzionale e fino a che percentuale."
+        },
+        {
+          "heading": "Terremoto e alluvione: decide l'assemblea",
+          "body": "La polizza catastrofale è obbligatoria per le imprese, e la regola sta nella L. 213/2023. Il condominio di abitazioni non è un'impresa iscritta al registro, quindi per lui resta una scelta. Conviene discuterla con un preventivo davanti. Guardate tre cose: quali eventi sono compresi, quanto resta a carico vostro per ogni danno e qual è il limite massimo che la compagnia paga. Terremoto e alluvione sono spesso due garanzie distinte: averne una non vuol dire avere l'altra.",
+          "link": {
+            "frase": "Eventi coperti, franchigie e limiti sono spiegati nella pagina sulla",
+            "testo": "polizza catastrofi naturali",
+            "href": "/soluzioni/catastrofi-naturali"
+          }
+        },
+        {
+          "heading": "C'è un negozio al piano terra?",
+          "body": "Qui le due regole si incontrano. Il condominio non è obbligato, ma il bar, lo studio dentistico in forma di società o il negozio sotto casa possono esserlo per i locali che usano, anche se sono in affitto. Il D.L. 155/2024, all'art. 1-bis, lascia fuori dall'obbligo dell'impresa i beni che hanno già una copertura analoga, anche quando l'ha stipulata qualcun altro. Se quindi la polizza del palazzo comprende le catastrofi naturali, il negoziante deve saperlo: può evitare un doppione. Se non le comprende, deve pensarci lui. Prima di contare sulla polizza condominiale bisogna però verificare che eventi, valore e franchigia siano davvero equivalenti a quelli chiesti dalla legge. All'amministratore basta poco: mandare al negozio una copia del contratto e farsi dire come si è assicurato."
+        },
+        {
+          "heading": "Chi paga la polizza",
+          "body": "La spesa si divide fra i proprietari. L'art. 1123 c.c. ripartisce le spese comuni in proporzione al valore di ciascuna proprietà, cioè per millesimi, salvo un accordo diverso. Lo stesso criterio torna quando la polizza non basta: la parte di danno che la compagnia non paga ricade sui condomini. Per questo una franchigia alta va decisa sapendo chi la coprirà, e con quali soldi."
+        },
+        {
+          "heading": "Cosa portare in assemblea",
+          "body": "Per decidere bene servono pochi documenti, raccolti qualche settimana prima della scadenza. Controllate anche entro quando va mandata la disdetta: se il termine passa, il contratto può rinnovarsi da solo e la discussione slitta di un anno.",
+          "list": [
+            "La polizza completa con le condizioni, non il solo riepilogo",
+            "Il valore di ricostruzione dell'edificio e chi lo ha calcolato",
+            "L'elenco dei danni degli ultimi cinque anni, pagati e non pagati",
+            "I lavori fatti dopo l'ultima revisione della polizza",
+            "La polizza RC dell'amministratore",
+            "L'elenco delle attività che hanno sede nel palazzo"
           ]
         },
         {
-          "heading": "La copertura catastrofale: terremoto, alluvione e frane",
-          "body": "La garanzia contro le catastrofi naturali — terremoto, alluvione, inondazione, frana — merita un discorso a parte perché storicamente è stata la grande assente nelle polizze condominiali italiane. Solo una piccola parte degli edifici residenziali italiani ha una copertura sismica, anche se gran parte del territorio è a rischio. Per i condomini oggi è una scelta dell'assemblea, non un obbligo: valutarla a bocce ferme dà il tempo di confrontare le proposte con calma.",
-          "list": [
-            "Terremoto: copre i danni strutturali all'edificio e il costo di ricostruzione",
-            "Alluvione e inondazione: danni da esondazione di fiumi, allagamenti, bombe d'acqua",
-            "Frana e smottamento: movimenti del terreno che compromettono la stabilità dell'edificio",
-            "Pochi condomini italiani hanno oggi una copertura sismica",
-            "Il premio della garanzia catastrofale dipende da zona, edificio e somme assicurate"
-          ]
-        },
-        {
-          "heading": "Come scegliere la polizza giusta: 5 errori da evitare",
-          "body": "La scelta della polizza condominiale è una decisione che ha conseguenze concrete per anni. Troppo spesso gli amministratori si limitano a rinnovare automaticamente il contratto esistente senza verificare se le condizioni sono ancora adeguate, o peggio scelgono la polizza più economica senza leggere le esclusioni. Ecco i cinque errori più comuni che vediamo quotidianamente nella nostra attività di consulenza ai condomini.",
-          "list": [
-            "Sottossicurazione: assicurare l'edificio per un valore inferiore al costo di ricostruzione. In caso di sinistro, il risarcimento viene ridotto proporzionalmente (regola proporzionale)",
-            "Ignorare le esclusioni: molte polizze escludono danni da infiltrazioni 'lente', muffa, vetustà degli impianti. Leggere sempre le condizioni particolari",
-            "Non aggiornare il valore dopo lavori straordinari: ristrutturazioni, Superbonus 110%, cappotto termico aumentano il valore dell'edificio",
-            "Scegliere solo in base al prezzo: una polizza economica che esclude i danni da acqua non è un risparmio, è un rischio",
-            "Non confrontare più preventivi: un broker indipendente confronta le offerte di diverse compagnie su garanzie, esclusioni e premio"
-          ]
-        },
-        {
-          "heading": "Il ruolo del broker indipendente per la protezione del condominio",
-          "body": "Un broker assicurativo indipendente come FIM Insurance Broker lavora esclusivamente nell'interesse del condominio, non di una compagnia assicurativa. Questo significa che analizziamo le caratteristiche specifiche del vostro edificio — anno di costruzione, zona sismica, materiali, impianti, lavori recenti — e confrontiamo le offerte delle compagnie con cui lavoriamo per costruire la copertura più adatta. Per gli amministratori di condominio questo si traduce in un doppio vantaggio: la certezza di aver scelto la polizza giusta per i propri condomini, e la possibilità di presentare in assemblea un confronto trasparente tra diverse opzioni. Il nostro team segue il condominio anche nella gestione dei sinistri, dalla denuncia alla liquidazione. Se amministri uno o più condomini nella provincia di Latina o nel Lazio, contattaci per una consulenza: analizzeremo la vostra polizza attuale e vi mostreremo se e come è possibile migliorarla."
+          "heading": "Come lavoriamo noi",
+          "body": "FIM Insurance Broker ha sede a Cisterna di Latina ed è iscritta al RUI, sezione B, n. B000405449. Partiamo dalla polizza che avete: segniamo scoperture, doppioni e clausole critiche, poi chiediamo le proposte alle compagnie con cui lavoriamo e prepariamo un confronto leggibile da portare in assemblea. Il nostro compenso è compreso nel premio della polizza che scegliete. Se dal controllo esce che il contratto attuale va bene, ve lo diciamo. Mandateci la polizza o chiamate lo 06 96883381.",
+          "link": {
+            "frase": "Le coperture una per una:",
+            "testo": "assicurazioni per il condominio",
+            "href": "/soluzioni/condomini"
+          }
         }
       ]
     },
