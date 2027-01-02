@@ -369,7 +369,7 @@ export default function GuidaPmiPage() {
                   { step: '1', title: 'Denuncia immediata alla compagnia', desc: "Hai l'obbligo contrattuale di denunciare il sinistro entro i termini indicati in polizza (spesso 3-5 giorni). Il ritardo può ridurre o annullare il rimborso. Con FIM hai un numero dedicato per le emergenze." },
                   { step: '2', title: 'Documentazione del danno', desc: "Fotografa tutto prima di rimuovere o riparare. Raccogli fatture, preventivi di riparazione, inventari delle merci danneggiate. Più documentazione hai, più veloce e completo sarà il rimborso." },
                   { step: '3', title: 'Perizia della compagnia', desc: "La compagnia nomina un perito per valutare il danno. Hai il diritto di nominare il tuo perito (controperizia) se non sei d'accordo con la valutazione. FIM ti assiste in questa fase." },
-                  { step: '4', title: 'Liquidazione', desc: "Dopo la perizia, la compagnia propone un importo di liquidazione. Con la documentazione corretta e l'assistenza del broker, i tempi di liquidazione si riducono significativamente — spesso da mesi a settimane." },
+                  { step: '4', title: 'Liquidazione', desc: "Dopo la perizia, la compagnia propone un importo di liquidazione. Prima di accettarlo, controlla che corrisponda alle garanzie, alle franchigie e agli scoperti scritti in polizza. I tempi dipendono dal danno, dalla perizia e dai documenti: se mancano, la pratica si ferma." },
                 ].map((item) => (
                   <div key={item.step} className="flex gap-4 bg-white border border-gray-200 rounded-xl p-5">
                     <span className="w-8 h-8 rounded-full bg-primary text-white font-black text-sm flex items-center justify-center flex-shrink-0">{item.step}</span>
@@ -381,9 +381,9 @@ export default function GuidaPmiPage() {
                 ))}
               </div>
               <div className="bg-primary/5 border border-primary/20 rounded-xl p-5 mt-5 not-prose">
-                <p className="text-primary text-sm font-semibold mb-1">Il vantaggio del broker nei sinistri</p>
+                <p className="text-primary text-sm font-semibold mb-1">Cosa fa FIM quando c&apos;è un sinistro</p>
                 <p className="text-gray-600 text-sm leading-relaxed m-0">
-                  Un agente che rappresenta una compagnia ha un incentivo a minimizzare i rimborsi. Il broker lavora invece per massimizzare il tuo risarcimento: conosce il contratto, sa come documentare correttamente, e ha il potere di negoziare con la compagnia.
+                  Controlliamo la denuncia prima che parta, ti diciamo quali documenti servono e seguiamo la pratica con la compagnia fino alla risposta. Se la proposta non torna con quello che c&apos;è scritto in polizza, lo facciamo presente. L&apos;importo dipende dal contratto e dalla perizia: non possiamo garantirlo.
                 </p>
               </div>
             </section>
