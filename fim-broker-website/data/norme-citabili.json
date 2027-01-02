@@ -757,6 +757,39 @@
       "oggetto": "Nuovo Testo unico delle imposte sui redditi, in vigore dal 4/7/2026, applicato dal 1° gennaio 2027 (art. 377), quando sostituisce il D.P.R. 917/1986 (TUIR). Art. 14, c. 1, lett. o) (ex art. 15 TUIR): detrazione del 19% per premi caso morte o invalidità permanente non inferiore al 5%, fino a 530 euro, e per la non autosufficienza fino a 1.291,14 euro.",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117",
       "verificata_il": "2026-10-31"
+    },
+    {
+      "id": "CC-1123",
+      "citazione": "art. 1123 c.c.",
+      "chiavi": [
+        "cc-1123"
+      ],
+      "stato": "verificata",
+      "oggetto": "Ripartizione delle spese condominiali: conservazione e godimento delle parti comuni, servizi nell'interesse comune e innovazioni sono a carico dei condomini in misura proporzionale al valore della proprietà di ciascuno, salvo diversa convenzione; in proporzione all'uso per le cose destinate a servire i condomini in misura diversa.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1123",
+      "verificata_il": "2027-01-02"
+    },
+    {
+      "id": "CC-1907",
+      "citazione": "art. 1907 c.c.",
+      "chiavi": [
+        "cc-1907"
+      ],
+      "stato": "verificata",
+      "oggetto": "Assicurazione parziale: se l'assicurazione copre solo una parte del valore che la cosa aveva al tempo del sinistro, l'assicuratore risponde dei danni in proporzione, a meno che non sia diversamente convenuto.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1907",
+      "verificata_il": "2027-01-02"
+    },
+    {
+      "id": "DL-155-2024",
+      "citazione": "D.L. 155/2024",
+      "chiavi": [
+        "155/2024"
+      ],
+      "stato": "verificata",
+      "oggetto": "Art. 1-bis, c. 2: l'obbligo catastrofale della L. 213/2023, art. 1, c. 101, riguarda i beni a qualsiasi titolo impiegati nell'attività d'impresa, esclusi quelli già assistiti da analoga copertura, anche se stipulata da soggetti diversi dall'imprenditore. Se l'imprenditore assicura beni di terzi e lo comunica al proprietario, l'indennizzo va al proprietario, che deve usarlo per il ripristino. L'obbligo nasce dalla L. 213/2023, non da questo decreto.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-10-19;155~art1bis",
+      "verificata_il": "2027-01-02"
     }
   ]
 }
