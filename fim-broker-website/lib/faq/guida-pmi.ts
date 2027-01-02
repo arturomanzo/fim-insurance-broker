@@ -1,9 +1,9 @@
 import type { FaqCategory } from '.'
 import { OBBLIGO_CATASTROFALE } from '@/lib/catastrofale'
 
-export const osservatorioPmiFaq: FaqCategory = {
-  slug: 'osservatorio-pmi',
-  title: 'Osservatorio PMI',
+export const guidaPmiFaq: FaqCategory = {
+  slug: 'guida-pmi',
+  title: 'Assicurazioni per le PMI',
   cta: {
     text: 'Vuoi sapere quali coperture servono alla tua impresa?',
     description: 'Calcolatore di rischio gratuito basato su settore, dimensione ed esposizione reale.',
