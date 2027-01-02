@@ -86,7 +86,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/faq`, changeFrequency: 'monthly', priority: 0.85 },
     // Risorse
     { url: `${BASE_URL}/risorse/guida-pmi`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/risorse/osservatorio-pmi`, changeFrequency: 'monthly', priority: 0.85 },
     // Legal
     { url: `${BASE_URL}/privacy-policy`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${BASE_URL}/cookie-policy`, changeFrequency: 'yearly', priority: 0.3 },

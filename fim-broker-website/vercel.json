@@ -12,6 +12,7 @@
     { "source": "/gestionerischio", "destination": "/servizi", "permanent": true },
     { "source": "/Gestionerischio", "destination": "/servizi", "permanent": true },
     { "source": "/moduli/Termini.rtf", "destination": "/note-legali", "permanent": true },
+    { "source": "/risorse/osservatorio-pmi", "destination": "/risorse/guida-pmi", "permanent": true },
     { "source": "/index.htm", "destination": "/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/prodotti.htm", "destination": "/servizi", "permanent": true },

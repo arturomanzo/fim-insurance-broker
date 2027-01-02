@@ -9,7 +9,7 @@ import { ediliziaFaq } from './edilizia'
 import { medicoFaq } from './medico'
 import { welfareAziendaleFaq } from './welfare-aziendale'
 import { sinistriFaq } from './sinistri'
-import { osservatorioPmiFaq } from './osservatorio-pmi'
+import { guidaPmiFaq } from './guida-pmi'
 import { scuoleFaq } from './scuole'
 import { flottaAziendaleFaq } from './flotta-aziendale'
 import { stabilimentiBalneariFaq } from './stabilimenti-balneari'
@@ -49,7 +49,7 @@ export const ALL_FAQS: readonly FaqCategory[] = [
   medicoFaq,
   welfareAziendaleFaq,
   sinistriFaq,
-  osservatorioPmiFaq,
+  guidaPmiFaq,
   scuoleFaq,
   flottaAziendaleFaq,
   stabilimentiBalneariFaq,

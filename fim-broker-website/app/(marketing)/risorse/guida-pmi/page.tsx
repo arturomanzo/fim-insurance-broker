@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { SCADENZE_CATASTROFALE, CONSEGUENZA_CATASTROFALE } from '@/lib/catastrofale'
 import Link from 'next/link'
 import { OG_BASE } from '@/lib/seo'
+import FaqSection from '@/components/ui/FaqSection'
+import { guidaPmiFaq } from '@/lib/faq/guida-pmi'
 import { Icona } from '@/components/icons/TettoIcons'
 import {
   ALLERTA,
@@ -20,7 +22,7 @@ import {
 export const metadata: Metadata = {
   title: 'Guida Completa alle Assicurazioni per PMI',
   description:
-    'Guida pratica per artigiani, PMI e professionisti italiani: polizze obbligatorie, massimali, cosa fa variare il premio, gestione sinistri e checklist dei rischi.',
+    'Assicurazioni per PMI e artigiani: polizze obbligatorie, coperture settore per settore, massimali, cosa pesa sul premio e checklist dei rischi.',
   alternates: { canonical: '/risorse/guida-pmi' },
   openGraph: {
     ...OG_BASE,
@@ -65,10 +67,42 @@ const sections = [
     title: 'Cosa fa variare il premio delle polizze principali',
   },
   {
-    id: 'checklist',
+    id: 'settori',
     number: '07',
+    title: 'Le coperture, settore per settore',
+  },
+  {
+    id: 'checklist',
+    number: '08',
     title: 'Checklist dei rischi per PMI italiane',
   },
+]
+
+// Dall'ex Osservatorio PMI (/risorse/osservatorio-pmi, ora reindirizzato qui).
+// Niente fasce di premio (decisione di Arturo, 26/10/2026): erano valori di
+// orientamento, non misurati, e un numero pubblicato si legge come un'offerta.
+const settori = [
+  { settore: 'Edilizia e costruzioni', href: '/soluzioni/settori/edilizia', coperture: 'RC, CAR, infortuni, postuma', pesa: 'cantieri aperti, subappalti, tipo di lavori', rischio: 'alto' },
+  { settore: 'Manifatturiero e industria', href: '/soluzioni/settori/manifatturiero', coperture: 'RC prodotti, all risk, interruzione di esercizio', pesa: 'valore di impianti e macchinari, mercati di vendita, protezioni antincendio', rischio: 'alto' },
+  { settore: 'Ristorazione e hotellerie', coperture: 'RC verso i clienti, incendio, furto', pesa: 'superficie, coperti o camere, impianti di cucina', rischio: 'medio' },
+  { settore: 'Commercio al dettaglio', coperture: 'RC, furto, incendio', pesa: 'valore delle merci, zona, sistemi antifurto', rischio: 'medio' },
+  { settore: 'IT e servizi digitali', coperture: 'RC professionale, cyber', pesa: 'dati trattati, clienti serviti, misure di sicurezza', rischio: 'medio-alto' },
+  { settore: 'Studi professionali', href: '/soluzioni/professionisti', coperture: 'RC professionale, cyber, tutela legale', pesa: 'categoria, fatturato, massimale, retroattività', rischio: 'medio' },
+  { settore: 'Trasporti e logistica', href: '/soluzioni/flotta-aziendale', coperture: 'RC vettoriale, flotta, merci trasportate', pesa: 'numero di mezzi, tratte, valore delle merci', rischio: 'alto' },
+  { settore: 'Sanità privata', href: '/soluzioni/settori/medico', coperture: 'RC sanitaria, cyber, tutela legale', pesa: 'specialità, volume di prestazioni, dati sanitari', rischio: 'alto' },
+]
+
+const COLORI_RISCHIO: Record<string, string> = {
+  medio: 'bg-yellow-100 text-yellow-800',
+  'medio-alto': 'bg-orange-100 text-orange-800',
+  alto: 'bg-red-100 text-red-800',
+}
+
+const dimensioni = [
+  { taglia: 'Da 1 a 4 dipendenti', nota: 'RC e tutela di base: spesso basta una multirischio ben costruita.' },
+  { taglia: 'Da 5 a 19', nota: 'RC, all risk e cyber. Con i dipendenti entrano gli infortuni.' },
+  { taglia: 'Da 20 a 49', nota: 'Pacchetto completo: conviene un programma unico con le scadenze allineate.' },
+  { taglia: 'Da 50 a 249', nota: 'Programma integrato, con analisi dei rischi e polizze dedicate.' },
 ]
 
 export default function GuidaPmiPage() {
@@ -397,9 +431,61 @@ export default function GuidaPmiPage() {
             </section>
 
             {/* 07 */}
-            <section id="checklist" className="mb-12 scroll-mt-24">
+            <section id="settori" className="mb-12 scroll-mt-24">
               <div className="flex items-center gap-3 mb-5">
                 <span className="w-10 h-10 rounded-xl bg-primary text-white font-black text-sm flex items-center justify-center flex-shrink-0">07</span>
+                <h2 className="text-2xl font-black text-primary m-0">Le coperture, settore per settore</h2>
+              </div>
+              <p className="text-gray-700 leading-relaxed mb-5">
+                Per un&apos;impresa con 5-20 dipendenti: le coperture da guardare per prime in ogni settore e le voci che la compagnia pesa quando calcola il premio.
+              </p>
+              <div className="not-prose overflow-x-auto">
+                <table className="w-full min-w-[40rem] text-sm border-collapse">
+                  <thead>
+                    <tr className="bg-primary text-white">
+                      <th className="text-left p-3 rounded-tl-lg font-semibold">Settore</th>
+                      <th className="text-left p-3 font-semibold">Coperture chiave</th>
+                      <th className="text-left p-3 font-semibold">Cosa pesa sul premio</th>
+                      <th className="text-left p-3 rounded-tr-lg font-semibold">Rischio</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {settori.map((row, i) => (
+                      <tr key={row.settore} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                        <td className="p-3 border-b border-gray-100 text-primary font-semibold">
+                          {row.href ? <Link href={row.href} className="underline">{row.settore}</Link> : row.settore}
+                        </td>
+                        <td className="p-3 border-b border-gray-100 text-gray-700">{row.coperture}</td>
+                        <td className="p-3 border-b border-gray-100 text-gray-600">{row.pesa}</td>
+                        <td className="p-3 border-b border-gray-100">
+                          <span className={`inline-block whitespace-nowrap px-2 py-0.5 rounded-full text-xs font-semibold ${COLORI_RISCHIO[row.rischio]}`}>{row.rischio}</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-gray-500 mt-3 mb-8 not-prose">
+                La catastrofale non è in tabella perché l&apos;obbligo vale in ogni settore, con la sola eccezione delle imprese agricole: la trovi fra le obbligatorie, nella sezione 02.
+              </p>
+              <h3 className="text-lg font-bold text-primary mb-3">Cosa cambia con le dimensioni</h3>
+              <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {dimensioni.map((d) => (
+                  <div key={d.taglia} className="bg-white border border-gray-200 rounded-xl p-5">
+                    <p className="font-bold text-primary text-sm mb-1">{d.taglia}</p>
+                    <p className="text-sm text-gray-600 leading-relaxed m-0">{d.nota}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-gray-700 leading-relaxed mt-5">
+                Non sai da dove partire? Il <Link href="/calcolatore-rischi" className="text-primary font-semibold underline">calcolatore dei rischi</Link> ti dice quali coperture guardare per prime.
+              </p>
+            </section>
+
+            {/* 08 */}
+            <section id="checklist" className="mb-12 scroll-mt-24">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="w-10 h-10 rounded-xl bg-primary text-white font-black text-sm flex items-center justify-center flex-shrink-0">08</span>
                 <h2 className="text-2xl font-black text-primary m-0">Checklist dei rischi per PMI italiane</h2>
               </div>
               <p className="text-gray-700 leading-relaxed mb-5">
@@ -426,6 +512,10 @@ export default function GuidaPmiPage() {
                 ))}
               </div>
             </section>
+
+            <div className="not-prose mb-12">
+              <FaqSection items={guidaPmiFaq.items} background="none" />
+            </div>
 
             {/* CTA finale */}
             <div className="bg-primary rounded-2xl p-8 text-white not-prose">
