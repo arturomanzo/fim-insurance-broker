@@ -1291,78 +1291,75 @@
     },
     {
       "slug": "assicurazione-responsabilita-civile-medici-sanitari-2026",
-      "title": "RC Medica e Sanitaria 2026: Guida Completa per Medici, Infermieri e Professionisti della Salute",
-      "excerpt": "La responsabilità civile professionale in ambito sanitario è obbligatoria per legge e protegge la carriera di medici, infermieri e operatori sanitari. Scopri come funziona, cosa copre e come scegliere la polizza giusta nel 2026.",
+      "title": "RC medica: quale polizza serve, a chi e cosa controllare",
+      "excerpt": "Colpa grave, RC professionale o tutte e due: la polizza cambia con il contratto che hai. I casi uno per uno, i minimi del D.M. 232/2023, le polizze firmate prima e la regola sui crediti ECM.",
+      "seoTitle": "RC medica: quale polizza serve e a chi",
+      "seoDescription": "Dipendente, libero professionista o entrambi: quale RC serve a medici e sanitari, i massimali minimi del D.M. 232/2023 e la regola sui crediti ECM.",
       "category": "Aziendale",
       "date": "3 Agosto 2026",
-      "updatedDate": "30 Ottobre 2026",
-      "readTime": "8 min",
+      "updatedDate": "2 Gennaio 2027",
+      "readTime": "5 min",
       "image": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=80&fit=crop&auto=format",
+      "aiAssisted": true,
       "sections": [
         {
-          "heading": "Cos'è la RC Medica e perché è Obbligatoria in Italia",
-          "body": "La responsabilità civile professionale in ambito sanitario trova il suo fondamento normativo nella Legge n. 24 del 2017, comunemente nota come Legge Gelli-Bianco, che ha introdotto l'obbligo assicurativo per tutte le strutture sanitarie, per i professionisti della salute che esercitano in regime libero-professionale e, con una polizza per colpa grave pagata di tasca propria, per chi lavora a qualunque titolo in una struttura pubblica o privata (art. 10). Questa norma ha cambiato a fondo le regole della responsabilità medica in Italia, separando la responsabilità contrattuale delle strutture da quella extracontrattuale del singolo professionista. Non dotarsi di una copertura adeguata espone il medico o l'operatore sanitario a rischi patrimoniali potenzialmente devastanti, dato che le richieste di risarcimento in campo medico possono raggiungere cifre molto elevate. Lavorare senza la polizza dovuta è un illecito disciplinare (D.P.R. 137/2012, art. 5), ma il conto vero arriva con la prima richiesta di risarcimento.",
+          "heading": "La risposta breve",
+          "body": "Dipende da chi ha preso l'impegno con il paziente. Se lavori per una struttura, pubblica o privata, ti serve una polizza per colpa grave, pagata da te. Se il paziente è tuo, nello studio o in una clinica che usi per operare, ti serve la tua RC professionale completa. Se fai tutte e due le cose, ti servono tutte e due. Lo stabilisce l'art. 10 della L. 24/2017, la legge Gelli-Bianco, e vale per medici, odontoiatri, infermieri, ostetriche, fisioterapisti e le altre professioni sanitarie."
+        },
+        {
+          "heading": "Quale polizza serve, caso per caso",
+          "body": "Trova la tua situazione. Se ne hai più di una, le coperture si sommano.",
           "list": [
-            "Obbligo previsto dalla Legge Gelli-Bianco (L. 24/2017)",
-            "Valida per medici, infermieri, ostetriche, fisioterapisti e altri professionisti sanitari",
-            "Liberi professionisti: RC professionale propria. Chi lavora in struttura: polizza per colpa grave",
-            "Applicabile anche alle strutture sanitarie pubbliche e private",
-            "Senza la polizza dovuta si risponde disciplinarmente davanti all'Ordine"
+            "Dipendente di ospedale, ASL o clinica privata: polizza per colpa grave, a tue spese",
+            "Libero professionista nel tuo studio: RC professionale tua",
+            "Intervento in clinica su un tuo paziente: RC professionale tua, perché il contratto con lui lo hai preso tu",
+            "Intramoenia: i danni al paziente li copre la struttura, a te resta la colpa grave",
+            "Dipendente che lavora anche in proprio, fuori dalla struttura: colpa grave e RC professionale",
+            "Partita IVA che lavora per una clinica: va letto il contratto, per capire chi si è impegnato con il paziente",
+            "Titolare di uno studio o di un ambulatorio che è una struttura sanitaria: serve anche la copertura della struttura"
           ]
         },
         {
-          "heading": "Cosa Copre una Polizza RC Medica: Le Garanzie Essenziali",
-          "body": "Una polizza di responsabilità civile medica ben strutturata va ben oltre la semplice copertura dei danni fisici causati al paziente durante un intervento o una visita. Le garanzie di base includono la copertura per errori diagnostici, terapeutici e chirurgici, ma anche per danni da informazione scorretta o incompleta, violazione del consenso informato e, sempre più rilevante nel contesto digitale attuale, la gestione impropria dei dati sanitari. È importante distinguere tra le polizze stipulate su base 'claims made', che coprono le richieste di risarcimento presentate durante il periodo di vigenza della polizza, e quelle 'loss occurrence', che coprono i sinistri avvenuti durante la validità del contratto indipendentemente da quando vengono denunciati. Nel 2026, le compagnie assicurative più attente al settore offrono pacchetti integrati che includono anche la tutela legale, che serve per affrontare i procedimenti penali che spesso accompagnano le richieste civili di risarcimento.",
+          "heading": "Cosa ti può chiedere la struttura",
+          "body": "Quando l'ospedale o la clinica risarcisce un paziente, può rivalersi su chi ha sbagliato solo per dolo o colpa grave (art. 9 della L. 24/2017). Per la colpa grave c'è un tetto: il triplo della retribuzione lorda o del reddito professionale annuo, per ogni evento. Con 70.000 euro lordi l'anno si arriva a 210.000 euro. Chi lavora nel pubblico risponde davanti alla Corte dei conti, e dal 2026 la L. 20/1994 prevede per tutti i dipendenti pubblici un limite più basso: il 30 per cento del danno e non più del doppio della retribuzione. Le due norme non spiegano come si combinano in sanità, quindi la polizza va calcolata sul triplo, che è anche quello che chiede il D.M. 232/2023. Il tetto non protegge il libero professionista, e il dolo non lo copre nessuna polizza."
+        },
+        {
+          "heading": "I requisiti minimi che la polizza deve avere",
+          "body": "Li fissa il D.M. 232/2023, in vigore dal 16 marzo 2024. Sono minimi di legge, non la misura giusta per tutti: per chi opera o segue i parti un danno grave può superarli.",
           "list": [
-            "Errori diagnostici e terapeutici (malasanità)",
-            "Danni da interventi chirurgici e procedure invasive",
-            "Violazione del consenso informato del paziente",
-            "Errori nella prescrizione di farmaci o dosaggi",
-            "Danni da infezioni nosocomiali imputabili al professionista",
-            "Tutela legale in caso di procedimento penale",
-            "Responsabilità per attività di telemedicina e consulenza online",
-            "Copertura per danni a terzi negli studi medici privati"
+            "Massimale del libero professionista: almeno 1.000.000 € per sinistro, 2.000.000 € per chi fa anche chirurgia, ortopedia, anestesia o parto. Per anno, almeno il triplo (art. 4)",
+            "Formula claims made: paga la polizza in vigore quando arriva la richiesta, non quella del giorno dell'errore (art. 5)",
+            "Retroattività di dieci anni prima della firma (art. 5)",
+            "Dieci anni di copertura dopo la fine dell'attività, estesi agli eredi (art. 5)",
+            "La compagnia non può recedere perché hai denunciato un sinistro. Può farlo prima della scadenza solo per colpa grave ripetuta in più sinistri, accertata con sentenza definitiva (art. 6)"
           ]
         },
         {
-          "heading": "Massimali, Franchigie e Costi: Quanto Costa la RC Medica nel 2026",
-          "body": "Il costo di una polizza RC medica in Italia nel 2026 varia sensibilmente in base alla specializzazione del professionista, al volume di attività svolta e ai massimali di copertura scelti. Un medico di famiglia con attività solo ambulatoriale e un chirurgo o un anestesista, esposti a rischi molto più elevati, pagano premi molto diversi. I massimali minimi li fissa il D.M. 232/2023 (art. 4): per il libero professionista 1.000.000 € per sinistro, 2.000.000 € per chi fa attività chirurgica, ortopedica, anestesiologica o di parto, con un massimale annuo almeno triplo. Sono minimi, non la cifra giusta per tutti. Le franchigie, ovvero la parte di danno che rimane a carico del professionista, sono un altro elemento da valutare con attenzione nella scelta della polizza, poiché una franchigia elevata può ridurre il premio ma esporre a rischi significativi in caso di sinistro.",
-          "list": [
-            "Medici di base e generalisti: rischio più contenuto, premi più bassi",
-            "Specialisti a basso rischio (dermatologi, psichiatri): premio intermedio",
-            "Specialisti ad alto rischio (chirurghi, anestesisti, ginecologi): i premi più alti",
-            "Infermieri e tecnici sanitari: coperture dedicate alle professioni sanitarie",
-            "Fisioterapisti e osteopati: il premio dipende anche dalle tecniche usate",
-            "Minimo di legge per sinistro: 1.000.000 €, 2.000.000 € per chirurgia, ortopedia, anestesia e parto"
-          ]
+          "heading": "Hai una polizza firmata prima del 2026?",
+          "body": "Il decreto ha dato alle compagnie 24 mesi per adeguare i contratti ai nuovi requisiti (art. 18). Il termine è scaduto il 16 marzo 2026. Su cosa valga per le polizze più vecchie e per le richieste arrivate nel frattempo le letture non coincidono, quindi non darlo per scontato: chiedi alla compagnia di confermarti per iscritto che il contratto è conforme al D.M. 232/2023. Poi controlla tu quattro righe: massimale per sinistro e per anno, data di retroattività, copertura dopo la cessazione, diritto di recesso. Se una manca o è più bassa dei minimi, la polizza va sistemata prima del rinnovo."
         },
         {
-          "heading": "Telemedicina e Nuovi Rischi: Le Sfide del 2026 per i Professionisti Sanitari",
-          "body": "L'esplosione della telemedicina e delle consulenze mediche a distanza, accelerata dalla pandemia e ormai strutturalmente integrata nella pratica sanitaria italiana, ha introdotto nuove tipologie di rischio che le polizze tradizionali spesso non coprono adeguatamente. Un medico che fornisce una consulenza via video o che referta un esame diagnostico a distanza è esposto a responsabilità analoghe a quelle della visita in presenza, ma con l'aggravante di operare in un contesto normativo ancora in evoluzione e con possibili problemi legati alla giurisdizione, soprattutto quando il paziente si trova in un'altra Regione o all'estero. Allo stesso modo, l'uso di intelligenza artificiale a supporto della diagnosi pone interrogativi nuovi sulla catena di responsabilità in caso di errore. FIM Insurance Broker è in grado di analizzare la tua specifica situazione professionale e identificare, tra le compagnie con cui lavora, la soluzione assicurativa più adatta alle tue esigenze attuali e future, garantendoti una copertura che tenga conto anche di questi nuovi scenari di rischio.",
-          "list": [
-            "Copertura per attività di telemedicina e videoconsulti",
-            "Responsabilità per refertazione a distanza e teleradiologia",
-            "Rischi legati all'uso di software e AI diagnostica",
-            "Tutela per violazioni GDPR in ambito sanitario",
-            "Copertura per attività formativa e didattica universitaria",
-            "Responsabilità per articoli scientifici e pubblicazioni mediche"
-          ]
+          "heading": "Crediti ECM: la polizza dipende anche da quelli",
+          "body": "L'art. 38-bis del D.L. 152/2021 lega l'efficacia della polizza sanitaria ad almeno il 70 per cento dell'obbligo formativo dell'ultimo triennio utile, a partire dal 2023-2025. Il termine per completare quel triennio è stato spostato al 31 dicembre 2028 (D.L. 200/2025, art. 5, comma 9-bis), mentre il triennio 2026-2028 corre regolarmente dal 1° gennaio 2026. Il testo non chiarisce cosa succede se una richiesta di danni arriva prima e i crediti mancano. Controlla la tua posizione sul Co.Ge.A.P.S. e chiedi alla compagnia come applica la regola: una risposta scritta oggi vale più di una discussione dopo."
         },
         {
-          "heading": "Come Scegliere la Polizza RC Medica Giusta: I Consigli di FIM",
-          "body": "Scegliere la polizza RC medica più adatta non è un'operazione da affrontare da soli o semplicemente rinnovando il contratto dell'anno precedente senza una verifica approfondita. Il mercato assicurativo sanitario è in continua evoluzione e le offerte disponibili nel 2026 presentano differenze significative in termini di garanzie, esclusioni, massimali e condizioni di operatività. Un broker assicurativo indipendente come FIM Insurance Broker, a differenza di un agente monomandatario, può confrontare le proposte di più compagnie sulle stesse condizioni, senza essere vincolato agli interessi di un'unica compagnia. Ti invitiamo a contattare i nostri esperti per una consulenza senza impegno: analizzeremo la tua attività professionale, identificheremo i rischi specifici della tua specializzazione e ti guideremo nella scelta della copertura ottimale, con la possibilità di abbinare alla RC medica anche polizze accessorie come la tutela legale avanzata e la protezione del reddito in caso di inabilità temporanea.",
-          "list": [
-            "Verifica che la polizza copra TUTTE le attività che svolgi (ambulatorio, domicilio, telemedicina)",
-            "Confronta sempre almeno 3-4 proposte di compagnie diverse",
-            "Valuta con attenzione le clausole di retroattività e ultrattività",
-            "Se sei dipendente e fai anche libera professione extramoenia, ti servono la polizza per colpa grave e la RC professionale",
-            "Controlla le esclusioni specifiche per la tua specializzazione",
-            "Considera l'aggiunta della tutela legale penale come garanzia separata",
-            "Rivedi la polizza ogni anno in base all'evoluzione della tua attività"
-          ]
+          "heading": "Quando arriva una richiesta di danni",
+          "body": "Hai 30 giorni per avvisare la compagnia, da quando ricevi la richiesta o ne vieni a conoscenza (art. 5 del D.M. 232/2023). Conta la richiesta scritta di risarcimento. La richiesta della cartella clinica, la querela e l'avviso di garanzia da soli non sono un sinistro per il decreto (art. 1), però segnalali lo stesso a chi ti segue. Se stai cambiando compagnia dichiarali nel questionario: una circostanza nota e taciuta può costarti la copertura. Per l'avvocato e il perito nel processo penale serve la tutela legale, che è una garanzia a parte."
+        },
+        {
+          "heading": "Da cosa dipende il premio",
+          "body": "Contano la specialità, gli interventi che fai davvero, il volume di attività, il massimale, la franchigia e i sinistri passati. Un medico che fa solo ambulatorio e un anestesista non pagano lo stesso prezzo. Quando confronti due proposte metti accanto le stesse voci, perché un premio più basso può nascondere una franchigia alta o un'attività esclusa. Se fai televisite, refertazione a distanza o medicina estetica, chiedi che siano scritte nel contratto."
+        },
+        {
+          "heading": "Come lavoriamo noi",
+          "body": "FIM Insurance Broker ha sede a Cisterna di Latina ed è iscritta al RUI, sezione B, n. B000405449. Partiamo dalla polizza che hai già e dai contratti con le strutture in cui lavori: segniamo scoperture, doppioni e clausole critiche, poi chiediamo le proposte alle compagnie con cui lavoriamo. Il nostro compenso è compreso nel premio della polizza che scegli. Se quella attuale va bene, te lo diciamo. Mandacela o chiama lo 06 96883381.",
+          "link": {
+            "frase": "RC, colpa grave, tutela legale e dati dei pazienti, una per una:",
+            "testo": "le polizze per medici e sanitari",
+            "href": "/soluzioni/settori/medico"
+          }
         }
-      ],
-      "aiAssisted": true
+      ]
     },
     {
       "slug": "assicurazione-furto-rapina-negozi-piccole-imprese-2026",
