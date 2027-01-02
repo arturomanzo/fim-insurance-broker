@@ -159,7 +159,7 @@ export const services: Service[] = [
     faq: [
       {
         question: 'Posso dedurre i premi vita dalle tasse?',
-        answer: 'Sì. I premi per polizze vita caso morte e invalidità permanente sono detraibili al 19% fino a 530€ annui (art. 15 TUIR). La detrazione riguarda la parte di premio che copre il rischio, non quella investita.',
+        answer: 'Sì. I premi per polizze vita caso morte e invalidità permanente sono detraibili al 19% fino a 530€ annui (art. 14, comma 1, lett. o), del Testo unico delle imposte sui redditi, D.Lgs. 117/2026, che dal 2027 ha preso il posto dell\'art. 15 del TUIR). La detrazione riguarda la parte di premio che copre il rischio, non quella investita.',
       },
       {
         question: "Cos'è una polizza index-linked?",

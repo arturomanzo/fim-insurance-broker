@@ -8,7 +8,7 @@
     "Il controllo automatico ferma le norme sconosciute o inventate. NON può dimostrare che una frase",
     "descriva correttamente la norma che cita: quello resta lavoro di chi rilegge."
   ],
-  "aggiornato": "2026-11-07",
+  "aggiornato": "2027-01-02",
   "norme": [
     {
       "id": "L-289-2002",
@@ -734,6 +734,17 @@
       "stato": "verificata",
       "oggetto": "Legge di bilancio 2022. Art. 1, c. 515: istituisce il Fondo mutualistico nazionale per la copertura dei danni catastrofali meteoclimatici alle produzioni agricole causati da alluvione, gelo o brina e siccità; c. 516: gestore ISMEA. È il fondo a cui rinvia il c. 111 dell'art. 1 della L. 213/2023 per le imprese agricole escluse dall'obbligo catastrofale.",
       "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2021-12-30;234~art1",
+      "verificata_il": "2026-10-31"
+    },
+    {
+      "id": "DLGS-117-2026",
+      "citazione": "D.Lgs. 117/2026",
+      "chiavi": [
+        "117/2026"
+      ],
+      "stato": "verificata",
+      "oggetto": "Nuovo Testo unico delle imposte sui redditi, in vigore dal 4/7/2026, applicato dal 1° gennaio 2027 (art. 377), quando sostituisce il D.P.R. 917/1986 (TUIR). Art. 14, c. 1, lett. o) (ex art. 15 TUIR): detrazione del 19% per premi caso morte o invalidità permanente non inferiore al 5%, fino a 530 euro, e per la non autosufficienza fino a 1.291,14 euro.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117",
       "verificata_il": "2026-10-31"
     }
   ]
